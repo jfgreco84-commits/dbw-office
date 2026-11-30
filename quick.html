@@ -108,6 +108,7 @@ button.gold{background:#f5a623;color:#0f1117}
 .sz{padding:9px 12px;background:#232a3a;border:2px solid #3a4458;border-radius:9px;font-size:15px;font-weight:900;color:#fff}
 .sz em{font-style:normal;font-size:11px;color:#f5a623;margin-left:4px}
 .sz.hit{border-color:#f5a623}
+.sz.off{border-style:dashed}
 .row{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #2a3040;font-size:14px}
 .row img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:6px}
 .row .d{font-size:12px;color:#8892a4}
@@ -358,7 +359,7 @@ function tiersOf(p){ const s=p&&p.special; if(!s)return null; return s.cost12!=n
 function tierAt(p,qty){ const T=tiersOf(p); let i=0; T.forEach((x,j)=>{ if((+qty||0)>=x.min)i=j; }); return i; }
 function listCost(p,qty){ if(!p)return null; if(p.special)return tiersOf(p)[tierAt(p,qty)].cost; return p.cost; }
 
-let PL={items:{}}, PLKEYS={}, SEL=null, PIC={}, MSRP={};
+let PL={items:{}}, PLKEYS={}, SEL=null, PIC={}, MSRP={}, HIST={};
 // Equipment MSRP: the price it is commonly found for online (equipment-msrp.json). 0 = none on file: no crossed-out price.
 const msrpOf=code=>{ const m=MSRP[norm(String(code||'').split('#')[0])]; return m&&m.msrp>0?m.msrp:0; };
 function lookup(code){ if(!code)return null; if(norm(code)===AMEX.code)return {p:{code:AMEX.code,desc:AMEX.desc,cost:AMEX.cost},key:AMEX.code};
@@ -480,7 +481,7 @@ function renderCalc(){ const t=calc(), m=+st.mu||TARGET, multi=t.rows.length>1;
 function renderLines(){ const L=blades();
   $('lines').innerHTML=L.length?L.map(l=>{ const i=st.lines.indexOf(l), P=picFor(l.item), lk=lookup(l.item);
     return `<div class="ln" data-i="${i}"><div class="lh">${P?`<img src="quote-img/${esc(P[0])}" alt="${esc(P[1])}" data-zoom="${esc(P[1])}">`:'<div class="noimg">💎</div>'}
-      <div>${l.item?`<div class="t">${esc(l.desc||l.item)}</div><div class="c">${esc(lk?lk.p.code:l.item)}${lk&&lk.p.special?' <span class="chip c-sp">🔥 SPECIAL</span>':''}${lk&&lk.p.blowout?' <span class="chip c-lo">💥 '+lk.p.blowout+' left</span>':''}</div>`
+      <div>${l.item?`<div class="t">${esc(l.desc||l.item)}</div><div class="c">${esc(lk?lk.p.code:l.item)}${!lk&&l.item?` <span class="chip c-sp">NOT ON PRICE SHEET</span>${HIST[norm(l.item)]?' last sold cost '+money(HIST[norm(l.item)].cost)+' ('+HIST[norm(l.item)].date+')':' type the cost'}`:''}${lk&&lk.p.special?' <span class="chip c-sp">🔥 SPECIAL</span>':''}${lk&&lk.p.blowout?' <span class="chip c-lo">💥 '+lk.p.blowout+' left</span>':''}</div>`
         :`<input class="nm" data-nm="${i}" value="${esc(l.desc)}" placeholder="Blade name (shows on quote)">`}</div>
       <button type="button" class="del" data-del="${i}" aria-label="Remove">✕</button></div>
       <div class="lc"><div><div class="k">Qty</div><div class="step"><button type="button" data-dec="${i}" aria-label="One less">−</button><input type="number" inputmode="numeric" min="0" step="1" value="${esc(l.qty)}" data-qty="${i}" aria-label="Quantity"><button type="button" data-inc="${i}" aria-label="One more">+</button></div></div>
@@ -512,9 +513,12 @@ $('blank').addEventListener('click',()=>{ const nl=newLine({desc:'',qty:'1',cost
 // ── Search (drops down over the page; photos and sizes only, the price is on the blade line) ──
 function sizeLabel(v,all,code){ const s=v[2]?`${+v[2]}"`:''; const same=all.filter(x=>x[2]===v[2]).length>1; return !s?code:same?`${s} ${code}`:s; }
 const MATW=[[/^ASPH/,'a'],[/^GREEN/,'g'],[/^(REBAR|REINF|HARD)/,'r'],[/^(CONC|CURED)/,'c'],[/^(BRICK|BLOCK|CMU)/,'b'],[/^PAVER/,'p'],[/^(STONE|GRANITE)/,'s'],[/^(TILE|PORCEL)/,'t'],[/^(MORTAR|TUCK)/,'m'],[/^(METAL|IRON|DUCTILE|STEEL)/,'x'],[/^PIPE/,'pi'],[/^(PRECAST|PRESTRESS)/,'pc']];
-function famCard(f,qn,size){ const seen=new Set(); const vars=f.v.map(v=>({v,L:lookup(v[0])})).filter(x=>x.L&&(!size||+x.v[2]===size)&&!seen.has(x.L.key)&&seen.add(x.L.key)); if(!vars.length)return '';
+// Sizes not on the monthly price sheet (e.g. the 4corebiz core bit lines) still show: cost from the last ShipSheet sale, or typed by the rep
+const offKey=code=>'H:'+code;
+function famCard(f,qn,size){ const seen=new Set(); const vars=f.v.map(v=>{ const L=lookup(v[0]); return {v,L:L||{key:offKey(v[0]),p:{code:v[0],off:true}}}; }).filter(x=>(!size||+x.v[2]===size)&&!seen.has(x.L.key)&&seen.add(x.L.key)); if(!vars.length)return '';
   const all=vars.map(x=>x.v);
-  const sizes=vars.map(({v,L})=>{ const hit=qn&&qn.length>=3&&norm(v[0]).startsWith(qn); return `<button type="button" class="sz${hit?' hit':''}" data-add="${esc(L.key)}">${esc(sizeLabel(v,all,L.p.code))}${L.p.special?'<em>🔥</em>':''}${L.p.blowout?'<em>💥</em>':''}</button>`; }).join('');
+  const sizes=vars.map(({v,L})=>{ const hit=qn&&qn.length>=3&&norm(v[0]).startsWith(qn); return `<button type="button" class="sz${hit?' hit':''}${L.p.off?' off':''}" data-add="${esc(L.key)}" title="${L.p.off?'Not on the monthly price sheet':''}">${esc(sizeLabel(v,all,L.p.code))}${L.p.special?'<em>🔥</em>':''}${L.p.blowout?'<em>💥</em>':''}</button>`; }).join('')
+    +(vars.some(x=>x.L.p.off)?'<div class="hint" style="margin-top:6px">Dashed sizes are not on the monthly price sheet: the cost comes from the last ShipSheet sale, or you type it.</div>':'');
   const tier=f.t==='supreme'||f.t==='pro'?`<span class="chip c-hi">${esc(f.t.toUpperCase())}</span>`:f.t?`<span class="chip c-sp">${esc(f.t.toUpperCase())}</span>`:'';
   return `<div class="fam">${f.i?`<img src="quote-img/${esc(f.i)}" alt="${esc(f.n)}" loading="lazy" data-zoom="${esc(f.n)}">`:'<div class="noimg">💎</div>'}<div><div class="fn">${esc(f.n)}${tier}</div>${f.h?`<div class="fh">${esc(f.h)}</div>`:''}<div class="sizes">${sizes}</div></div></div>`; }
 function search(){ const q=$('q').value.trim().toUpperCase(), qn=norm(q), words=q.split(/\s+/).filter(Boolean);
@@ -522,13 +526,17 @@ function search(){ const q=$('q').value.trim().toUpperCase(), qn=norm(q), words=
   let fams=[], rest=[], famSize=0, head;
   if(!q){ fams=(SEL?SEL.families:[]).filter(f=>f.v.some(v=>{ const L=lookup(v[0]); return L&&L.p.special; })); head='🔥 This month\'s specials. Tap a size.'; }
   else {
+    // a size word ("4", '14"') narrows any family to that size: "4 core", "14 dragon"
+    const sz0=words.find(w=>/^\d{1,2}(\.\d+)?"?$/.test(w)), nw=sz0?words.filter(w=>w!==sz0):words, sz0n=sz0?parseFloat(sz0):0;
     fams=(SEL?SEL.families:[]).map(f=>{ const name=f.n.toUpperCase(), blurb=(f.n+' '+(f.h||'')).toUpperCase(); let sc=-1;
-      if(words.every(w=>name.includes(w)))sc=name.startsWith(words[0])?0:1;
+      if(nw.length&&nw.every(w=>name.includes(w)||(f.c||[]).includes(w.toLowerCase()))&&(!sz0n||f.v.some(v=>+v[2]===sz0n)))sc=name.startsWith(nw[0])?0:1;
+      if(sc>=0&&sc<1.6&&/EXTENSION|ADAPTOR|MOTOR|STAND/.test(name)&&!words.some(w=>/EXT|ADAP|MOTOR|STAND/.test(w)))sc+=1.6;   // accessories after the bits themselves
       else if(words.length>1&&blurb.includes(q))sc=1.2; else if((words.length>1||q.length>=4)&&words.every(w=>blurb.includes(w)))sc=1.5;
       else if(qn.length>=2&&f.v.some(v=>norm(v[0]).startsWith(qn)))sc=2;
       else if(qn.length>=3&&f.v.some(v=>norm(v[0]).includes(qn)))sc=3;
       else if(words.every(w=>(name+' '+f.v.map(v=>v[0]+' '+v[1]).join(' ')).toUpperCase().includes(w)))sc=4;
       return [sc,f]; }).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    if(sz0n&&nw.length)famSize=sz0n;
     const mat=(words.map(w=>(MATW.find(([re])=>re.test(w))||[])[1]).find(Boolean))||null, szw=words.find(w=>/^\d{1,2}(\.\d+)?"?$/.test(w)), size=szw?parseFloat(szw):0;
     if(mat){ (SEL?SEL.families:[]).filter(f=>(f.m[mat]||0)>=4&&(!size||f.v.some(v=>+v[2]===size&&lookup(v[0])))).sort((a,b)=>(b.m[mat]||0)-(a.m[mat]||0)).forEach(f=>{ if(!fams.includes(f))fams.push(f); }); famSize=size; }
     const inFam=new Set(); fams.forEach(f=>f.v.forEach(v=>{ const L=lookup(v[0]); if(L)inFam.add(L.key); }));
@@ -547,7 +555,23 @@ $('q').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); 
 function closeRes(){ $('res').hidden=true; }
 document.addEventListener('pointerdown',e=>{ if(!$('res').hidden&&!e.target.closest('.addrow'))closeRes(); });
 $('res').addEventListener('click',e=>{ if(e.target.closest('[data-close]')){ closeRes(); return; } const b=e.target.closest('[data-add]'); if(b){ addItem(b.dataset.add); $('q').value=''; closeRes(); } });
-function addItem(key){ const L=lookup(key); if(!L)return; const p=L.p, code=PLKEYS[L.key]||p.code;
+// A size that isn't on the monthly price sheet: name from the website catalog, cost from the last ShipSheet sale (or typed)
+function addOff(code){ const f=(SEL?SEL.families:[]).find(x=>x.v.some(v=>v[0]===code)), v=f&&f.v.find(x=>x[0]===code), h=HIST[norm(code)];
+  let l=st.qMulti&&st.lines.find(x=>x.kind!=='equip'&&norm(x.item)===norm(code)&&!has(x.price)), msg;
+  if(l){ l.qty=String((+l.qty||0)+1); msg=`✓ ${l.qty} × ${code}`; }
+  else { const had=!st.qMulti&&blades().length; l=newLine({item:code,desc:(f?f.n+' ':'')+(v?v[1]:''),qty:'1',cost:h?(+h.cost).toFixed(2):'',costManual:true,off:true}); placeBlade(l);
+    msg=h?`✓ ${code}: last ShipSheet cost ${money(h.cost)} (${h.date}). Check it.`:`✓ ${code} added. Not on the price sheet: type the cost.`; }
+  save(); renderLines(); toast(msg);
+  const q=$('lines').querySelector(`[data-cost="${st.lines.indexOf(l)}"]`); if(q){ q.scrollIntoView({block:'center'}); if(!h)q.focus(); } }
+// ShipSheet history (rep.html payroll_orders): last cost per item #, for sizes the monthly price sheet doesn't carry. Never reads card data.
+function histFrom(po){ const cat={}; Object.values(po||{}).forEach(pps=>Object.values(pps||{}).forEach(ords=>(ords||[]).forEach(o=>{ const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(o&&o.date||''); if(!m)return;
+    const d=m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0'); (o.items||[]).forEach(it=>{ const q=+it.qty||0, c=+it.cogs||0; if(!it.item||q<=0||c<=0)return;
+      const e=cat[norm(it.item)]||(cat[norm(it.item)]={date:'',cost:0}); if(d>e.date){ e.date=d; e.cost=r2(c/q); } }); }))); return cat; }
+function ordersFrom(html){ const key='"payroll_orders":'; let i=html.indexOf(key); if(i<0)return null; i+=key.length; while(html[i]===' '||html[i]==='\n')i++; if(html[i]!=='{')return null;
+  let depth=0,inStr=false,e2=false; for(let j=i;j<html.length;j++){ const ch=html[j]; if(inStr){ if(e2)e2=false; else if(ch==='\\')e2=true; else if(ch==='"')inStr=false; continue; }
+    if(ch==='"')inStr=true; else if(ch==='{')depth++; else if(ch==='}'){ depth--; if(!depth)return JSON.parse(html.slice(i,j+1)); } } return null; }
+async function loadHist(){ try{ HIST=histFrom(ordersFrom(await (await fetch('rep.html',{cache:'no-cache'})).text())); renderLines(); }catch(e){ HIST={}; } }
+function addItem(key){ if(key.startsWith('H:'))return addOff(key.slice(2)); const L=lookup(key); if(!L)return; const p=L.p, code=PLKEYS[L.key]||p.code;
   let l=st.qMulti&&st.lines.find(x=>x.kind!=='equip'&&norm(x.item)===norm(code)&&!has(x.price)), msg;
   if(l){ l.qty=String((+l.qty||0)+1); msg=`✓ ${l.qty} × ${p.code}`; }
   else { const had=!st.qMulti&&blades().length; l=newLine({item:code,desc:p.desc,qty:'1'}); placeBlade(l); msg=had?`Swapped to ${p.code}`:`✓ ${p.code} on the quote`; }
@@ -685,6 +709,7 @@ function renderAll(){ const R=REPS[st.rep]; $('who').textContent=R?R.name+' ('+s
 (async()=>{
   try{ PL=await (await fetch('quote-prices.json',{cache:'no-cache'})).json(); const seen={}; Object.values(PL.items).forEach(v=>{ seen[v.code]=(seen[v.code]||0)+1; }); Object.entries(PL.items).forEach(([k,v])=>{ PLKEYS[k]=seen[v.code]>1?k:v.code; }); }catch(e){ PL={items:{}}; }
   try{ MSRP=(await (await fetch('equipment-msrp.json',{cache:'no-cache'})).json()).items||{}; }catch(e){ MSRP={}; }
+  loadHist();
   try{ SEL=await (await fetch('quote-selector.json',{cache:'no-cache'})).json(); PIC={}; SEL.families.forEach(f=>{ if(f.i)f.v.forEach(v=>{ const k=norm(v[0]); if(!PIC[k])PIC[k]=[f.i,f.n]; }); }); }catch(e){ SEL=null; }
   if(!PL.count)$('q').placeholder='Price list did not load: tap + Cost only';
   st.lines.forEach(l=>{ if(l.item&&!l.costManual&&l.kind!=='equip'){ const L=lookup(l.item); if(L)l.cost=(+listCost(L.p,l.qty)).toFixed(2); } });
