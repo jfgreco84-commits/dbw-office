@@ -481,7 +481,7 @@ function renderCalc(){ const t=calc(), m=+st.mu||TARGET, multi=t.rows.length>1;
 function renderLines(){ const L=blades();
   $('lines').innerHTML=L.length?L.map(l=>{ const i=st.lines.indexOf(l), P=picFor(l.item), lk=lookup(l.item);
     return `<div class="ln" data-i="${i}"><div class="lh">${P?`<img src="quote-img/${esc(P[0])}" alt="${esc(P[1])}" data-zoom="${esc(P[1])}">`:'<div class="noimg">💎</div>'}
-      <div>${l.item?`<div class="t">${esc(l.desc||l.item)}</div><div class="c">${esc(lk?lk.p.code:l.item)}${!lk&&l.item?` <span class="chip c-sp">NOT ON PRICE SHEET</span>${HIST[norm(l.item)]?' last sold cost '+money(HIST[norm(l.item)].cost)+' ('+HIST[norm(l.item)].date+')':' type the cost'}`:''}${lk&&lk.p.special?' <span class="chip c-sp">🔥 SPECIAL</span>':''}${lk&&lk.p.blowout?' <span class="chip c-lo">💥 '+lk.p.blowout+' left</span>':''}</div>`
+      <div>${l.item?`<div class="t">${esc(l.desc||l.item)}</div><div class="c">${esc(lk?lk.p.code:l.item)}${!lk&&l.item?` <span class="chip c-sp">NOT ON PRICE SHEET</span>${HIST[norm(l.item)]?' last sold cost '+money(HIST[norm(l.item)].cost)+' ('+HIST[norm(l.item)].date+')':' type the cost'}`:''}${lk&&lk.p.special?' <span class="chip c-sp">🔥 SPECIAL</span>':''}${lk&&lk.p.extra?' <span class="chip c-hi">MASTER PRICE BOOK</span>':''}${lk&&lk.p.blowout?' <span class="chip c-lo">💥 '+lk.p.blowout+' left</span>':''}</div>`
         :`<input class="nm" data-nm="${i}" value="${esc(l.desc)}" placeholder="Blade name (shows on quote)">`}</div>
       <button type="button" class="del" data-del="${i}" aria-label="Remove">✕</button></div>
       <div class="lc"><div><div class="k">Qty</div><div class="step"><button type="button" data-dec="${i}" aria-label="One less">−</button><input type="number" inputmode="numeric" min="0" step="1" value="${esc(l.qty)}" data-qty="${i}" aria-label="Quantity"><button type="button" data-inc="${i}" aria-label="One more">+</button></div></div>
@@ -707,7 +707,7 @@ function renderAll(){ const R=REPS[st.rep]; $('who').textContent=R?R.name+' ('+s
   muBtns(); renderSaw(); renderLines(); }
 
 (async()=>{
-  try{ PL=await (await fetch('quote-prices.json',{cache:'no-cache'})).json(); const seen={}; Object.values(PL.items).forEach(v=>{ seen[v.code]=(seen[v.code]||0)+1; }); Object.entries(PL.items).forEach(([k,v])=>{ PLKEYS[k]=seen[v.code]>1?k:v.code; }); }catch(e){ PL={items:{}}; }
+  try{ PL=await (await fetch('quote-prices.json',{cache:'no-cache'})).json(); try{ const X=await (await fetch('quote-prices-extra.json',{cache:'no-cache'})).json(); Object.entries(X.items||{}).forEach(([k,v])=>{ if(!PL.items[k])PL.items[k]=Object.assign({extra:X.name},v); }); }catch(e){}   /* 4-Core Pro bits from the master price book: only items the monthly sheet doesn't carry */ const seen={}; Object.values(PL.items).forEach(v=>{ seen[v.code]=(seen[v.code]||0)+1; }); Object.entries(PL.items).forEach(([k,v])=>{ PLKEYS[k]=seen[v.code]>1?k:v.code; }); }catch(e){ PL={items:{}}; }
   try{ MSRP=(await (await fetch('equipment-msrp.json',{cache:'no-cache'})).json()).items||{}; }catch(e){ MSRP={}; }
   loadHist();
   try{ SEL=await (await fetch('quote-selector.json',{cache:'no-cache'})).json(); PIC={}; SEL.families.forEach(f=>{ if(f.i)f.v.forEach(v=>{ const k=norm(v[0]); if(!PIC[k])PIC[k]=[f.i,f.n]; }); }); }catch(e){ SEL=null; }

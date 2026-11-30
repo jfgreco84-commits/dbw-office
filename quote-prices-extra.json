@@ -1,0 +1,694 @@
+{
+ "asOf": "2026-06-09",
+ "items": {
+  "CBA02145BC": {
+   "code": "CBA02145BC",
+   "cost": 54.0,
+   "desc": "Blackcat 2 1/4\" X 15\" X 1 1/4\"-7 X 8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBA04005BC": {
+   "code": "CBA04005BC",
+   "cost": 93.0,
+   "desc": "Blackcat 4\" X 15\" X 1 1/4\"-7 X 8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBA041424BC": {
+   "code": "CBA041424BC",
+   "cost": 128.0,
+   "desc": "Blackcat 4 1/4\" X 24\" X 1 1/4\"-7 X 8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBA04145BC": {
+   "code": "CBA04145BC",
+   "cost": 98.0,
+   "desc": "Blackcat 4 1/4\" X 15\" X 1 1/4\"-7 X 8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBA05145BC": {
+   "code": "CBA05145BC",
+   "cost": 161.0,
+   "desc": "Blackcat 5 1/4\" X 15\" X 1 1/4\"-7 X 8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBA06005BC": {
+   "code": "CBA06005BC",
+   "cost": 130.0,
+   "desc": "Blackcat 6\" X 15\" X 1 1/4\"-7 X 8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBA061424BC": {
+   "code": "CBA061424BC",
+   "cost": 205.0,
+   "desc": "Blackcat 6 1/4\" X 24\" X 1 1/4\"-7 X 8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBA06145BC": {
+   "code": "CBA06145BC",
+   "cost": 140.0,
+   "desc": "Blackcat 6 1/4\" X 15\" X 1 1/4\"-7 X 8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBA08005BC": {
+   "code": "CBA08005BC",
+   "cost": 185.0,
+   "desc": "Blackcat 8\" X 15\" X 1 1/4\"-7 X 8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02005P": {
+   "code": "CBC02005P",
+   "cost": 75.0,
+   "desc": "Punisher 2\" X 15\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02005W": {
+   "code": "CBC02005W",
+   "cost": 73.0,
+   "desc": "Wolverine 2\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02008P": {
+   "code": "CBC02008P",
+   "cost": 77.0,
+   "desc": "Punisher 2\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02008VK": {
+   "code": "CBC02008VK",
+   "cost": 53.0,
+   "desc": "Valkyrie 2\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02125P": {
+   "code": "CBC02125P",
+   "cost": 88.0,
+   "desc": "Punisher 2 1/2\" X 15\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02125W": {
+   "code": "CBC02125W",
+   "cost": 74.0,
+   "desc": "Wolverine 2 1/2\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02128P": {
+   "code": "CBC02128P",
+   "cost": 86.0,
+   "desc": "Punisher 2 1/2\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02128VK": {
+   "code": "CBC02128VK",
+   "cost": 64.0,
+   "desc": "Valkyrie 2 1/2\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02128W": {
+   "code": "CBC02128W",
+   "cost": 80.0,
+   "desc": "Wolverine 2 1/2\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02145P": {
+   "code": "CBC02145P",
+   "cost": 83.0,
+   "desc": "Punisher 2 1/4\" X 15\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02145W": {
+   "code": "CBC02145W",
+   "cost": 73.0,
+   "desc": "Wolverine 2 1/4\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02148P": {
+   "code": "CBC02148P",
+   "cost": 82.0,
+   "desc": "Punisher 2 1/4\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02148VK": {
+   "code": "CBC02148VK",
+   "cost": 57.0,
+   "desc": "Valkyrie 2 1/4\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC02148W": {
+   "code": "CBC02148W",
+   "cost": 78.0,
+   "desc": "Wolverine 2 1/4\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC03005W": {
+   "code": "CBC03005W",
+   "cost": 87.0,
+   "desc": "Wolverine 3\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC03008P": {
+   "code": "CBC03008P",
+   "cost": 112.0,
+   "desc": "Punisher 3\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC03008VK": {
+   "code": "CBC03008VK",
+   "cost": 71.0,
+   "desc": "Valkyrie 3\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC03008W": {
+   "code": "CBC03008W",
+   "cost": 91.0,
+   "desc": "Wolverine 3\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC03145P": {
+   "code": "CBC03145P",
+   "cost": 107.0,
+   "desc": "Punisher 3 1/4\" X 15\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC03148P": {
+   "code": "CBC03148P",
+   "cost": 118.0,
+   "desc": "Punisher 3 1/4\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC03148VK": {
+   "code": "CBC03148VK",
+   "cost": 78.0,
+   "desc": "Valkyrie 3 1/4\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC03148W": {
+   "code": "CBC03148W",
+   "cost": 97.0,
+   "desc": "Wolverine 3 1/4\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC040024W": {
+   "code": "CBC040024W",
+   "cost": 137.0,
+   "desc": "Wolverine 4\" X 24\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC04008P": {
+   "code": "CBC04008P",
+   "cost": 139.0,
+   "desc": "Punisher 4\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC04008VK": {
+   "code": "CBC04008VK",
+   "cost": 87.0,
+   "desc": "Valkyrie 4\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC04008W": {
+   "code": "CBC04008W",
+   "cost": 120.0,
+   "desc": "Wolverine 4\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC04128VK": {
+   "code": "CBC04128VK",
+   "cost": 98.0,
+   "desc": "Valkyrie 4 1/2\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC04128W": {
+   "code": "CBC04128W",
+   "cost": 132.0,
+   "desc": "Wolverine 4 1/2\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC041424W": {
+   "code": "CBC041424W",
+   "cost": 200.0,
+   "desc": "Wolverine 4 1/4\" X 24\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC04148P": {
+   "code": "CBC04148P",
+   "cost": 150.0,
+   "desc": "Punisher 4 1/4\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC04148VK": {
+   "code": "CBC04148VK",
+   "cost": 94.0,
+   "desc": "Valkyrie 4 1/4\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC04148W": {
+   "code": "CBC04148W",
+   "cost": 130.0,
+   "desc": "Wolverine 4 1/4\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC05008VK": {
+   "code": "CBC05008VK",
+   "cost": 102.0,
+   "desc": "Valkyrie 5\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC05008W": {
+   "code": "CBC05008W",
+   "cost": 147.0,
+   "desc": "Wolverine 5\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC06008P": {
+   "code": "CBC06008P",
+   "cost": 236.0,
+   "desc": "Punisher 6\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC06008VK": {
+   "code": "CBC06008VK",
+   "cost": 142.0,
+   "desc": "Valkyrie 6\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC06008W": {
+   "code": "CBC06008W",
+   "cost": 180.0,
+   "desc": "Wolverine 6\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC06128VK": {
+   "code": "CBC06128VK",
+   "cost": 188.0,
+   "desc": "Valkyrie 6 1/2\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC06128W": {
+   "code": "CBC06128W",
+   "cost": 228.0,
+   "desc": "Wolverine 6 1/2\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC06148P": {
+   "code": "CBC06148P",
+   "cost": 241.0,
+   "desc": "Punisher 6 1/4\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC06148VK": {
+   "code": "CBC06148VK",
+   "cost": 164.0,
+   "desc": "Valkyrie 6 1/4\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC06148W": {
+   "code": "CBC06148W",
+   "cost": 216.0,
+   "desc": "Wolverine 6 1/4\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC07008P": {
+   "code": "CBC07008P",
+   "cost": 299.0,
+   "desc": "Punisher 7\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC07008VK": {
+   "code": "CBC07008VK",
+   "cost": 217.0,
+   "desc": "Valkyrie 7\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC07008W": {
+   "code": "CBC07008W",
+   "cost": 239.0,
+   "desc": "Wolverine 7\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC08008P": {
+   "code": "CBC08008P",
+   "cost": 372.0,
+   "desc": "Punisher 8\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC08008VK": {
+   "code": "CBC08008VK",
+   "cost": 235.0,
+   "desc": "Valkyrie 8\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC08008W": {
+   "code": "CBC08008W",
+   "cost": 277.0,
+   "desc": "Wolverine 8\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC09008W": {
+   "code": "CBC09008W",
+   "cost": 316.0,
+   "desc": "Wolverine 9\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC10008P": {
+   "code": "CBC10008P",
+   "cost": 535.0,
+   "desc": "Punisher 10\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC10008VK": {
+   "code": "CBC10008VK",
+   "cost": 324.0,
+   "desc": "Valkyrie 10\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC10008W": {
+   "code": "CBC10008W",
+   "cost": 332.0,
+   "desc": "Wolverine 10\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC12008P": {
+   "code": "CBC12008P",
+   "cost": 676.0,
+   "desc": "Punisher 12\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC12008VK": {
+   "code": "CBC12008VK",
+   "cost": 373.0,
+   "desc": "Valkyrie 12\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC12008W": {
+   "code": "CBC12008W",
+   "cost": 453.0,
+   "desc": "Wolverine 12\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC14008VK": {
+   "code": "CBC14008VK",
+   "cost": 439.0,
+   "desc": "Valkyrie 14\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC14008W": {
+   "code": "CBC14008W",
+   "cost": 496.0,
+   "desc": "Wolverine 14\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC16008VK": {
+   "code": "CBC16008VK",
+   "cost": 515.0,
+   "desc": "Valkyrie 16\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC16008W": {
+   "code": "CBC16008W",
+   "cost": 564.0,
+   "desc": "Wolverine 16\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC18008W": {
+   "code": "CBC18008W",
+   "cost": 635.0,
+   "desc": "Wolverine 18\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBC200008W": {
+   "code": "CBC200008W",
+   "cost": 731.0,
+   "desc": "Wolverine 20\" X 18\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM02005ST": {
+   "code": "CBM02005ST",
+   "cost": 74.0,
+   "desc": "Sabertooth 2\" X 15\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM02125SM": {
+   "code": "CBM02125SM",
+   "cost": 65.0,
+   "desc": "Smash 2 1/2\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM02145SM": {
+   "code": "CBM02145SM",
+   "cost": 60.0,
+   "desc": "Smash 2 1/4\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM03005SM": {
+   "code": "CBM03005SM",
+   "cost": 73.0,
+   "desc": "Smash 3\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM03008ST": {
+   "code": "CBM03008ST",
+   "cost": 115.0,
+   "desc": "Sabertooth 3\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM04005SM": {
+   "code": "CBM04005SM",
+   "cost": 93.0,
+   "desc": "Smash 4\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM04005ST": {
+   "code": "CBM04005ST",
+   "cost": 117.0,
+   "desc": "Sabertooth 4\" X 15\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM04008ST": {
+   "code": "CBM04008ST",
+   "cost": 122.0,
+   "desc": "Sabertooth 4\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM04125SM": {
+   "code": "CBM04125SM",
+   "cost": 99.0,
+   "desc": "Smash 4 1/2\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM041424ST": {
+   "code": "CBM041424ST",
+   "cost": 168.0,
+   "desc": "Sabertooth 4 1/4\" X 24\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM04145SM": {
+   "code": "CBM04145SM",
+   "cost": 96.0,
+   "desc": "Smash 4 1/4\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM04145ST": {
+   "code": "CBM04145ST",
+   "cost": 121.0,
+   "desc": "Sabertooth 4 1/4\" X 15\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM04148ST": {
+   "code": "CBM04148ST",
+   "cost": 127.0,
+   "desc": "Sabertooth 4 1/4\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM05005SM": {
+   "code": "CBM05005SM",
+   "cost": 113.0,
+   "desc": "Smash 5\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM05008ST": {
+   "code": "CBM05008ST",
+   "cost": 159.0,
+   "desc": "Sabertooth 5\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM06005SM": {
+   "code": "CBM06005SM",
+   "cost": 129.0,
+   "desc": "Smash 6\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM06008ST": {
+   "code": "CBM06008ST",
+   "cost": 163.0,
+   "desc": "Sabertooth 6\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM061424SM": {
+   "code": "CBM061424SM",
+   "cost": 339.0,
+   "desc": "Smash 6 1/4\" X 24\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM061424ST": {
+   "code": "CBM061424ST",
+   "cost": 252.0,
+   "desc": "Sabertooth 6 1/4\" X 24\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM06145SM": {
+   "code": "CBM06145SM",
+   "cost": 140.0,
+   "desc": "Smash 6 1/4\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM06148ST": {
+   "code": "CBM06148ST",
+   "cost": 178.0,
+   "desc": "Sabertooth 6 1/4\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM08008SM": {
+   "code": "CBM08008SM",
+   "cost": 186.0,
+   "desc": "Smash 8\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM08008ST": {
+   "code": "CBM08008ST",
+   "cost": 266.0,
+   "desc": "Sabertooth 8\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM10008SM": {
+   "code": "CBM10008SM",
+   "cost": 242.0,
+   "desc": "Smash 10\" X 15\" X 1 1/4\"-8MM",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM10008ST": {
+   "code": "CBM10008ST",
+   "cost": 303.0,
+   "desc": "Sabertooth 10\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM12008ST": {
+   "code": "CBM12008ST",
+   "cost": 408.0,
+   "desc": "Sabertooth 12\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM18008ST": {
+   "code": "CBM18008ST",
+   "cost": 604.0,
+   "desc": "Sabertooth 18\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  },
+  "CBM20008ST": {
+   "code": "CBM20008ST",
+   "cost": 738.0,
+   "desc": "Sabertooth 20\" X 18\" X 1 1/4\"-7",
+   "mode": "ceil",
+   "tab": "4-CORE PRO (Master Price Book)"
+  }
+ },
+ "name": "2026 DBW Master Price Book (4-Core Pro Series)",
+ "note": "4corebiz 4-Core Pro Series core bit costs from the Core Bits tab of the master price book. Used only for items the monthly price sheet does not carry.",
+ "source": "MOST CURRENT!!!   2026_DBW_MASTER_PRICE_BOOK.xlsx"
+}
