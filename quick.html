@@ -78,6 +78,14 @@ button.gold{background:#f5a623;color:#0f1117}
 .pb .k{color:#7fcf93;margin:0}
 .pb b{display:block;font-size:20px;color:#fff;line-height:1.1}
 .pb.bad{background:#3a1a1a;border-color:#7a3030}
+.pb input{height:30px;background:transparent;border:none;color:#fff;font-size:20px;font-weight:900;text-align:right;padding:0;width:100%}
+.pb input::placeholder{color:#9fe0b0;opacity:1}
+.pb input:focus{outline:none;background:#0f1117;border-radius:6px}
+.pb.hand{background:#221b0e;border-color:#f5a623}
+.pb.hand .k{color:#f5a623}
+.pbx{background:none;color:#f5a623;font-size:11px;font-weight:800;padding:0 0 0 6px;text-transform:none;letter-spacing:0}
+.lnwarn{margin-top:6px;font-size:12px;font-weight:800;color:#ff9d9d}
+.lnwarn.y{color:#ffd58a}
 .tiers{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12px}
 .tier{border:1px solid #3a4458;border-radius:8px;padding:5px 9px;color:#8892a4;background:#151a26;line-height:1.25}
 .tier b{display:block;font-size:15px;color:#c8d0de}
@@ -400,7 +408,8 @@ function calc(mu){ mu=mu||(+st.mu||TARGET);
   const B=carriers.reduce((t,l)=>t+(+l.qty)*c(l),0), Fx=B_.filter(l=>has(l.price)).reduce((t,l)=>t+(+l.qty)*c(l),0), E=E_.reduce((t,l)=>t+(+l.qty)*c(l),0);
   const eqSale=E_.reduce((t,l)=>t+(has(l.price)&&parseFloat(l.price)>0?r2(parseFloat(l.price))*(+l.qty):0),0);
   const pkg=E_.length>0, carry=(B+E)*mu-eqSale, factor=pkg?(B>0?carry/B:0):mu;
-  const rows=B_.map(l=>{ const q=+l.qty, unit=has(l.price)?r2(parseFloat(l.price)):(c(l)>0?(pkg?Math.max(0,up2(c(l)*factor)):sheetPrice(c(l),mu,modeOf(l))):0); return {l,q,c:c(l),unit,ext:r2(unit*q)}; });
+  // A price the rep types is the price (Froggy, Dec 2 2026). Blank = automatic. In a saw deal only the auto-priced blades carry the saw.
+  const rows=B_.map(l=>{ const q=+l.qty, auto=c(l)>0?(pkg?Math.max(0,up2(c(l)*factor)):sheetPrice(c(l),mu,modeOf(l))):0, hand=has(l.price), unit=hand?r2(parseFloat(l.price)):auto; return {l,q,c:c(l),unit,auto,hand,ext:r2(unit*q)}; });
   const eqRows=E_.map(l=>{ const q=+l.qty, paid=has(l.price)&&parseFloat(l.price)>0, unit=paid?r2(parseFloat(l.price)):0;
     const reg=l.promo?0:(norm(l.item)===AMEX.code?AMEX.face:msrpOf(l.item));   /* MSRP = commonly found online (equipment-msrp.json) */ return {l,q,c:c(l),unit,ext:r2(unit*q),free:!paid,reg}; });
   const deal=[...rows,...eqRows].reduce((t,r)=>t+r.ext,0), cogs=B+Fx+E, qty=rows.reduce((t,r)=>t+r.q,0);
@@ -448,7 +457,7 @@ function renderCalc(){ const t=calc(), m=+st.mu||TARGET, multi=t.rows.length>1;
   $('mx').innerHTML=[...MUS].reverse().map(([v,bg,fg])=>{ const x=calc(v), ok=x.qty>0&&!x.underCost;
     const pb=!x.qty?'-':x.underCost?'<span style="color:#e05555">saw $ too high</span>':multi?x.rows.map(r=>`<div><em>${esc(shortName(r.l))}</em> <b>${money(r.unit)}</b></div>`).join(''):`<b>${money(x.rows[0].unit)}</b>`;
     return `<tr data-mu="${v}" class="${Math.abs(v-m)<1e-9?'on':''}"><td><span style="background:${bg};color:${fg}">${v.toFixed(1)}</span></td><td class="pbc">${pb}</td><td>${ok?money(x.deal):'-'}</td><td>${ok?money(x.comm)+' <span style="color:#8892a4;font-size:11px">'+Math.round(commRate(v,st.acct)*100)+'%</span>':'-'}</td></tr>`; }).join('');
-  $('mu-sum').innerHTML=t.qty?`<b>${m.toFixed(1)}x</b> · ${multi?'total <b>'+money(t.deal)+'</b>':'<b>'+money(t.rows[0].unit)+'</b>/blade'} · comm <b>${money(t.comm)}</b>`:`<b>${m.toFixed(1)}x</b>${m<FLOOR?' · under the 1.7 floor':''}`;
+  $('mu-sum').innerHTML=t.qty?`<b>${m.toFixed(1)}x</b> · ${multi?'total <b>'+money(t.deal)+'</b>':'<b>'+money(t.rows[0].unit)+'</b>/blade'} · comm <b>${money(t.comm)}</b>${t.rows.some(r=>r.hand)?` · your prices = <b>${t.tmu.toFixed(2)}x</b>`:''}`:`<b>${m.toFixed(1)}x</b>${m<FLOOR?' · under the 1.7 floor':''}`;
   $('bl-sum').textContent=t.qty?`${t.qty} blade${t.qty===1?'':'s'}`:'';
   $('saw-sum').textContent=t.pkg?`${money(t.E)} in COG's`:'';
   $('warn').innerHTML=(optOnly()?`<div class="warn">This quote has <b>A/B/C options</b> set up in the Full tool. Finish it there. <a href="quote.html">Open the Full tool ›</a></div>`:'')
@@ -456,8 +465,11 @@ function renderCalc(){ const t=calc(), m=+st.mu||TARGET, multi=t.rows.length>1;
     +(st.qSaw&&!t.eqRows.length&&t.qty?`<div class="warn">🪚 Saw deal is on: pick the saw in the Saw deal box below.</div>`:'');
   t.rows.forEach(r=>{ const i=st.lines.indexOf(r.l), el=$('lines').querySelector(`.ln[data-i="${i}"]`); if(!el)return;
     const cb=el.querySelector('[data-cost]'); if(cb&&document.activeElement!==cb&&cb.value!==String(r.l.cost))cb.value=r.l.cost;
-    const pb=el.querySelector('[data-pb]'); pb.innerHTML=`<div class="k">Per blade</div><b>${r.unit>0?money(r.unit):'type cost'}</b>`; pb.classList.toggle('bad',!(r.unit>0));
-    el.querySelector('[data-tot]').innerHTML=r.unit>0?`${r.q} × ${money(r.unit)} = <b>${money(r.ext)}</b>`:'';
+    const pb=el.querySelector('[data-pb]'), pi=pb.querySelector('[data-price]'), mu1=r.c>0?r.unit/r.c:0;
+    pi.placeholder=r.auto>0?r.auto.toFixed(2):'type cost'; if(document.activeElement!==pi&&pi.value!==String(r.l.price||''))pi.value=r.l.price||'';
+    pb.querySelector('[data-clearp]').hidden=!r.hand; pb.classList.toggle('hand',r.hand); pb.classList.toggle('bad',!(r.unit>0)||(r.hand&&r.c>0&&r.unit<r.c));
+    el.querySelector('[data-tot]').innerHTML=r.unit>0?`${r.q} × ${money(r.unit)} = <b>${money(r.ext)}</b>${r.hand&&r.c>0?` · <b>${mu1.toFixed(2)}x</b> your price`:''}`:'';
+    el.querySelector('[data-lw]').innerHTML=!r.hand||!(r.c>0)?'':r.unit<r.c?`<div class="lnwarn">⚠️ ${money(r.unit)} is under your cost (${money(r.c)}).</div>`:mu1<FLOOR-1e-9?`<div class="lnwarn y">⚠️ ${mu1.toFixed(2)}x is under the 1.7 floor.</div>`:'';
     const lk=lookup(r.l.item), sheet=lk?listCost(lk.p,r.q):null, sx=el.querySelector('[data-sx]');
     if(sx)sx.innerHTML=lk&&r.l.costManual&&Math.abs(r.c-sheet)>0.004?`<button type="button" data-sheet="${i}">↺ sheet cost ${money(sheet)}</button>`:'';
     // Standard cost vs the cost breaks (12-pack in big months, 24-pack), so the rep sees the cost drop
@@ -470,7 +482,7 @@ function renderCalc(){ const t=calc(), m=+st.mu||TARGET, multi=t.rows.length>1;
       :`<div class="tier on">Standard cost<b>${money(lk.p.cost)}</b></div><div class="tier na">24-pack<b style="font-size:12px">no 24-pack price</b></div>`;
     const x=pitch24(r.l,r.q,r.unit,t), n=el.querySelector('[data-nudge]');
     n.innerHTML=!x?'':x.next.map(m=>`<button type="button" class="nudge" data-make24="${i}" data-to="${m.min}" data-pool="${x.pool}">🔥 Make it <b>${m.min}</b>: <b>${money(m.price)}</b> per blade (saves ${money(m.save)} ea). Tap to set qty ${m.min}.</button>`).join(''); });
-  blades().filter(l=>!(+l.qty>0)).forEach(l=>{ const el=$('lines').querySelector(`.ln[data-i="${st.lines.indexOf(l)}"]`); if(el){ el.querySelector('[data-pb]').innerHTML='<div class="k">Per blade</div><b>qty 0</b>'; el.querySelector('[data-tot]').textContent='Not on the quote'; el.querySelector('[data-nudge]').innerHTML=''; } });
+  blades().filter(l=>!(+l.qty>0)).forEach(l=>{ const el=$('lines').querySelector(`.ln[data-i="${st.lines.indexOf(l)}"]`); if(el){ el.querySelector('[data-price]').placeholder='qty 0'; el.querySelector('[data-tot]').textContent='Not on the quote'; el.querySelector('[data-nudge]').innerHTML=''; } });
   t.eqRows.forEach(r=>{ const i=st.lines.indexOf(r.l), el=$('eqs').querySelector(`.eq[data-i="${i}"]`); if(!el)return;
     el.querySelector('[data-reg]').innerHTML=r.reg>0?`MSRP <s>${money(r.reg)}</s> · customer ${r.free?'gets it <b>FREE</b>':'pays <b>'+money(r.unit)+'</b>'}${r.reg>r.unit?' · saves <b>'+money((r.reg-r.unit)*r.q)+'</b>':''}`:`Costs you ${money(r.c*r.q)} · customer gets it <b>FREE</b>${r.l.promo?'':' · no MSRP on file, so no crossed-out price on the quote'}`;
     const fr=el.querySelector('.fr'); if(fr)fr.classList.toggle('on',r.free); });
@@ -486,9 +498,9 @@ function renderLines(){ const L=blades();
       <button type="button" class="del" data-del="${i}" aria-label="Remove">✕</button></div>
       <div class="lc"><div><div class="k">Qty</div><div class="step"><button type="button" data-dec="${i}" aria-label="One less">−</button><input type="number" inputmode="numeric" min="0" step="1" value="${esc(l.qty)}" data-qty="${i}" aria-label="Quantity"><button type="button" data-inc="${i}" aria-label="One more">+</button></div></div>
         <div><div class="k" data-ck>Blade cost</div><div class="cost"><input type="number" inputmode="decimal" min="0" step="0.01" value="${esc(l.cost)}" data-cost="${i}" placeholder="0.00" aria-label="Blade cost"></div></div>
-        <div class="pb" data-pb></div></div>
+        <div class="pb" data-pb><div class="k">Price each<button type="button" class="pbx" data-clearp="${i}" hidden>↺ auto</button></div><input type="number" inputmode="decimal" min="0" step="0.01" data-price="${i}" value="${esc(l.price)}" aria-label="Price each (blank = automatic)"></div></div>
       <div class="tiers" data-tiers></div>
-      <div class="sub"><span data-tot></span><span data-sx></span>${has(l.price)?'<span>price typed in Full tool</span>':''}</div>
+      <div class="sub"><span data-tot></span><span data-sx></span></div><div data-lw></div>
       <div data-nudge></div></div>`; }).join('')
     :`<div class="empty">${st.qMulti?'Add each blade the customer wants. Each one gets its own price.':'Type the blade below, or tap <b>+ Cost only</b> and type the cost like your calculator.'}</div>`;
   renderModes(); renderCalc(); }
@@ -496,9 +508,11 @@ function setQty(i,q){ const l=st.lines[i]; if(!l)return; q=Math.max(0,Math.floor
 $('lines').addEventListener('input',e=>{ const d=e.target.dataset, v=e.target.value;
   if(d.qty!=null){ const l=st.lines[+d.qty]; if(v==='')return; const before=l.cost; setQty(+d.qty,v); if(l.cost!==before){ const c=$('lines').querySelector(`[data-cost="${d.qty}"]`); if(c)c.value=l.cost; } renderCalc(); }
   else if(d.cost!=null){ const l=st.lines[+d.cost]; if(v!==''&&(+v<0||isNaN(+v)))return; l.cost=v; l.costManual=true; save(); renderCalc(); }
-  else if(d.nm!=null){ st.lines[+d.nm].desc=v; save(); renderCalc(); } });
-$('lines').addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.target.dataset.qty!=null||e.target.dataset.cost!=null||e.target.dataset.nm!=null))e.target.blur(); });
+  else if(d.nm!=null){ st.lines[+d.nm].desc=v; save(); renderCalc(); }
+  else if(d.price!=null){ if(v!==''&&(+v<0||isNaN(+v)))return; st.lines[+d.price].price=v===''?'':v; save(); renderCalc(); } });
+$('lines').addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.target.dataset.qty!=null||e.target.dataset.cost!=null||e.target.dataset.nm!=null||e.target.dataset.price!=null))e.target.blur(); });
 $('lines').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t)return; const d=t.dataset;
+  if(d.clearp!=null){ st.lines[+d.clearp].price=''; save(); renderLines(); toast('Back to the automatic price'); return; }
   if(d.inc!=null){ setQty(+d.inc,(+st.lines[+d.inc].qty||0)+1); renderLines(); }
   else if(d.dec!=null){ const l=st.lines[+d.dec]; if((+l.qty||0)>1){ setQty(+d.dec,(+l.qty||0)-1); renderLines(); } else if(confirm('Remove this blade from the quote?')){ st.lines.splice(+d.dec,1); save(); renderLines(); } }
   else if(d.del!=null){ st.lines.splice(+d.del,1); save(); renderLines(); }
