@@ -10,7 +10,7 @@
 <script>
 // Each rep's Home Screen icon is that rep's face over a gold STATS banner, so it can't be mistaken for the icon of the rep's customer website. A rep with no face keeps the frog.
 (function(){var q=new URLSearchParams(location.search),id=q.get('id')||q.get('rep')||'',
-N={W603:'Batman Stats',W762:'Kerry Stats',W784:'Froggy Stats',W839:'Ronny Stats',W849:'JB Stats',W909:'Luis Stats',W930:'Miz Stats',W934:'Les Stats',W938:'Geoff Stats',W962:'Cutty Stats',W973:'TJ Stats',W983:'Snacks Stats'};
+N={W603:'Batman Stats',W762:'Kerry Stats',W784:'Froggy Stats',W839:'Ronny Stats',W849:'JB Stats',W909:'Luis Stats',W930:'Miz Stats',W934:'Les Stats',W938:'Geoff Stats',W962:'Cutty Stats',W973:'TJ Stats',W983:'Snacks Stats',W968:'Mike Stats'};
 if(!N[id])return;
 document.querySelector('link[rel="apple-touch-icon"]').href='rep-face/'+id+'.png';
 document.querySelector('meta[name="apple-mobile-web-app-title"]').content=N[id];})();
