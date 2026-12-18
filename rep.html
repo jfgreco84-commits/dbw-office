@@ -7,6 +7,14 @@
 <meta name="apple-mobile-web-app-title" content="Rep Dash">
 <meta name="theme-color" content="#141925">
 <link rel="apple-touch-icon" href="rep-icon-180.png">
+<script>
+// Each rep's Home Screen icon is that rep's face, and its name is the rep's nickname. A rep with no face keeps the frog.
+(function(){var q=new URLSearchParams(location.search),id=q.get('id')||q.get('rep')||'',
+N={W603:'Batman',W762:'Kerry',W784:'Froggy',W839:'Ronny B',W849:'JB',W909:'Luis',W930:'Miz',W934:'Les',W938:'Geoff',W962:'Cutty',W973:'TJ',W983:'Snacks'};
+if(!N[id])return;
+document.querySelector('link[rel="apple-touch-icon"]').href='rep-face/'+id+'.png';
+document.querySelector('meta[name="apple-mobile-web-app-title"]').content=N[id];})();
+</script>
 <link rel="icon" type="image/png" sizes="192x192" href="rep-icon-192.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
