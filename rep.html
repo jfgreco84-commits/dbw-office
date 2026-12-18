@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#141925">
 <link rel="apple-touch-icon" href="rep-icon-180.png">
 <script>
-// Each rep's Home Screen icon is that rep's face, and its name is the rep's nickname. A rep with no face keeps the frog.
+// Each rep's Home Screen icon is that rep's face over a gold STATS banner, so it can't be mistaken for the icon of the rep's customer website. A rep with no face keeps the frog.
 (function(){var q=new URLSearchParams(location.search),id=q.get('id')||q.get('rep')||'',
-N={W603:'Batman',W762:'Kerry',W784:'Froggy',W839:'Ronny B',W849:'JB',W909:'Luis',W930:'Miz',W934:'Les',W938:'Geoff',W962:'Cutty',W973:'TJ',W983:'Snacks'};
+N={W603:'Batman Stats',W762:'Kerry Stats',W784:'Froggy Stats',W839:'Ronny Stats',W849:'JB Stats',W909:'Luis Stats',W930:'Miz Stats',W934:'Les Stats',W938:'Geoff Stats',W962:'Cutty Stats',W973:'TJ Stats',W983:'Snacks Stats'};
 if(!N[id])return;
 document.querySelector('link[rel="apple-touch-icon"]').href='rep-face/'+id+'.png';
 document.querySelector('meta[name="apple-mobile-web-app-title"]').content=N[id];})();
