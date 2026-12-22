@@ -14,6 +14,7 @@ const css=`.vc{background:#121826;border:1px solid #2a3040;border-radius:12px;pa
 .vc-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
 .vc-top div{background:#1a2535;border-radius:10px;padding:12px 8px;text-align:center;color:#aab4c6;font-size:13px}
 .vc-top b{display:block;color:#fff;font-size:21px;margin-top:4px}.vc-top div+div b{color:#4caf7d}
+.vc-life{background:#1c2416;border:2px solid #f5a623;border-radius:10px;padding:12px 8px;text-align:center;margin-bottom:12px}.vc-life span{display:block;color:#c8d0de;font-size:13px;line-height:1.5}.vc-life b{display:block;color:#f5a623;font-size:32px;margin:2px 0}
 .vc table{width:100%;border-collapse:collapse}.vc th,.vc td{padding:11px 8px;text-align:right;white-space:nowrap;font-size:15px;border-bottom:1px solid #232b3b;background:none}
 .vc th{font-size:13px;color:#f5a623;text-transform:none;letter-spacing:0}.vc th:first-child,.vc td:first-child{text-align:left;color:#fff;font-weight:700}
 .vc td.c{color:#4caf7d;font-weight:700}.vc td.n{color:#e05555}.vc td.x{color:#8f9bb0}
@@ -36,6 +37,9 @@ window.salesByYear=function(el,D,repId){
   const net=(id,y)=>y===LIVE?D.months.map(m=>liveNet(id,m)):(id?(H.reps[id]||{})[y]:H.office[y])||[];
   const comm=(id,y)=>y===LIVE?D.months.map(m=>liveComm(id,m)):null;
   const years=()=>[LIVE,...Object.keys(rep?H.reps[rep]||{}:H.office).map(Number).sort((a,b)=>b-a)].filter(y=>y!==LIVE||!rep||D.monthly.some(r=>r.rep_id===rep)||D.payroll.some(p=>p.rep_id===rep));
+  // lifetime = every closed year on file plus this year so far, so it moves with each daily load
+  const yearsOf=id=>[LIVE,...Object.keys(id?H.reps[id]||{}:H.office).map(Number)], life=id=>sum(yearsOf(id).map(y=>sum(net(id,y))));
+  const first=id=>Math.min(...yearsOf(id).filter(y=>net(id,y).some(v=>v)),LIVE);
   const cell=(n,live,c)=>`<td class="${n==null?'x':n<-.004?'n':c||''}">${money(n,live)}</td>`;
   function draw(){
     const ys=years(); if(year!=='all'&&!ys.includes(year))year=ys[0];
@@ -43,8 +47,9 @@ window.salesByYear=function(el,D,repId){
     if(year==='all'){
       const list=ys.map(y=>[y,sum(net(rep,y)),comm(rep,y)?sum(comm(rep,y)):null]);
       tn=sum(list.map(r=>r[1]));tc=null;
-      head='<th>Year</th><th>Net sales</th><th>Commission</th>';
-      rows=list.map(r=>`<tr class="go" data-y="${r[0]}"><td><button>${r[0]}${r[0]===LIVE?' so far':''}</button></td>${cell(r[1])}${cell(r[2],false,'c')}</tr>`).join('')+`<tr class="tot"><td>Total</td>${cell(tn)}<td class="x">—</td></tr>`;
+      head='<th>Year</th><th>Net sales</th><th>Running total</th><th>Commission</th>';let run=tn;
+      rows=list.map(r=>`<tr class="go" data-y="${r[0]}"><td><button>${r[0]}${r[0]===LIVE?' so far':''}</button></td>${cell(r[1])}${cell((run-=r[1],run+r[1]))}${cell(r[2],false,'c')}</tr>`).join('');
+      if(!rep)rows+=`<tr><th style="padding-top:22px">Rep, lifetime</th><th></th><th></th><th></th></tr>`+[...new Set([...D.monthly.map(r=>r.rep_id),...Object.keys(H.reps)])].filter(id=>id!=='TERM').map(id=>[id,life(id)]).sort((a,b)=>b[1]-a[1]).map(r=>`<tr class="go" data-r="${r[0]}"><td><button>${name(r[0])}</button></td><td class="x">since ${first(r[0])}</td>${cell(r[1])}<td></td></tr>`).join('');
       note='Tap a year to see its months. ';
     }else{
       const n=net(rep,year),c=comm(rep,year);tn=sum(n);tc=c?sum(c):null;
@@ -66,9 +71,10 @@ window.salesByYear=function(el,D,repId){
     const reps=[...new Set([...D.ranked,...D.monthly.map(r=>r.rep_id),...Object.keys(H.reps)])].filter(id=>id!=='TERM');
     const opts=reps.map(id=>`<option value="${id}"${id===rep?' selected':''}>${name(id)}</option>`).join('');
     const pos=(el.querySelector('.vc-years')||{}).scrollLeft||0;
-    el.innerHTML=`<div class="vc${live&&spiff&&rep?' five':''}">${all?`<select aria-label="Pick a rep"><option value="">All reps</option>${opts}</select>`:''}
+    el.innerHTML=`<div class="vc${(live&&spiff&&rep)||year==='all'?' five':''}">${all?`<select aria-label="Pick a rep"><option value="">All reps</option>${opts}</select>`:''}
       <div class="vc-years">${[...ys,...(ys.length>1?['all']:[])].map(y=>`<button data-y="${y}" aria-pressed="${y===year}">${y==='all'?'All years':y}</button>`).join('')}</div>
-      <div class="vc-top"><div>${year==='all'?'All years':year} net sales<b>${money(tn,live)}</b></div><div>${year==='all'?LIVE:year} commission<b>${year==='all'?money(sum(comm(rep,LIVE)),true):tc==null?'Not on file':money(tc,true)}</b></div></div>
+      <div class="vc-life"><span>${rep?name(rep):'Office'} lifetime sales</span><b>${money(life(rep))}</b><span>since ${first(rep)}, counting this year so far · ${money(sum(comm(rep,LIVE)))} commission since Jan 2026</span></div>
+      ${year==='all'?'':`<div class="vc-top"><div>${year} net sales<b>${money(tn,live)}</b></div><div>${year} commission<b>${tc==null?'Not on file':money(tc,true)}</b></div></div>`}
       <div style="overflow-x:auto"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div><p>${note}</p></div>`;
     el.querySelector('.vc-years').scrollLeft=pos;
   }
