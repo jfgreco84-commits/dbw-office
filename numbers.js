@@ -18,3 +18,12 @@ function tieOut(D){
   D.comm_ytd={};D.payroll.forEach(p=>D.comm_ytd[p.rep_id]=r2((D.comm_ytd[p.rep_id]||0)+(p.grand_total||0)));
   D.ranked.sort((a,b)=>((D.ytd[b]||{}).net_sales||0)-((D.ytd[a]||{}).net_sales||0));
 }
+// A month is final only when its last day has passed AND the sales loaded run through that day, or a later month is in.
+// end is the month's last day, YYYY-MM-DD. "Data through December 18, 2026" comes from D.generated.
+function monthFinal(D,m,end){
+  const day=s=>{const [y,mo,d]=s.split('-').map(Number);return new Date(y,mo-1,d);},today=new Date();today.setHours(0,0,0,0);
+  if(today<=day(end))return false;
+  if(Math.max(...D.months)>m)return true;
+  const t=/([A-Z][a-z]+ \d{1,2}, \d{4})/.exec(D.generated||''),thru=t?new Date(t[1]):null;
+  return !thru||isNaN(thru)||thru>=day(end);
+}

@@ -10747,7 +10747,8 @@ const D={
     "W784": 22250.52,
     "W962": 1287.01,
     "W973": 760.64,
-    "W930": 9905.95
+    "W930": 9905.95,
+    "W953": 113.21
   },
   "bonus_months_confirmed": [
     "January",
@@ -10769,7 +10770,7 @@ try{D.ranked.sort((a,b)=>(((D.ytd[b]||{}).net_sales)||0)-(((D.ytd[a]||{}).net_sa
 // office summary and qTotals, which filter them explicitly). This is intentional design.
 // W784 (GSM, Justin Greco) is in D.ranked but intentionally absent from D.rep_apps (no public rep page).
 function fmt$(n){return n==null||isNaN(n)?'—':(Number(n)<=-0.005?'-$':'$')+Math.abs(Number(n)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function muClass(mu){return mu>=1.8?'mu-hi':mu>=1.6?'mu-mid':'mu-lo'}
+function muClass(mu){return mu>=1.75?'mu-hi':mu>=1.6?'mu-mid':'mu-lo'}
 
 document.getElementById('gen-ts').textContent='Last updated: '+D.generated;
 
@@ -10859,7 +10860,7 @@ let ptGross=0,ptCogs=0,ptComm=0,ptBonus=0;
   const ids=rid==='FORMER'?former:[rid];
   const r=rid==='FORMER'?{name:'Former reps'}:(D.roster[rid]||{name:rid,nick:'',scale:'new_guy'});
   const comm=commOf(ids);
-  const bonus=D.bonus_ytd&&D.bonus_ytd[rid]!=null?D.bonus_ytd[rid]:null;
+  const paid=ids.filter(x=>D.bonus_ytd&&D.bonus_ytd[x]!=null),bonus=paid.length?paid.reduce((a,x)=>a+D.bonus_ytd[x],0):null;
   const gross=sumOf(ids,'net_sales'),cogs=sumOf(ids,'cogs');
   const grossP=gross-cogs;
   const netP=gross-cogs-comm-(bonus||0);
@@ -10890,7 +10891,7 @@ document.getElementById('profit-body').innerHTML=profHtml;
 // ── INDIVIDUAL BONUS PAYOUT TABLE ──────────────────────────────
 const JAN_B={'W603':844.22,'W784':2242.78,'W959':318.86,'W962':674.49,'W973':760.64,'W983':1350.11};
 const MAR_B={'W603':20322.03,'W784':20007.74,'W839':1724.53,'W930':9905.95,'W953':113.21,'W962':612.52,'W983':5353.04};
-const bonusReps=D.ranked.filter(r=>JAN_B[r]||MAR_B[r]);
+const bonusReps=[...D.ranked,...former].filter(r=>JAN_B[r]||MAR_B[r]);
 let bHtml='';
 let bTotJ=0,bTotM=0;
 bonusReps.forEach(rid=>{
@@ -11000,9 +11001,9 @@ D.ranked.forEach((rid,i)=>{
     <div class="rep-body">
       <div class="rep-stats">
         <div class="stat-box"><div class="sl">Net Sales</div><div class="sv" style="color:#f5a623">${fmt$(y.net_sales)}</div></div>
-        <div class="stat-box"><div class="sl">Net Profit</div><div class="sv" style="color:#4caf7d">${fmt$(np)}</div></div>
+        <div class="stat-box"><div class="sl">After Commission</div><div class="sv" style="color:#4caf7d">${fmt$(np)}</div></div>
         <div class="stat-box"><div class="sl">Commission YTD</div><div class="sv" style="color:#4caf7d">${fmt$(comm)}</div></div>
-        <div class="stat-box"><div class="sl">Avg M/U</div><div class="sv" style="color:#${((y.sales||0)/(y.cogs||1))>=1.8?'4caf7d':((y.sales||0)/(y.cogs||1))>=1.6?'f5a623':'e05555'}">${D.ytd.hasOwnProperty(rid)?((y.sales||0)/(y.cogs||1)).toFixed(3):'—'}</div></div>
+        <div class="stat-box"><div class="sl">Avg M/U</div><div class="sv" style="color:#${((y.sales||0)/(y.cogs||1))>=1.75?'4caf7d':((y.sales||0)/(y.cogs||1))>=1.6?'f5a623':'e05555'}">${D.ytd.hasOwnProperty(rid)?((y.sales||0)/(y.cogs||1)).toFixed(3):'—'}</div></div>
         <div class="stat-box"><div class="sl">Gross Sales</div><div class="sv">${fmt$(y.sales)}</div></div>
         <div class="stat-box"><div class="sl">Returns</div><div class="sv" style="color:#e05555">${(y.returns||0)?fmt$(y.returns):'—'}</div></div>
         <div class="stat-box"><div class="sl">Collections</div><div class="sv" style="color:#4a9eff">${coll?fmt$(coll):'—'}</div></div>
@@ -11010,7 +11011,7 @@ D.ranked.forEach((rid,i)=>{
       </div>
       <div style="font-size:11px;font-weight:700;color:#8892a4;text-transform:uppercase;margin-bottom:6px">Monthly</div>
       <table class="inner">
-        <thead><tr><th>Month</th><th>Gross</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Net Profit</th></tr></thead>
+        <thead><tr><th>Month</th><th>Gross</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Before Commission</th></tr></thead>
         <tbody>${mRows}</tbody>
       </table>
       <div style="font-size:11px;font-weight:700;color:#8892a4;text-transform:uppercase;margin:14px 0 6px">Pay Periods — Commission Earned</div>
@@ -11044,12 +11045,11 @@ const _maxMonth = Math.max.apply(null, D.months);
 // Fiscal month ends (2026). Once the data's last month has closed, its quarter is FINAL even
 // before the next month's numbers arrive (Sept closed Oct 2, so Q3 is final on Oct 5).
 const _FISCAL_END=['2026-01-30','2026-02-27','2026-04-03','2026-05-01','2026-06-05','2026-07-03','2026-07-31','2026-09-04','2026-10-02','2026-11-06','2026-12-04','2026-12-31'];
-const _today=new Date();_today.setHours(0,0,0,0);
-const _monthClosed=m=>{const e=_FISCAL_END[m-1];if(!e)return false;const [y,mo,d]=e.split('-').map(Number);return _today>new Date(y,mo-1,d);};
+const _monthClosed=m=>monthFinal(D,m,_FISCAL_END[m-1]);
 const _curMonth = _monthClosed(_maxMonth) ? _maxMonth+1 : _maxMonth;
 const _curQ = _curMonth<=3?1:_curMonth<=6?2:_curMonth<=9?3:4;
 const qStatus = {};
-[1,2,3,4].forEach(q=>{ qStatus[q] = q<_curQ ? 'FINAL' : q===_curQ ? 'IN PROGRESS' : 'UPCOMING'; });
+[1,2,3,4].forEach(q=>{ qStatus[q] = q<_curQ||_curMonth>12 ? 'FINAL' : q===_curQ ? 'IN PROGRESS' : 'UPCOMING'; });
 
 function pctBar(pct, color){
   const w = Math.min(pct,100).toFixed(1);

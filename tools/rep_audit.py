@@ -2,7 +2,7 @@
    python tools/rep_audit.py
 Every month must also tie to the WI total in tools/wi_totals.json (JJ's finals, Colin's latest sheet).
 Exit code 1 and a list of problems if anything is off. Prints totals only, never order notes."""
-import json, os, sys
+import json, re, os, sys
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -89,6 +89,9 @@ def audit(rep, gsm, totals, spiffs=None):
     for k in ("generated", "monthly", "ytd", "may_mtd", "may_day", "comm_ytd", "bonus_ytd", "roster", "rep_apps"):
         if rep.get(k) != gsm.get(k):
             bad.append(f"rep.html and index.html disagree on {k}")
+    checks = lambda d: sorted((p["rep_id"], p["payday"], p["gross_commission"], p["grand_total"]) for p in d["payroll"])
+    if checks(rep) != checks(gsm):
+        bad.append("rep.html and index.html disagree on the paychecks")
     return bad
 
 
@@ -96,5 +99,12 @@ if __name__ == "__main__":
     read = lambda name: json.load(open(os.path.join(ROOT, name), encoding="utf-8"))
     spiffs = read("spiffs.json") if os.path.exists(os.path.join(ROOT, "spiffs.json")) else None
     problems = audit(derive(load("rep.html", 'id="__dbw"')), derive(load("index.html", "const D=")), read("tools/wi_totals.json"), spiffs)
+    # The bonus table on the GSM page is typed in by month; it has to add up to the yearly bonus in the data.
+    page, typed = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read(), {}
+    for table in re.findall(r"const [A-Z]{3}_B=\{(.*?)\};", page):
+        for rid, amt in re.findall(r"'(W\d+)':([\d.]+)", table):
+            typed[rid] = round(typed.get(rid, 0) + float(amt), 2)
+    if typed != load("index.html", "const D=")["bonus_ytd"]:
+        problems.append("the bonus table on index.html does not add up to bonus_ytd")
     print("\n".join(problems) if problems else "All rep numbers agree.")
     sys.exit(1 if problems else 0)

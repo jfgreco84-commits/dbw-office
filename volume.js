@@ -58,7 +58,7 @@ window.salesByYear=function(el,D,repId){
         const list=ids.map(id=>[id,sum(net(id,year)),c?sum(comm(id,year)):null]).sort((a,b)=>b[1]-a[1]);
         const gap=Math.round((tn-sum(list.map(r=>r[1])))*100)/100;
         head='<th>Rep</th><th>Net sales</th><th>Commission</th>';
-        rows=list.map(r=>`<tr class="go" data-r="${r[0]}"><td><button>${name(r[0])}</button></td>${cell(r[1],live)}${cell(r[2],live,'c')}</tr>`).join('')+(Math.abs(gap)>1?`<tr><td>Not listed by rep</td>${cell(gap,live)}<td class="x">—</td></tr>`:'')+`<tr class="tot"><td>Office</td>${cell(tn,live)}${cell(tc,live,'c')}</tr>`;
+        rows=list.map(r=>`<tr class="go" data-r="${r[0]}"><td><button>${name(r[0])}</button></td>${cell(r[1],live)}${cell(r[2],live,'c')}</tr>`).join('')+(Math.abs(gap)>1?`<tr><td>New hires & retired</td>${cell(gap,live)}<td class="x">—</td></tr>`:'')+`<tr class="tot"><td>Office</td>${cell(tn,live)}${cell(tc,live,'c')}</tr>`;
         note='Tap a rep to see their months. ';
       }else{
         const five=live&&spiff,sp=m=>(spiff[m]||[0])[0];
@@ -73,7 +73,7 @@ window.salesByYear=function(el,D,repId){
     const pos=(el.querySelector('.vc-years')||{}).scrollLeft||0;
     el.innerHTML=`<div class="vc${(live&&spiff&&rep)||year==='all'?' five':''}">${all?`<select aria-label="Pick a rep"><option value="">All reps</option>${opts}</select>`:''}
       <div class="vc-years">${[...ys,...(ys.length>1?['all']:[])].map(y=>`<button data-y="${y}" aria-pressed="${y===year}">${y==='all'?'All years':y}</button>`).join('')}</div>
-      <div class="vc-life"><span>${rep?name(rep):'Office'} lifetime sales</span><b>${money(life(rep))}</b><span>since ${first(rep)}, counting this year so far · ${money(sum(comm(rep,LIVE)))} commission since Jan 2026</span></div>
+      <div class="vc-life"><span>${rep?name(rep):'Office'} lifetime sales</span><b>${money(life(rep))}</b><span>on file since ${first(rep)}, counting this year so far</span><span>${money(sum(comm(rep,LIVE)))} commission since Jan 2026</span></div>
       ${year==='all'?'':`<div class="vc-top"><div>${year} net sales<b>${money(tn,live)}</b></div><div>${year} commission<b>${tc==null?'Not on file':money(tc,true)}</b></div></div>`}
       <div style="overflow-x:auto"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div><p>${note}</p></div>`;
     el.querySelector('.vc-years').scrollLeft=pos;
