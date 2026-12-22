@@ -1,7 +1,7 @@
-/* Codes for the rep pages and for spiff pay on the GSM page. Spiff numbers are never in this repo or on this site: they
-   come from the office database, which gives out one rep's pay for that rep's code (GSM code: every rep). A right code
+/* Codes for the rep pages and the GSM page. Spiff pay and past years' sales are never in this repo or on this site: they
+   come from the office database, which gives out one rep's numbers for that rep's code (GSM code: every rep). A right code
    gets this phone its own saved key, so the code is typed once. 10 wrong codes in a day locks new sign-ins for that rep.
-   The rep page draws nothing until it is unlocked. That keeps people out of the page, but the sales and commission data
+   Nothing shows until the page is unlocked. That keeps people out of the page, but this year's sales and commission data
    is still in rep.html and index.html, which are public files. */
 (function(){
 const URL_='https://ylotwhvkrlobrpdmngul.supabase.co/rest/v1/rpc/',KEY='sb_publishable_WeQ8Xw3xKkTr1KqRyRt_Iw_IT1_qph4';
@@ -11,7 +11,7 @@ const k=who=>'dbw_code_'+who;
 const store={get(w){try{return localStorage.getItem(k(w));}catch(e){return null;}},set(w,v){try{localStorage.setItem(k(w),v);}catch(e){}},del(w){try{localStorage.removeItem(k(w));}catch(e){}}};
 const S='background:#0f1825;border:2px solid #4caf7d66;border-radius:10px;padding:22px 18px;text-align:center;max-width:420px;margin:0 auto';
 const BTN='display:block;margin:12px auto 0;min-width:150px;padding:12px 18px;font-size:16px;font-weight:800;border:0;border-radius:8px;background:#4caf7d;color:#06120b;cursor:pointer';
-const mine=(who,rep,d)=>who==='GSM'&&rep!=='GSM'?{year:d.year,through:d.through,months:(d.reps||{})[rep]||{}}:d;
+const mine=(who,rep,d)=>who==='GSM'&&rep!=='GSM'?{year:d.year,through:d.through,months:(d.reps||{})[rep]||{},history:{office:{},reps:{[rep]:((d.history||{}).reps||{})[rep]||{}}}}:d;
 /* Ask for a code. On a rep page the 6-digit GSM code works too. */
 function ask(rep,box,title,btn,done,msg){
   const n=rep==='GSM'?6:4;
@@ -37,21 +37,17 @@ async function saved(rep){
 }
 const hasKey=rep=>!!(store.get(rep)||store.get('GSM'));
 /* Offline with a saved key: say so and let them try the spiffs again. */
-function retry(box,go){box.innerHTML=`<div style="${S};color:#e0b84c">Could not load your spiffs right now.<br><button style="${BTN}">Try again</button></div>`;box.querySelector('button').onclick=go;}
-/* GSM page: only the spiff table waits for the code. */
-window.spiffPay=function(rep,box,show){
-  const go=()=>{if(!hasKey(rep))return ask(rep,box,'Spiff pay','Show spiffs',show);
-    box.innerHTML=`<div style="${S};color:#aab4c6">Loading spiffs...</div>`;
-    saved(rep).then(d=>{box.innerHTML='';d?show(d):go();}).catch(()=>retry(box,go));};
-  go();
-};
-/* Rep page: open() draws the page and returns the function that adds the spiff numbers. */
+function retry(box,go,what){box.innerHTML=`<div style="${S};color:#e0b84c">${what||'Could not load your spiffs right now.'}<br><button style="${BTN}">Try again</button></div>`;box.querySelector('button').onclick=go;}
+/* open() draws the page and returns the function that adds the spiff numbers. Past years are needed to draw (the lifetime
+   total uses them), so a copy stays on this phone for when the database can't be reached; with no copy, nothing opens. */
 window.repLock=function(rep,name,open){
-  const box=document.getElementById('lock'),start=d=>{document.body.classList.remove('locked');const add=open();if(d)add(d);return add;};
-  const askNow=()=>ask(rep,box,name+"'s page",'Open my page',start);
+  const box=document.getElementById('lock'),hk='dbw_past_'+rep,past=()=>{try{return JSON.parse(localStorage.getItem(hk));}catch(e){return null;}},
+    start=d=>{const h=d?d.history:past();window.WI_HISTORY=h;if(d)try{localStorage.setItem(hk,JSON.stringify(h));}catch(e){}
+    document.body.classList.remove('locked');const add=open();if(d)add(d);return add;};
+  const askNow=()=>ask(rep,box,rep==='GSM'?name:name+"'s page",'Open my page',start);
   if(!hasKey(rep))return askNow();
   box.innerHTML='<div style="color:#aab4c6;text-align:center;padding:40px">Opening your page...</div>';
-  saved(rep).then(d=>{box.innerHTML='';d?start(d):askNow();}).catch(()=>{box.innerHTML='';const add=start(null),sb=document.getElementById('spiff-box');
+  saved(rep).then(d=>{box.innerHTML='';d?start(d):askNow();}).catch(()=>{if(!past())return retry(box,()=>repLock(rep,name,open),'Could not open your page right now.');box.innerHTML='';const add=start(null),sb=document.getElementById('spiff-box');
     const go=()=>{sb.innerHTML=`<div style="${S};color:#aab4c6">Loading spiffs...</div>`;saved(rep).then(d=>{if(d){sb.innerHTML='';add(d);}else location.reload();}).catch(()=>retry(sb,go));};retry(sb,go);});
 };
 })();

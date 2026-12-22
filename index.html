@@ -63,8 +63,12 @@ a.rep-link:hover{text-decoration:underline}
 .rank-2 td:first-child{color:#aaa}
 .rank-3 td:first-child{color:#cd7f32}
 </style>
+<style>#lock{padding:48px 16px}
+body.locked>:not(#lock){display:none!important}
+body:not(.locked)>#lock{display:none}</style>
 </head>
-<body>
+<body class="locked">
+<div id="lock"></div>
 <div style="text-align:center;padding:8px 0 4px;background:#0a0a1a;border-bottom:1px solid #1a1a2e;">
   <a href="https://jfgreco84-commits.github.io/dbw-office/board.html"
      style="display:inline-block;padding:8px 26px;background:#003a50;border:1px solid #00c8ff;border-radius:20px;color:#00c8ff;font-size:14px;font-weight:900;text-decoration:none;font-family:Arial,sans-serif;letter-spacing:1px;">
@@ -155,7 +159,6 @@ a.rep-link:hover{text-decoration:underline}
 
 <div style="text-align:center;padding:24px 0 40px;font-size:11px;color:#3a4255;letter-spacing:1px">DIAMOND BLADE WAREHOUSE &nbsp;·&nbsp; WISCONSIN OFFICE &nbsp;·&nbsp; GSM COMMAND CENTER &nbsp;·&nbsp; 2026</div>
 <script src="numbers.js"></script>
-<script src="rep-history.js"></script>
 <script src="volume.js"></script>
 <script src="spiff-pay.js"></script>
 <script>
@@ -11125,9 +11128,10 @@ let qHtml = '';
 document.getElementById('quarterly-section').innerHTML = qHtml;
 // ── END QUARTERLY GOALS ──────────────────────────────────────
 
-if(window.salesByYear)salesByYear(document.getElementById('sales-by-year'),D);
-// ── SPIFF PAYOUTS: from the office database, copied from the Wisco spiff log. Needs the GSM code (spiff-pay.js). ──
-if(window.spiffPay)spiffPay('GSM',document.getElementById('spiff-box'),x=>{
+// ── LOCK: the page shows only after the GSM code is entered on this phone (spiff-pay.js). Past years and spiffs come with it. ──
+repLock('GSM','GSM app',()=>{salesByYear(document.getElementById('sales-by-year'),D);
+// ── SPIFF PAYOUTS: from the office database, copied from the Wisco spiff log. ──
+return x=>{
   if(!x||!x.reps)return;
   const ids=Object.keys(x.reps).map(id=>[id,Object.values(x.reps[id]).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0])]).sort((a,b)=>b[1][0]-a[1][0]);
   const whole=n=>n?fmt$(n).replace(/\.00$/,''):'—',col=m=>ids.reduce((a,[id])=>a+((x.reps[id][m]||[0])[0]),0),sum=i=>ids.reduce((a,r)=>a+r[1][i],0);
@@ -11137,7 +11141,7 @@ if(window.spiffPay)spiffPay('GSM',document.getElementById('spiff-box'),x=>{
     +`<tr class="total-tr"><td>TOTAL</td>${cells(sum(0),sum(1))}${D.months.map(m=>`<td>${whole(col(m))}</td>`).join('')}</tr>`;
   document.getElementById('spiff-note').textContent='Spiff cash earned by month, from the Wisco spiff log. A minus under Owed means paid ahead.'+(x.through?' Sales through '+new Date(x.through+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})+'.':'')+(x.checked?' Last checked against the log '+new Date(x.checked).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':'');
   document.getElementById('spiff-table').hidden=false;
-});
+};});
 
 function tog(el){
   const b=el.nextElementSibling;

@@ -1,5 +1,5 @@
 // Sales & Commission by Year: one section, used by rep.html (one rep) and index.html (every rep).
-// 2026 is read from the page's own data. 2016 to 2025 net sales come from rep-history.js.
+// 2026 is read from the page's own data. 2016 to 2025 net sales come from the office database after the code is entered (spiff-pay.js).
 (function(){
 const ENDS=['2026-01-30','2026-02-27','2026-04-03','2026-05-01','2026-06-05','2026-07-03','2026-07-31','2026-09-04','2026-10-02','2026-11-06','2026-12-04','2026-12-31'];
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'],LIVE=2026;
