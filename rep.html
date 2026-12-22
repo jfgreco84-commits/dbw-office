@@ -24970,7 +24970,7 @@ function renderOrders(ppKey){
         <span>Sell: <strong>${fmt$(o.sell_total)}</strong></span>
         <span>COGS: <strong>${fmt$(o.cogs_total)}</strong></span>
         <span>Gross Profit: <strong style="color:#4caf7d">${fmt$(grossP)}</strong></span>
-        <span>M/U: <strong><span class="mu-chip ${mu>=1.75?'mu-hi':mu>=1.60?'mu-mid':'mu-lo'}">${mu.toFixed(3)}</span></strong></span>
+        <span>M/U: <strong>${mu>0?`<span class="mu-chip ${mu>=1.75?'mu-hi':mu>=1.60?'mu-mid':'mu-lo'}">${mu.toFixed(3)}</span>`:'—'}</strong></span>
         <span>Commission: <strong style="color:${o.comm_total<0?'#e05555':'#4caf7d'}">${fmt$(o.comm_total)}</strong></span>
       </div>
     </div>`;
