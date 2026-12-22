@@ -65,7 +65,6 @@ a.rep-link:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<a class="hist-btn" href="https://jfgreco84-commits.github.io/wi-sales-history/" style="position:fixed;top:14px;right:18px;z-index:9999;background:#c9a84c;color:#050e1d;font-weight:700;font-size:13px;padding:8px 16px;border-radius:6px;text-decoration:none;letter-spacing:0.5px;box-shadow:0 2px 8px rgba(0,0,0,0.4);">📊 Historical Data</a>
 <div style="text-align:center;padding:8px 0 4px;background:#0a0a1a;border-bottom:1px solid #1a1a2e;">
   <a href="https://jfgreco84-commits.github.io/dbw-office/board.html"
      style="display:inline-block;padding:8px 26px;background:#003a50;border:1px solid #00c8ff;border-radius:20px;color:#00c8ff;font-size:14px;font-weight:900;text-decoration:none;font-family:Arial,sans-serif;letter-spacing:1px;">
@@ -80,17 +79,25 @@ a.rep-link:hover{text-decoration:underline}
   <div style="font-size:11px;color:#5a6375" id="gen-ts"></div>
 </header>
 <div class="container">
+  <nav class="jump" aria-label="Jump to">
+    <a href="#go-sales">📊 Sales &amp; Commission by Rep and Year</a>
+    <a href="#go-board">🏆 Leaderboard</a><a href="#go-months">📅 Office by Month</a>
+    <a href="#go-reps">👥 Rep Details</a><a href="#go-profit">💰 Profit</a><a href="#spiff-wrap" id="jump-spiffs" hidden>🎁 Spiffs</a>
+    <a href="https://jfgreco84-commits.github.io/wi-sales-history/">🗂 Full History</a>
+  </nav>
   <div class="section-title">Office Totals — 2026 YTD (Net)</div>
   <div class="hero" id="office-hero"></div>
 
   
+  <div class="section-title" id="go-sales">📊 Sales &amp; Commission by Rep and Year</div>
+  <div id="sales-by-year"></div>
   <!-- QUARTERLY GOALS -->
   <div class="section-title">Quarterly Goals — Office Net Sales</div>
   <div id="quarterly-section"></div>
 <div id="spiff-wrap" hidden><div class="section-title">🎁 Spiff Payouts for the Year</div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main"><thead id="spiff-head"></thead><tbody id="spiff-body"></tbody></table></div>
   <div id="spiff-note" style="font-size:12px;color:#8892a4;margin-top:6px;padding:0 4px"></div></div>
-<div class="section-title">Monthly Office Summary</div>
+<div class="section-title" id="go-months">Monthly Office Summary</div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="monthly-office">
     <thead><tr>
       <th style="text-align:left">Month</th><th>Gross Sales</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Before Commission</th><th style="color:#f5a623;white-space:nowrap">After Commission</th><th>Avg M/U</th>
@@ -99,7 +106,7 @@ a.rep-link:hover{text-decoration:underline}
   </table></div>
 
   <div style="font-size:10px;color:#8892a4;margin-top:6px;padding:0 4px"><strong style="color:#f5a623">After Commission</strong> = Net Sales − COGS − commission checks, by payday. Hourly pay and bonuses are not taken out.</div>
-  <div class="section-title">YTD Leaderboard — Net Sales</div>
+  <div class="section-title" id="go-board">YTD Leaderboard — Net Sales</div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="leaderboard">
     <thead><tr>
       <th>#</th><th>Rep</th><th>Net Sales</th><th>After Commission</th><th>Returns</th><th>Collections</th><th>Avg M/U</th><th>Commission YTD</th>
@@ -107,10 +114,10 @@ a.rep-link:hover{text-decoration:underline}
     <tbody id="lb-body"></tbody>
   </table></div>
 
-  <div class="section-title">Individual Rep Breakdown</div>
+  <div class="section-title" id="go-reps">Individual Rep Breakdown</div>
   <div id="rep-list"></div>
 </div>
-<div class="section-title" style="margin-top:48px;border-color:#2a4a2a">💰 PROFIT BREAKDOWN — ALL REPS YTD</div>
+<div class="section-title" id="go-profit" style="margin-top:48px;border-color:#2a4a2a">💰 PROFIT BREAKDOWN — ALL REPS YTD</div>
 <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
 <table id="profit-table" style="width:100%">
   <thead><tr>
@@ -147,6 +154,8 @@ a.rep-link:hover{text-decoration:underline}
 
 <div style="text-align:center;padding:24px 0 40px;font-size:11px;color:#3a4255;letter-spacing:1px">DIAMOND BLADE WAREHOUSE &nbsp;·&nbsp; WISCONSIN OFFICE &nbsp;·&nbsp; GSM COMMAND CENTER &nbsp;·&nbsp; 2026</div>
 <script src="numbers.js"></script>
+<script src="rep-history.js"></script>
+<script src="volume.js"></script>
 <script>
 const D={
   "generated": "Data through December 18, 2026",
@@ -11114,6 +11123,7 @@ let qHtml = '';
 document.getElementById('quarterly-section').innerHTML = qHtml;
 // ── END QUARTERLY GOALS ──────────────────────────────────────
 
+if(window.salesByYear)salesByYear(document.getElementById('sales-by-year'),D);
 // ── SPIFF PAYOUTS: from spiffs.json, exported from the Wisco spiff log. Hidden until that file is there. ──
 fetch('spiffs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{
   if(!x||!x.reps)return;
@@ -11124,7 +11134,7 @@ fetch('spiffs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{
   document.getElementById('spiff-body').innerHTML=ids.map(([id,t])=>`<tr><td style="white-space:nowrap">${(D.roster[id]||{name:id}).name}</td>${cells(t[0],t[1])}${D.months.map(m=>`<td>${whole((x.reps[id][m]||[0])[0])}</td>`).join('')}</tr>`).join('')
     +`<tr class="total-tr"><td>TOTAL</td>${cells(sum(0),sum(1))}${D.months.map(m=>`<td>${whole(col(m))}</td>`).join('')}</tr>`;
   document.getElementById('spiff-note').textContent='Spiff cash earned by month, from the Wisco spiff log. A minus under Owed means paid ahead.';
-  document.getElementById('spiff-wrap').hidden=false;
+  document.getElementById('spiff-wrap').hidden=false;document.getElementById('jump-spiffs').hidden=false;
 }).catch(()=>{});
 
 function tog(el){
