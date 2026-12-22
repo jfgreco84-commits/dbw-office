@@ -1,7 +1,9 @@
 """Checks that the numbers in rep.html and index.html agree with each other. Run after every data sync:
    python tools/rep_audit.py
+Every month must also tie to the WI total in tools/wi_totals.json (JJ's finals, Colin's latest sheet).
 Exit code 1 and a list of problems if anything is off. Prints totals only, never order notes."""
 import json, os, sys
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEYS = ("sales", "cogs", "returns", "collections", "net_sales")
@@ -13,7 +15,29 @@ def load(name, anchor):
     return json.JSONDecoder().raw_decode(text[start:])[0]
 
 
-def audit(rep, gsm):
+def derive(D):
+    """The same steps the pages run on open (numbers.js), so only real mismatches are reported."""
+    for r in D["monthly"]:
+        for k in KEYS:
+            r[k] = r.get(k) or 0
+        gap = round(r["sales"] - r["returns"] - r["collections"] - r["net_sales"], 2)
+        if abs(gap) > 0.005 and round(r["returns"] + gap, 2) >= 0:
+            r["returns"] = round(r["returns"] + gap, 2)
+        r["mu"] = r["sales"] / r["cogs"] if r["cogs"] > 0 else 0
+    for rid in set(D["ytd"]) | {r["rep_id"] for r in D["monthly"]}:
+        rows = [r for r in D["monthly"] if r["rep_id"] == rid]
+        y = D["ytd"].setdefault(rid, {})
+        for k in KEYS:
+            y[k] = round(sum(r[k] for r in rows), 2)
+        y["gross_profit"] = round(y["sales"] - y["cogs"], 2)
+        y["mu"] = y["sales"] / y["cogs"] if y["cogs"] > 0 else 0
+    D["comm_ytd"] = {}
+    for p in D["payroll"]:
+        D["comm_ytd"][p["rep_id"]] = round(D["comm_ytd"].get(p["rep_id"], 0) + (p["grand_total"] or 0), 2)
+    return D
+
+
+def audit(rep, gsm, totals, spiffs=None):
     bad = []
     off = lambda a, b, tol=0.02: abs((a or 0) - (b or 0)) > tol
     for r in rep["monthly"]:
@@ -46,6 +70,22 @@ def audit(rep, gsm):
             for o in orders:
                 if off(sum(i.get("comm") or 0 for i in o["items"]), o["comm_total"], 0.06):
                     bad.append(f"{rid} {pd} invoice {o['invoice']}: lines do not add up to the order")
+    for m, t in totals["months"].items():
+        # A closed month must always tie. The open month ties only while both were loaded through the same day.
+        day = t["through"].split("-")
+        loaded = date(*map(int, day)).strftime("%B ") + str(int(day[2]))
+        if int(m) == last and loaded not in rep["generated"]:
+            continue
+        got = sum(r["net_sales"] or 0 for r in rep["monthly"] if r["month"] == int(m))
+        if off(got, t["net_sales"]):
+            bad.append(f"month {m}: reps add up to {got:,.2f} but the WI total is {t['net_sales']:,.2f}")
+    if spiffs:
+        for rid, months in spiffs["reps"].items():
+            if rid not in rep["roster"]:
+                bad.append(f"spiffs: {rid} is not on the roster")
+            for m, pair in months.items():
+                if int(m) not in rep["months"] or len(pair) != 2:
+                    bad.append(f"spiffs: {rid} month {m} is not a month on the page")
     for k in ("generated", "monthly", "ytd", "may_mtd", "may_day", "comm_ytd", "bonus_ytd", "roster", "rep_apps"):
         if rep.get(k) != gsm.get(k):
             bad.append(f"rep.html and index.html disagree on {k}")
@@ -53,6 +93,8 @@ def audit(rep, gsm):
 
 
 if __name__ == "__main__":
-    problems = audit(load("rep.html", 'id="__dbw"'), load("index.html", "const D="))
+    read = lambda name: json.load(open(os.path.join(ROOT, name), encoding="utf-8"))
+    spiffs = read("spiffs.json") if os.path.exists(os.path.join(ROOT, "spiffs.json")) else None
+    problems = audit(derive(load("rep.html", 'id="__dbw"')), derive(load("index.html", "const D=")), read("tools/wi_totals.json"), spiffs)
     print("\n".join(problems) if problems else "All rep numbers agree.")
     sys.exit(1 if problems else 0)

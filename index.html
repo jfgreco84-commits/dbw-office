@@ -87,19 +87,22 @@ a.rep-link:hover{text-decoration:underline}
   <!-- QUARTERLY GOALS -->
   <div class="section-title">Quarterly Goals — Office Net Sales</div>
   <div id="quarterly-section"></div>
+<div id="spiff-wrap" hidden><div class="section-title">🎁 Spiff Payouts for the Year</div>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main"><thead id="spiff-head"></thead><tbody id="spiff-body"></tbody></table></div>
+  <div id="spiff-note" style="font-size:12px;color:#8892a4;margin-top:6px;padding:0 4px"></div></div>
 <div class="section-title">Monthly Office Summary</div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="monthly-office">
     <thead><tr>
-      <th style="text-align:left">Month</th><th>Gross Sales</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Net Profit</th><th style="color:#f5a623;white-space:nowrap">Adj Net Profit</th><th>Avg M/U</th>
+      <th style="text-align:left">Month</th><th>Gross Sales</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Before Commission</th><th style="color:#f5a623;white-space:nowrap">After Commission</th><th>Avg M/U</th>
     </tr></thead>
     <tbody id="monthly-office-body"></tbody>
   </table></div>
 
-  <div style="font-size:10px;color:#8892a4;margin-top:6px;padding:0 4px">* <strong style="color:#f5a623">Adj Net Profit</strong> = Net Sales − COGS − Commission − Hourly Pay (W959/W962 @ $15/hr). Source: bi-weekly payroll recaps.</div>
+  <div style="font-size:10px;color:#8892a4;margin-top:6px;padding:0 4px"><strong style="color:#f5a623">After Commission</strong> = Net Sales − COGS − commission checks, by payday. Hourly pay and bonuses are not taken out.</div>
   <div class="section-title">YTD Leaderboard — Net Sales</div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="leaderboard">
     <thead><tr>
-      <th>#</th><th>Rep</th><th>Net Sales</th><th>Net Profit</th><th>Returns</th><th>Collections</th><th>Avg M/U</th><th>Commission YTD</th>
+      <th>#</th><th>Rep</th><th>Net Sales</th><th>After Commission</th><th>Returns</th><th>Collections</th><th>Avg M/U</th><th>Commission YTD</th>
     </tr></thead>
     <tbody id="lb-body"></tbody>
   </table></div>
@@ -112,14 +115,14 @@ a.rep-link:hover{text-decoration:underline}
 <table id="profit-table" style="width:100%">
   <thead><tr>
     <th style="text-align:left">Rep</th>
-    <th>Gross Sales</th><th>COGS</th><th style="color:#4caf7d">Gross Profit</th>
+    <th>Net Sales</th><th>COGS</th><th style="color:#4caf7d">Before Commission</th>
     <th style="color:#4caf7d">Commission</th><th style="color:#f5a623">Bonus</th>
     <th style="color:#4caf7d;font-weight:900">Net Profit*</th>
   </tr></thead>
   <tbody id="profit-body"></tbody>
 </table>
 </div>
-<div style="font-size:10px;color:#5a6375;margin-top:8px">* Net Profit = Gross Sales − COGS − Commission − Bonus &nbsp;|&nbsp; Jan + Mar bonus confirmed &nbsp;|&nbsp; <strong style="color:#f5a623">Feb + Apr PENDING</strong></div>
+<div style="font-size:10px;color:#5a6375;margin-top:8px">* Net Profit = Net Sales (after returns &amp; collections) − COGS − Commission − Bonus. Only January and March bonuses are loaded.</div>
 
 <div style="margin-top:20px;padding:16px;background:#141820;border-radius:10px;border-left:3px solid #f5a623">
   <div style="font-size:12px;font-weight:700;color:#f5a623;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">
@@ -143,6 +146,7 @@ a.rep-link:hover{text-decoration:underline}
 </div>
 
 <div style="text-align:center;padding:24px 0 40px;font-size:11px;color:#3a4255;letter-spacing:1px">DIAMOND BLADE WAREHOUSE &nbsp;·&nbsp; WISCONSIN OFFICE &nbsp;·&nbsp; GSM COMMAND CENTER &nbsp;·&nbsp; 2026</div>
+<script src="numbers.js"></script>
 <script>
 const D={
   "generated": "Data through December 18, 2026",
@@ -239,6 +243,30 @@ const D={
       "name": "Jayce Braatz",
       "nick": "Jayce",
       "scale": "new_guy"
+    },
+    "W953": {
+      "name": "Jamel L",
+      "nick": "",
+      "scale": "new_guy",
+      "terminated": true
+    },
+    "W963": {
+      "name": "Nico T",
+      "nick": "",
+      "scale": "new_guy",
+      "terminated": true
+    },
+    "W967": {
+      "name": "James B",
+      "nick": "",
+      "scale": "new_guy",
+      "terminated": true
+    },
+    "TERM": {
+      "name": "Closed accounts",
+      "nick": "",
+      "scale": "new_guy",
+      "terminated": true
     }
   },
   "monthly": [
@@ -1574,6 +1602,17 @@ const D={
       "net_sales": 1267.0
     },
     {
+      "rep_id": "W967",
+      "rep_name": "JAMES B",
+      "month": 7,
+      "sales": 150.0,
+      "cogs": 97.5,
+      "mu": 1.5385,
+      "returns": 1694.93,
+      "collections": 0.0,
+      "net_sales": -1544.93
+    },
+    {
       "rep_id": "W948",
       "rep_name": "PAUL Z",
       "month": 8,
@@ -1607,6 +1646,28 @@ const D={
       "net_sales": 0.0
     },
     {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 1,
+      "sales": 1237.5,
+      "cogs": 712.8,
+      "mu": 1.7361,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 1237.5
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 1,
+      "sales": 7912.5,
+      "cogs": 5211.8,
+      "mu": 1.5182,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 7912.5
+    },
+    {
       "rep_id": "W966",
       "rep_name": "Blake M",
       "month": 2,
@@ -1616,6 +1677,28 @@ const D={
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 0.0
+    },
+    {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 2,
+      "sales": 1862.0,
+      "cogs": 1085.85,
+      "mu": 1.7148,
+      "returns": 0.0,
+      "collections": 286.44,
+      "net_sales": 1575.56
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 2,
+      "sales": 3392.49,
+      "cogs": 1975.11,
+      "mu": 1.7176,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 3392.49
     },
     {
       "rep_id": "W966",
@@ -1629,6 +1712,39 @@ const D={
       "net_sales": 0.0
     },
     {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 3,
+      "sales": 5840.15,
+      "cogs": 3316.0,
+      "mu": 1.7612,
+      "returns": 0.0,
+      "collections": 179.53,
+      "net_sales": 5660.62
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 3,
+      "sales": 3642.94,
+      "cogs": 2202.0,
+      "mu": 1.6544,
+      "returns": 102.31,
+      "collections": 0.0,
+      "net_sales": 3540.63
+    },
+    {
+      "rep_id": "TERM",
+      "rep_name": "TERM",
+      "month": 3,
+      "sales": 0.0,
+      "cogs": 0.0,
+      "mu": 0,
+      "returns": 209.97,
+      "collections": 135.0,
+      "net_sales": -344.97
+    },
+    {
       "rep_id": "W966",
       "rep_name": "Blake M",
       "month": 4,
@@ -1638,6 +1754,28 @@ const D={
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 0.0
+    },
+    {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 4,
+      "sales": 709.95,
+      "cogs": 273.0,
+      "mu": 2.6005,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 709.95
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 4,
+      "sales": 2838.25,
+      "cogs": 1676.8,
+      "mu": 1.6927,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 2838.25
     },
     {
       "rep_id": "W966",
@@ -1651,6 +1789,28 @@ const D={
       "net_sales": 337.5
     },
     {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 5,
+      "sales": 317.0,
+      "cogs": 166.0,
+      "mu": 1.9096,
+      "returns": 0.0,
+      "collections": 259.58,
+      "net_sales": 57.42
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 5,
+      "sales": 4548.22,
+      "cogs": 1599.5,
+      "mu": 2.8435,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 4548.22
+    },
+    {
       "rep_id": "W966",
       "rep_name": "Blake M",
       "month": 6,
@@ -1660,6 +1820,39 @@ const D={
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 1133.0
+    },
+    {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 6,
+      "sales": 0.0,
+      "cogs": 0.0,
+      "mu": 0,
+      "returns": 0.0,
+      "collections": 662.15,
+      "net_sales": -662.15
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 6,
+      "sales": 0.0,
+      "cogs": 0.0,
+      "mu": 0,
+      "returns": 0.0,
+      "collections": 132.55,
+      "net_sales": -132.55
+    },
+    {
+      "rep_id": "W967",
+      "rep_name": "JAMES B",
+      "month": 6,
+      "sales": 5731.5,
+      "cogs": 3180.0,
+      "mu": 1.8024,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 5731.5
     },
     {
       "rep_id": "W966",
@@ -2127,6 +2320,17 @@ const D={
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 4349.84
+    },
+    {
+      "rep_id": "TERM",
+      "rep_name": "TERM",
+      "month": 11,
+      "sales": 0.0,
+      "cogs": 0.0,
+      "mu": 0,
+      "returns": 225.0,
+      "collections": 440.76,
+      "net_sales": -665.76
     },
     {
       "rep_id": "W603",
@@ -10199,8 +10403,8 @@ const D={
     "W934": {
       "sales": 47789.37,
       "cogs": 29669.41,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 47789.37,
       "gross_profit": 18119.96,
       "mu": 1.6107
@@ -10262,8 +10466,8 @@ const D={
     "W961": {
       "sales": 600.0,
       "cogs": 338.0,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 600.0,
       "gross_profit": 262.0,
       "mu": 1.7751
@@ -10271,29 +10475,29 @@ const D={
     "W966": {
       "sales": 2737.5,
       "cogs": 1235.9,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 2737.5,
       "gross_profit": 1501.6,
       "mu": 2.215
     },
     "W953": {
-      "sales": 0,
-      "cogs": 0,
+      "sales": 9966.6,
+      "cogs": 5553.65,
       "returns": 140.0,
-      "collections": 0,
-      "net_sales": -140.0,
-      "gross_profit": 0,
-      "mu": 0.0
+      "collections": 1387.7,
+      "net_sales": 8438.9,
+      "gross_profit": 4412.95,
+      "mu": 1.7946
     },
     "W963": {
-      "sales": 0,
-      "cogs": 0,
-      "returns": 0,
-      "collections": 1756.34,
-      "net_sales": -1756.34,
-      "gross_profit": 0,
-      "mu": 0.0
+      "sales": 22334.4,
+      "cogs": 12665.21,
+      "returns": 102.31,
+      "collections": 1888.89,
+      "net_sales": 20343.2,
+      "gross_profit": 9669.19,
+      "mu": 1.7634
     },
     "W968": {
       "sales": 6775.83,
@@ -10307,11 +10511,29 @@ const D={
     "W969": {
       "sales": 220.0,
       "cogs": 128.0,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 220.0,
       "gross_profit": 92.0,
       "mu": 1.7188
+    },
+    "W967": {
+      "sales": 5881.5,
+      "cogs": 3277.5,
+      "returns": 1694.93,
+      "collections": 0.0,
+      "net_sales": 4186.57,
+      "gross_profit": 2604.0,
+      "mu": 1.7945
+    },
+    "TERM": {
+      "sales": 0.0,
+      "cogs": 0.0,
+      "returns": 434.97,
+      "collections": 575.76,
+      "net_sales": -1010.73,
+      "gross_profit": 0.0,
+      "mu": 0
     }
   },
   "comm_ytd": {
@@ -10527,6 +10749,7 @@ const D={
     "April"
   ]
 };;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+if(window.tieOut)tieOut(D);
 /* AUDIT FIX 2026-06-09: re-sort the leaderboard by net sales on every load so the
    medals/ranks never go stale (D.ranked had been frozen in an older May-3 order while
    the dollar figures were updated to final-May, putting #1 on the wrong rep). */
@@ -10536,33 +10759,28 @@ try{D.ranked.sort((a,b)=>(((D.ytd[b]||{}).net_sales)||0)-(((D.ytd[a]||{}).net_sa
 // The terminated/inactive flags in D.roster are NOT checked by render code (except monthly
 // office summary and qTotals, which filter them explicitly). This is intentional design.
 // W784 (GSM, Justin Greco) is in D.ranked but intentionally absent from D.rep_apps (no public rep page).
-function fmt$(n){return n==null||isNaN(n)?'—':'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmt$(n){return n==null||isNaN(n)?'—':(Number(n)<=-0.005?'-$':'$')+Math.abs(Number(n)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function muClass(mu){return mu>=1.8?'mu-hi':mu>=1.6?'mu-mid':'mu-lo'}
 
 document.getElementById('gen-ts').textContent='Last updated: '+D.generated;
 
-// Office totals (net)
-let offNet=0,offGross=0,offCogs=0,offRet=0,offColl=0,offComm=0;
-D.ranked.forEach(rid=>{
-  const y=D.ytd[rid]||{};
-  offNet+=(y.net_sales||0);
-  offGross+=(y.sales||0);
-  offCogs+=(y.cogs||0);
-  offRet+=(y.returns||0);
-  offComm+=(D.comm_ytd[rid]||0);
-});
-// Collections from monthly
-D.monthly.forEach(r=>{offColl+=(r.collections||0);});
-const offGrossP=offGross-offCogs;
-const offNetP=offGross-offCogs-offComm;
+// Office totals: every rep who shipped this year, current or not, so they tie to the company's WI total.
+const sumM=k=>D.monthly.reduce((a,r)=>a+(r[k]||0),0);
+const offNet=sumM('net_sales'),offGross=sumM('sales'),offCogs=sumM('cogs'),offRet=sumM('returns'),offColl=sumM('collections');
+const offComm=D.payroll.reduce((a,p)=>a+(p.grand_total||0),0);
+// One meaning of profit on every table: net sales (after returns and collections) minus COGS, then minus commission.
+const offGrossP=offNet-offCogs;
+const offNetP=offGrossP-offComm;
 const offMU=offCogs>0?offGross/offCogs:0; /* AUDIT FIX 2026-12-22: markup = gross / COGS everywhere */
+const former=Object.keys(D.ytd).concat(D.payroll.map(p=>p.rep_id)).filter((x,i,a)=>a.indexOf(x)===i&&!D.ranked.includes(x));
+const sumOf=(ids,k)=>ids.reduce((a,x)=>a+(((D.ytd[x]||{})[k])||0),0), commOf=ids=>ids.reduce((a,x)=>a+(D.comm_ytd[x]||0),0);
 
 document.getElementById('office-hero').innerHTML=[
   {l:'Office Net Sales',v:fmt$(offNet),cls:''},
   {l:'Office Avg M/U',v:offMU.toFixed(3),cls:'blue'},
-  {l:'Gross Profit',v:fmt$(offGrossP),cls:'green'},
+  {l:'Profit Before Commission',v:fmt$(offGrossP),cls:'green'},
   {l:'Commission Paid',v:fmt$(offComm),cls:'green'},
-  {l:'Office Net Profit*',v:fmt$(offNetP),cls:'green'},
+  {l:'Profit After Commission',v:fmt$(offNetP),cls:'green'},
   {l:'Total Returns',v:fmt$(offRet),cls:'red'},
   {l:'Total Collections',v:fmt$(offColl),cls:'blue'},
   {l:'Active Reps',v:D.ranked.length,cls:''},
@@ -10573,23 +10791,16 @@ const mt={};
 D.months.forEach(m=>{mt[m]={gross:0,ret:0,coll:0,net:0,cogs:0,mu_n:0,mu_d:0};});
 D.monthly.forEach(r=>{
   if(!mt[r.month])return;
-  // Skip terminated/inactive reps from office monthly summary
-  if(D.roster[r.rep_id]&&(D.roster[r.rep_id].terminated||D.roster[r.rep_id].inactive))return;
   const x=mt[r.month];
   x.gross+=(r.sales||0);x.ret+=(r.returns||0);x.coll+=(r.collections||0);
   x.net+=(r.net_sales||0);x.cogs+=(r.cogs||0);
   if(r.cogs>0){x.mu_n+=(r.sales||0);x.mu_d+=r.cogs;}
 });
-// Payroll costs by month (commission + hourly guarantee for W959/W962)
-// Source: bi-weekly payroll recaps, assigned by pay-period-end date
-// May: sum of grand_total for paydays 5-1-2026, 5-15-2026, and 6-1-2026 (see D.payroll)
-const PAYROLL_COST={
-  1:18567.64,  // Jan: comm $13,374 + hrly $5,194 (2 periods)
-  2:25022.99,  // Feb: comm $20,073 + hrly $4,950 (2 periods)
-  3:41212.79,  // Mar: comm $34,170 + hrly $7,043 (3 periods: PPE 3/3,3/17,3/31)
-  4:15917.44,  // Apr: comm $11,076 + hrly $4,841 (2 periods: PPE 4/14,4/28)
-  5:50711.62   // May: grand_total sum of paydays 5-1-2026 + 5-15-2026 + 6-1-2026
-};
+// Commission checks by the fiscal month their payday falls in, straight from the payroll data.
+// (This used to be typed in by hand and stopped at May. Hourly pay is not in the payroll data, so it is not in here.)
+const _ME=['2026-01-30','2026-02-27','2026-04-03','2026-05-01','2026-06-05','2026-07-03','2026-07-31','2026-09-04','2026-10-02','2026-11-06','2026-12-04','2026-12-31'];
+const PAYROLL_COST={};
+D.payroll.forEach(p=>{const [mo,d,y]=p.payday.split('-'),iso=y+'-'+mo.padStart(2,'0')+'-'+d.padStart(2,'0'),i=_ME.findIndex(e=>iso<=e),m=i<0?12:i+1;PAYROLL_COST[m]=(PAYROLL_COST[m]||0)+(p.grand_total||0);});
 let moHtml='';
 D.months.forEach(m=>{
   const x=mt[m];
@@ -10597,7 +10808,7 @@ D.months.forEach(m=>{
   const np=x.net-x.cogs;
   const pc=PAYROLL_COST[m]||0;
   const adj_np=np-pc;
-  const adjCell=pc===0?'<span style="color:#8892a4;font-size:11px">TBD*</span>':fmt$(adj_np);
+  const adjCell=fmt$(adj_np);
   moHtml+=`<tr>
     <td>${D.month_names[m]}</td>
     <td>${fmt$(x.gross)}</td>
@@ -10616,11 +10827,7 @@ const tRet=Object.values(mt).reduce((a,x)=>a+x.ret,0);
 const tColl=Object.values(mt).reduce((a,x)=>a+x.coll,0);
 const tCogs=Object.values(mt).reduce((a,x)=>a+x.cogs,0);
 const tMU=tCogs>0?tGross/tCogs:0;
-// Adj Net Profit only exists for months whose payroll is entered; the total covers those months only
-// (it used to subtract Jan-May payroll from all nine months of profit, overstating it).
-const payMonths=D.months.filter(m=>PAYROLL_COST[m]);
-const tAdjNP=payMonths.reduce((a,m)=>a+(mt[m].net-mt[m].cogs)-PAYROLL_COST[m],0);
-const adjLabel=payMonths.length===D.months.length?'':'<div style="font-size:10px;color:#8892a4;font-weight:400">'+payMonths.map(m=>D.month_names[m].slice(0,3)).join('–').replace(/–.*–/,'–')+' only</div>';
+const tAdjNP=tNet-tCogs-Object.values(PAYROLL_COST).reduce((a,x)=>a+x,0);
 moHtml+=`<tr class="total-tr">
   <td>TOTAL</td>
   <td>${fmt$(tGross)}</td>
@@ -10629,7 +10836,7 @@ moHtml+=`<tr class="total-tr">
   <td>${fmt$(tNet)}</td>
   <td>${fmt$(tCogs)}</td>
   <td style="color:#4caf7d">${fmt$(tNet-tCogs)}</td>
-  <td style="color:#f5a623;font-weight:900">${payMonths.length?fmt$(tAdjNP)+adjLabel:'TBD*'}</td>
+  <td style="color:#f5a623;font-weight:900">${fmt$(tAdjNP)}</td>
   <td><span class="mu-chip ${muClass(tMU)}">${tMU.toFixed(3)}</span></td>
 </tr>`;
 document.getElementById('monthly-office-body').innerHTML=moHtml;
@@ -10639,12 +10846,12 @@ const collByRep={};
 D.monthly.forEach(r=>{collByRep[r.rep_id]=(collByRep[r.rep_id]||0)+(r.collections||0);});
 let profHtml='';
 let ptGross=0,ptCogs=0,ptComm=0,ptBonus=0;
-D.ranked.forEach(rid=>{
-  const r=D.roster[rid]||{name:rid,nick:'',scale:'new_guy'};
-  const y=D.ytd[rid]||{};
-  const comm=D.comm_ytd[rid]||0;
+[...D.ranked,'FORMER'].forEach(rid=>{
+  const ids=rid==='FORMER'?former:[rid];
+  const r=rid==='FORMER'?{name:'Former reps'}:(D.roster[rid]||{name:rid,nick:'',scale:'new_guy'});
+  const comm=commOf(ids);
   const bonus=D.bonus_ytd&&D.bonus_ytd[rid]!=null?D.bonus_ytd[rid]:null;
-  const gross=(y.sales||0),cogs=(y.cogs||0);
+  const gross=sumOf(ids,'net_sales'),cogs=sumOf(ids,'cogs');
   const grossP=gross-cogs;
   const netP=gross-cogs-comm-(bonus||0);
   ptGross+=gross;ptCogs+=cogs;ptComm+=comm;ptBonus+=(bonus||0);
@@ -10710,8 +10917,8 @@ D.ranked.forEach((rid,i)=>{
   const r=D.roster[rid]||{name:rid,nick:'',scale:'new_guy'};
   const comm=D.comm_ytd[rid]||0;
   const hasYtd=D.ytd.hasOwnProperty(rid);
-  const mu=y.mu||0;
-  const np=(y.sales||0)-(y.cogs||0)-comm;
+  const mu=y.cogs>0?(y.sales||0)/y.cogs:0;
+  const np=(y.net_sales||0)-(y.cogs||0)-comm;
   const coll=monthCollByRep[rid]||0;
   const link=D.rep_apps.includes(rid)?`<a class="rep-link" href="rep.html?id=${rid}" target="_blank">↗ View</a>`:'<span style="color:#5a6375;font-size:11px">GSM</span>';
   lbHtml+=`<tr class="rank-${i+1}">
@@ -10725,6 +10932,9 @@ D.ranked.forEach((rid,i)=>{
     <td>${fmt$(comm)}</td>
   </tr>`;
 });
+{const row=(n,ids,cls)=>{const g=sumOf(ids,'sales'),c=sumOf(ids,'cogs'),net=sumOf(ids,'net_sales'),cm=commOf(ids),mu=c>0?g/c:0;
+  return `<tr class="${cls}"><td></td><td>${n}</td><td style="font-weight:600">${fmt$(net)}</td><td style="color:#4caf7d">${fmt$(net-c-cm)}</td><td style="color:#e05555">${fmt$(sumOf(ids,'returns'))}</td><td style="color:#4a9eff">${fmt$(sumOf(ids,'collections'))}</td><td>${mu.toFixed(3)}</td><td>${fmt$(cm)}</td></tr>`;};
+ lbHtml+=row('Former reps',former,'')+row('OFFICE TOTAL',[...D.ranked,...former],'total-tr');}
 document.getElementById('lb-body').innerHTML=lbHtml;
 
 // Per-rep accordions
@@ -10740,7 +10950,7 @@ D.ranked.forEach((rid,i)=>{
   const months=moByRep[rid]||[];
   const periods=prByRep[rid]||[];
   const coll=monthCollByRep[rid]||0;
-  const np=(y.sales||0)-(y.cogs||0)-comm;
+  const np=(y.net_sales||0)-(y.cogs||0)-comm;
 
   // Monthly rows
   let mRows='';
@@ -10783,7 +10993,7 @@ D.ranked.forEach((rid,i)=>{
         <div class="stat-box"><div class="sl">Net Sales</div><div class="sv" style="color:#f5a623">${fmt$(y.net_sales)}</div></div>
         <div class="stat-box"><div class="sl">Net Profit</div><div class="sv" style="color:#4caf7d">${fmt$(np)}</div></div>
         <div class="stat-box"><div class="sl">Commission YTD</div><div class="sv" style="color:#4caf7d">${fmt$(comm)}</div></div>
-        <div class="stat-box"><div class="sl">Avg M/U</div><div class="sv" style="color:#${(y.mu||0)>=1.8?'4caf7d':(y.mu||0)>=1.6?'f5a623':'e05555'}">${D.ytd.hasOwnProperty(rid)?(y.mu||0).toFixed(3):'—'}</div></div>
+        <div class="stat-box"><div class="sl">Avg M/U</div><div class="sv" style="color:#${((y.sales||0)/(y.cogs||1))>=1.8?'4caf7d':((y.sales||0)/(y.cogs||1))>=1.6?'f5a623':'e05555'}">${D.ytd.hasOwnProperty(rid)?((y.sales||0)/(y.cogs||1)).toFixed(3):'—'}</div></div>
         <div class="stat-box"><div class="sl">Gross Sales</div><div class="sv">${fmt$(y.sales)}</div></div>
         <div class="stat-box"><div class="sl">Returns</div><div class="sv" style="color:#e05555">${(y.returns||0)?fmt$(y.returns):'—'}</div></div>
         <div class="stat-box"><div class="sl">Collections</div><div class="sv" style="color:#4a9eff">${coll?fmt$(coll):'—'}</div></div>
@@ -10806,10 +11016,9 @@ document.getElementById('rep-list').innerHTML=repHtml;
 const GOAL_LOW  = 1250000;
 const GOAL_HIGH = 1500000;
 
-// Compute Q totals from monthly data (exclude inactive/terminated: W961, W953, W963)
+// Quarter totals from every WI rep's months, so they tie to the company's numbers
 const qTotals = {};
 D.monthly.forEach(r=>{
-  if(r.rep_id==='W961'||r.rep_id==='W953'||r.rep_id==='W963') return;
   const q = r.month<=3 ? 1 : r.month<=6 ? 2 : r.month<=9 ? 3 : 4;
   if(!qTotals[q]) qTotals[q]={net:0,gross:0,cogs:0,months:[]};
   qTotals[q].net   += (r.net_sales||0);
@@ -10904,6 +11113,19 @@ let qHtml = '';
 
 document.getElementById('quarterly-section').innerHTML = qHtml;
 // ── END QUARTERLY GOALS ──────────────────────────────────────
+
+// ── SPIFF PAYOUTS: from spiffs.json, exported from the Wisco spiff log. Hidden until that file is there. ──
+fetch('spiffs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{
+  if(!x||!x.reps)return;
+  const ids=Object.keys(x.reps).map(id=>[id,Object.values(x.reps[id]).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0])]).sort((a,b)=>b[1][0]-a[1][0]);
+  const whole=n=>n?fmt$(n).replace(/\.00$/,''):'—',col=m=>ids.reduce((a,[id])=>a+((x.reps[id][m]||[0])[0]),0),sum=i=>ids.reduce((a,r)=>a+r[1][i],0);
+  const cells=(e,p)=>`<td style="color:#4caf7d;font-weight:800">${whole(e)}</td><td>${whole(p)}</td><td style="color:#f5a623">${whole(Math.round((e-p)*100)/100)}</td>`;
+  document.getElementById('spiff-head').innerHTML='<tr><th style="text-align:left">Rep</th><th>Year</th><th>Paid</th><th>Owed</th>'+D.months.map(m=>`<th>${D.month_names[m].slice(0,3)}</th>`).join('')+'</tr>';
+  document.getElementById('spiff-body').innerHTML=ids.map(([id,t])=>`<tr><td style="white-space:nowrap">${(D.roster[id]||{name:id}).name}</td>${cells(t[0],t[1])}${D.months.map(m=>`<td>${whole((x.reps[id][m]||[0])[0])}</td>`).join('')}</tr>`).join('')
+    +`<tr class="total-tr"><td>TOTAL</td>${cells(sum(0),sum(1))}${D.months.map(m=>`<td>${whole(col(m))}</td>`).join('')}</tr>`;
+  document.getElementById('spiff-note').textContent='Spiff cash earned by month, from the Wisco spiff log. A minus under Owed means paid ahead.';
+  document.getElementById('spiff-wrap').hidden=false;
+}).catch(()=>{});
 
 function tog(el){
   const b=el.nextElementSibling;

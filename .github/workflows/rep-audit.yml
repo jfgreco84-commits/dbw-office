@@ -1,0 +1,20 @@
+name: rep-audit
+
+# Checks the rep stats numbers after every change: each rep's math, the monthly WI totals,
+# and that rep.html and index.html say the same thing. A failed run emails the owner.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rep numbers agree and tie to the WI totals
+        run: python3 tools/rep_audit.py
