@@ -8,3 +8,6 @@ tools/wisco/__pycache__/
 # Spiff pay stays out of this public repo until Froggy decides how to show it.
 spiffs.json
 tools/__pycache__/
+
+# Payroll, hours and sales files never go in this public repo.
+_inbox/
