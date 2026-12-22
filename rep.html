@@ -149,9 +149,13 @@ table.inner td{padding:5px 8px;border-bottom:1px solid #141820}
 .order-table td,.order-table th{padding:5px 10px}
 .order-totals{display:flex;flex-wrap:wrap;gap:12px;padding:8px 14px;background:#141820;border-top:1px solid #1e2435;font-size:11px;color:#8892a4}
 .order-totals strong{color:#c8d0e0}
+#lock{padding:48px 16px}
+body.locked>:not(#lock){display:none!important}
+body:not(.locked)>#lock{display:none}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="lock"></div>
 <div style="text-align:center;padding:8px 0 4px;background:#0a0a1a;border-bottom:1px solid #1a1a2e;">
   <a href="https://jfgreco84-commits.github.io/dbw-office/board.html" 
      style="display:inline-block;padding:7px 22px;background:#003a50;border:1px solid #00c8ff;border-radius:20px;color:#00c8ff;font-size:13px;font-weight:900;text-decoration:none;font-family:Arial,sans-serif;letter-spacing:1px;">
@@ -25333,11 +25337,14 @@ function renderSpiffs(sp,thru){
 }
 const byYear=window.salesByYear?salesByYear(document.getElementById('sales-by-year'),D,repId):{spiffs(){}};
 renderMoney(null);
-if(window.spiffPay)spiffPay(repId,document.getElementById('spiff-box'),x=>{const mine=x.months||{};byYear.spiffs(mine);renderMoney(mine);renderSpiffs(mine,x.through);});
 renderDailyMsg(repId);
+return x=>{const mine=x.months||{};byYear.spiffs(mine);renderMoney(mine);renderSpiffs(mine,x.through);};
 
 } // end initDashboard
-initDashboard(D);
+// The page draws only after the rep's code (or the GSM code) is entered on this phone: spiff-pay.js.
+(()=>{const q=new URLSearchParams(location.search),id=q.get('id')||q.get('rep'),r=D.roster[id];
+if(!r||!(D.rep_apps.includes(id)||id==='W784')){document.body.classList.remove('locked');initDashboard(D);return;}
+repLock(id,r.nick||r.name.split(' ')[0],()=>initDashboard(D));})();
 </script>
 </body>
 </html>
