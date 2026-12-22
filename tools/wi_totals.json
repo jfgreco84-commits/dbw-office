@@ -1,0 +1,65 @@
+{
+  "_about": "WI TOTAL net sales printed on each month's sheet. tools/rep_audit.py checks the rep pages against it.",
+  "months": {
+    "1": {
+      "through": "2026-01-30",
+      "net_sales": 405722.63,
+      "source": "JJ final numbers"
+    },
+    "2": {
+      "through": "2026-02-27",
+      "net_sales": 258393.11,
+      "source": "JJ final numbers"
+    },
+    "3": {
+      "through": "2026-04-03",
+      "net_sales": 627979.44,
+      "source": "JJ final numbers"
+    },
+    "4": {
+      "through": "2026-05-01",
+      "net_sales": 322806.09,
+      "source": "JJ final numbers"
+    },
+    "5": {
+      "through": "2026-06-05",
+      "net_sales": 497876.17,
+      "source": "JJ final numbers"
+    },
+    "6": {
+      "through": "2026-07-03",
+      "net_sales": 490036.7,
+      "source": "JJ final numbers"
+    },
+    "7": {
+      "through": "2026-07-31",
+      "net_sales": 197967.85,
+      "source": "JJ final numbers"
+    },
+    "8": {
+      "through": "2026-09-04",
+      "net_sales": 538218.16,
+      "source": "JJ final numbers"
+    },
+    "9": {
+      "through": "2026-10-02",
+      "net_sales": 333973.65,
+      "source": "JJ final numbers"
+    },
+    "10": {
+      "through": "2026-11-06",
+      "net_sales": 389373.16,
+      "source": "JJ final numbers"
+    },
+    "11": {
+      "through": "2026-12-04",
+      "net_sales": 318236.75,
+      "source": "JJ final numbers"
+    },
+    "12": {
+      "through": "2026-12-18",
+      "net_sales": 162777.22,
+      "source": "Colin 12/18 daily sales"
+    }
+  }
+}

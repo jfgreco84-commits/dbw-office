@@ -16,7 +16,7 @@ header{background:linear-gradient(135deg,#1a1f2e,#0d1520);border-bottom:2px soli
 .header-sub{font-size:11px;color:#8892a4;margin-top:2px}@media(max-width:760px){.hist-btn{position:static!important;display:block!important;width:fit-content;margin:8px auto 0}}
 .container{max-width:1200px;margin:0 auto;padding:20px 16px}
 .section-title{font-size:11px;font-weight:800;color:#f5a623;text-transform:uppercase;letter-spacing:2px;margin:28px 0 14px;padding:10px 0 8px;border-bottom:2px solid #f5a62333}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:24px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
 .hero-card{background:#1a1f2e;border:1px solid #2a3040;border-radius:10px;padding:14px;text-align:center}
 .hero-card .label{font-size:10px;color:#8892a4;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
 .hero-card .value{font-size:19px;font-weight:800;color:#f5a623}
@@ -65,7 +65,6 @@ a.rep-link:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<a class="hist-btn" href="https://jfgreco84-commits.github.io/wi-sales-history/" style="position:fixed;top:14px;right:18px;z-index:9999;background:#c9a84c;color:#050e1d;font-weight:700;font-size:13px;padding:8px 16px;border-radius:6px;text-decoration:none;letter-spacing:0.5px;box-shadow:0 2px 8px rgba(0,0,0,0.4);">📊 Historical Data</a>
 <div style="text-align:center;padding:8px 0 4px;background:#0a0a1a;border-bottom:1px solid #1a1a2e;">
   <a href="https://jfgreco84-commits.github.io/dbw-office/board.html"
      style="display:inline-block;padding:8px 26px;background:#003a50;border:1px solid #00c8ff;border-radius:20px;color:#00c8ff;font-size:14px;font-weight:900;text-decoration:none;font-family:Arial,sans-serif;letter-spacing:1px;">
@@ -80,46 +79,57 @@ a.rep-link:hover{text-decoration:underline}
   <div style="font-size:11px;color:#5a6375" id="gen-ts"></div>
 </header>
 <div class="container">
+  <nav class="jump" aria-label="Jump to">
+    <a href="#go-sales">📊 Sales &amp; Commission by Rep and Year</a>
+    <a href="#go-board">🏆 Leaderboard</a><a href="#go-months">📅 Office by Month</a>
+    <a href="#go-reps">👥 Rep Details</a><a href="#go-profit">💰 Profit</a><a href="#spiff-wrap" id="jump-spiffs" hidden>🎁 Spiffs</a>
+    <a href="https://jfgreco84-commits.github.io/wi-sales-history/">🗂 Full History</a>
+  </nav>
   <div class="section-title">Office Totals — 2026 YTD (Net)</div>
   <div class="hero" id="office-hero"></div>
 
   
+  <div class="section-title" id="go-sales">📊 Sales &amp; Commission by Rep and Year</div>
+  <div id="sales-by-year"></div>
   <!-- QUARTERLY GOALS -->
   <div class="section-title">Quarterly Goals — Office Net Sales</div>
   <div id="quarterly-section"></div>
-<div class="section-title">Monthly Office Summary</div>
+<div id="spiff-wrap" hidden><div class="section-title">🎁 Spiff Payouts for the Year</div>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main"><thead id="spiff-head"></thead><tbody id="spiff-body"></tbody></table></div>
+  <div id="spiff-note" style="font-size:12px;color:#8892a4;margin-top:6px;padding:0 4px"></div></div>
+<div class="section-title" id="go-months">Monthly Office Summary</div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="monthly-office">
     <thead><tr>
-      <th style="text-align:left">Month</th><th>Gross Sales</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Net Profit</th><th style="color:#f5a623;white-space:nowrap">Adj Net Profit</th><th>Avg M/U</th>
+      <th style="text-align:left">Month</th><th>Gross Sales</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Before Commission</th><th style="color:#f5a623;white-space:nowrap">After Commission</th><th>Avg M/U</th>
     </tr></thead>
     <tbody id="monthly-office-body"></tbody>
   </table></div>
 
-  <div style="font-size:10px;color:#8892a4;margin-top:6px;padding:0 4px">* <strong style="color:#f5a623">Adj Net Profit</strong> = Net Sales − COGS − Commission − Hourly Pay (W959/W962 @ $15/hr). Source: bi-weekly payroll recaps.</div>
-  <div class="section-title">YTD Leaderboard — Net Sales</div>
+  <div style="font-size:10px;color:#8892a4;margin-top:6px;padding:0 4px"><strong style="color:#f5a623">After Commission</strong> = Net Sales − COGS − commission checks, by payday. Hourly pay and bonuses are not taken out.</div>
+  <div class="section-title" id="go-board">YTD Leaderboard — Net Sales</div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="leaderboard">
     <thead><tr>
-      <th>#</th><th>Rep</th><th>Net Sales</th><th>Net Profit</th><th>Returns</th><th>Collections</th><th>Avg M/U</th><th>Commission YTD</th>
+      <th>#</th><th>Rep</th><th>Net Sales</th><th>After Commission</th><th>Returns</th><th>Collections</th><th>Avg M/U</th><th>Commission YTD</th>
     </tr></thead>
     <tbody id="lb-body"></tbody>
   </table></div>
 
-  <div class="section-title">Individual Rep Breakdown</div>
+  <div class="section-title" id="go-reps">Individual Rep Breakdown</div>
   <div id="rep-list"></div>
 </div>
-<div class="section-title" style="margin-top:48px;border-color:#2a4a2a">💰 PROFIT BREAKDOWN — ALL REPS YTD</div>
+<div class="section-title" id="go-profit" style="margin-top:48px;border-color:#2a4a2a">💰 PROFIT BREAKDOWN — ALL REPS YTD</div>
 <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
 <table id="profit-table" style="width:100%">
   <thead><tr>
     <th style="text-align:left">Rep</th>
-    <th>Gross Sales</th><th>COGS</th><th style="color:#4caf7d">Gross Profit</th>
+    <th>Net Sales</th><th>COGS</th><th style="color:#4caf7d">Before Commission</th>
     <th style="color:#4caf7d">Commission</th><th style="color:#f5a623">Bonus</th>
     <th style="color:#4caf7d;font-weight:900">Net Profit*</th>
   </tr></thead>
   <tbody id="profit-body"></tbody>
 </table>
 </div>
-<div style="font-size:10px;color:#5a6375;margin-top:8px">* Net Profit = Gross Sales − COGS − Commission − Bonus &nbsp;|&nbsp; Jan + Mar bonus confirmed &nbsp;|&nbsp; <strong style="color:#f5a623">Feb + Apr PENDING</strong></div>
+<div style="font-size:10px;color:#5a6375;margin-top:8px">* Net Profit = Net Sales (after returns &amp; collections) − COGS − Commission − Bonus. Only January and March bonuses are loaded.</div>
 
 <div style="margin-top:20px;padding:16px;background:#141820;border-radius:10px;border-left:3px solid #f5a623">
   <div style="font-size:12px;font-weight:700;color:#f5a623;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">
@@ -143,9 +153,12 @@ a.rep-link:hover{text-decoration:underline}
 </div>
 
 <div style="text-align:center;padding:24px 0 40px;font-size:11px;color:#3a4255;letter-spacing:1px">DIAMOND BLADE WAREHOUSE &nbsp;·&nbsp; WISCONSIN OFFICE &nbsp;·&nbsp; GSM COMMAND CENTER &nbsp;·&nbsp; 2026</div>
+<script src="numbers.js"></script>
+<script src="rep-history.js"></script>
+<script src="volume.js"></script>
 <script>
 const D={
-  "generated": "Data through December 22, 2026",
+  "generated": "Data through December 18, 2026",
   "roster": {
     "W603": {
       "name": "Adam West",
@@ -234,6 +247,35 @@ const D={
       "scale": "new_guy",
       "pay": "$20/hr + 5% commission",
       "comm_rate": 0.05
+    },
+    "W969": {
+      "name": "Jayce Braatz",
+      "nick": "Jayce",
+      "scale": "new_guy"
+    },
+    "W953": {
+      "name": "Jamel L",
+      "nick": "",
+      "scale": "new_guy",
+      "terminated": true
+    },
+    "W963": {
+      "name": "Nico T",
+      "nick": "",
+      "scale": "new_guy",
+      "terminated": true
+    },
+    "W967": {
+      "name": "James B",
+      "nick": "",
+      "scale": "new_guy",
+      "terminated": true
+    },
+    "TERM": {
+      "name": "Closed accounts",
+      "nick": "",
+      "scale": "new_guy",
+      "terminated": true
     }
   },
   "monthly": [
@@ -243,7 +285,7 @@ const D={
       "month": 1,
       "sales": 64281.02,
       "cogs": 39341.06,
-      "mu": 1.63,
+      "mu": 1.6339,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 64281.02
@@ -265,7 +307,7 @@ const D={
       "month": 1,
       "sales": 87696.14,
       "cogs": 51231.54,
-      "mu": 1.71,
+      "mu": 1.7118,
       "returns": 10399.5,
       "collections": 2537.33,
       "net_sales": 74759.31
@@ -276,7 +318,7 @@ const D={
       "month": 1,
       "sales": 67990.1,
       "cogs": 40154.25,
-      "mu": 1.69,
+      "mu": 1.6932,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 67990.1
@@ -287,7 +329,7 @@ const D={
       "month": 1,
       "sales": 16415.23,
       "cogs": 8842.5,
-      "mu": 1.86,
+      "mu": 1.8564,
       "returns": 1832.9,
       "collections": 0.0,
       "net_sales": 14582.33
@@ -298,7 +340,7 @@ const D={
       "month": 1,
       "sales": 10165.5,
       "cogs": 5544.75,
-      "mu": 1.83,
+      "mu": 1.8334,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 10165.5
@@ -309,7 +351,7 @@ const D={
       "month": 1,
       "sales": 33041.77,
       "cogs": 17477.45,
-      "mu": 1.89,
+      "mu": 1.8905,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 33041.77
@@ -320,7 +362,7 @@ const D={
       "month": 1,
       "sales": 259.8,
       "cogs": 120.6,
-      "mu": 2.15,
+      "mu": 2.1542,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 259.8
@@ -331,7 +373,7 @@ const D={
       "month": 1,
       "sales": 253.8,
       "cogs": 195.0,
-      "mu": 1.3,
+      "mu": 1.3015,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 253.8
@@ -342,7 +384,7 @@ const D={
       "month": 1,
       "sales": 8189.75,
       "cogs": 5349.5,
-      "mu": 1.53,
+      "mu": 1.5309,
       "returns": 4024.75,
       "collections": 207.1,
       "net_sales": 3957.9
@@ -353,7 +395,7 @@ const D={
       "month": 1,
       "sales": 10628.75,
       "cogs": 5953.0,
-      "mu": 1.79,
+      "mu": 1.7854,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 10628.75
@@ -364,7 +406,7 @@ const D={
       "month": 1,
       "sales": 600.0,
       "cogs": 338.0,
-      "mu": 1.78,
+      "mu": 1.7751,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 600.0
@@ -375,7 +417,7 @@ const D={
       "month": 1,
       "sales": 19271.2,
       "cogs": 11234.0,
-      "mu": 1.72,
+      "mu": 1.7154,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 19271.2
@@ -386,7 +428,7 @@ const D={
       "month": 1,
       "sales": 30425.42,
       "cogs": 14100.36,
-      "mu": 2.16,
+      "mu": 2.1578,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 30425.42
@@ -397,7 +439,7 @@ const D={
       "month": 1,
       "sales": 68857.57,
       "cogs": 41543.91,
-      "mu": 1.66,
+      "mu": 1.6575,
       "returns": 2852.84,
       "collections": 0.0,
       "net_sales": 66004.73
@@ -408,7 +450,7 @@ const D={
       "month": 2,
       "sales": 17110.2,
       "cogs": 11645.05,
-      "mu": 1.47,
+      "mu": 1.4693,
       "returns": 3767.0,
       "collections": 0.0,
       "net_sales": 13343.2
@@ -419,7 +461,7 @@ const D={
       "month": 2,
       "sales": 484.2,
       "cogs": 270.0,
-      "mu": 1.79,
+      "mu": 1.7933,
       "returns": 192.0,
       "collections": 0.0,
       "net_sales": 292.2
@@ -430,7 +472,7 @@ const D={
       "month": 2,
       "sales": 21605.84,
       "cogs": 13296.5,
-      "mu": 1.62,
+      "mu": 1.6249,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 21605.84
@@ -441,7 +483,7 @@ const D={
       "month": 2,
       "sales": 72074.84,
       "cogs": 42444.4,
-      "mu": 1.7,
+      "mu": 1.6981,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 72074.84
@@ -452,7 +494,7 @@ const D={
       "month": 2,
       "sales": 14483.97,
       "cogs": 7947.5,
-      "mu": 1.82,
+      "mu": 1.8225,
       "returns": 189.99,
       "collections": 205.07,
       "net_sales": 14088.91
@@ -463,7 +505,7 @@ const D={
       "month": 2,
       "sales": 4469.98,
       "cogs": 3114.4,
-      "mu": 1.44,
+      "mu": 1.4353,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 4469.98
@@ -474,7 +516,7 @@ const D={
       "month": 2,
       "sales": 31251.23,
       "cogs": 15776.95,
-      "mu": 1.98,
+      "mu": 1.9808,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 31251.23
@@ -485,7 +527,7 @@ const D={
       "month": 2,
       "sales": 3587.5,
       "cogs": 2110.0,
-      "mu": 1.7,
+      "mu": 1.7002,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 3587.5
@@ -496,7 +538,7 @@ const D={
       "month": 2,
       "sales": 5306.85,
       "cogs": 3046.5,
-      "mu": 1.74,
+      "mu": 1.7419,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 5306.85
@@ -507,7 +549,7 @@ const D={
       "month": 2,
       "sales": 4337.25,
       "cogs": 2617.5,
-      "mu": 1.66,
+      "mu": 1.657,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 4337.25
@@ -518,7 +560,7 @@ const D={
       "month": 2,
       "sales": 10801.2,
       "cogs": 6088.26,
-      "mu": 1.77,
+      "mu": 1.7741,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 10801.2
@@ -529,7 +571,7 @@ const D={
       "month": 2,
       "sales": 19329.45,
       "cogs": 10674.5,
-      "mu": 1.81,
+      "mu": 1.8108,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 19329.45
@@ -540,7 +582,7 @@ const D={
       "month": 2,
       "sales": 5683.2,
       "cogs": 3006.2,
-      "mu": 1.89,
+      "mu": 1.8905,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 5683.2
@@ -551,7 +593,7 @@ const D={
       "month": 2,
       "sales": 51753.16,
       "cogs": 33355.3,
-      "mu": 1.55,
+      "mu": 1.5516,
       "returns": 4499.75,
       "collections": 0.0,
       "net_sales": 47253.41
@@ -562,7 +604,7 @@ const D={
       "month": 3,
       "sales": 76724.95,
       "cogs": 46127.13,
-      "mu": 1.66,
+      "mu": 1.6633,
       "returns": 2819.31,
       "collections": 0.0,
       "net_sales": 73905.64
@@ -573,7 +615,7 @@ const D={
       "month": 3,
       "sales": 16931.84,
       "cogs": 8888.0,
-      "mu": 1.91,
+      "mu": 1.905,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 16931.84
@@ -584,7 +626,7 @@ const D={
       "month": 3,
       "sales": 77528.89,
       "cogs": 42909.87,
-      "mu": 1.81,
+      "mu": 1.8068,
       "returns": 10356.35,
       "collections": 2129.51,
       "net_sales": 65043.03
@@ -595,7 +637,7 @@ const D={
       "month": 3,
       "sales": 106831.53,
       "cogs": 59482.72,
-      "mu": 1.8,
+      "mu": 1.796,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 106831.53
@@ -617,7 +659,7 @@ const D={
       "month": 3,
       "sales": 13613.8,
       "cogs": 8648.06,
-      "mu": 1.57,
+      "mu": 1.5742,
       "returns": 150.0,
       "collections": 2111.21,
       "net_sales": 11352.59
@@ -628,7 +670,7 @@ const D={
       "month": 3,
       "sales": 175485.91,
       "cogs": 88602.7,
-      "mu": 1.98,
+      "mu": 1.9806,
       "returns": 5625.0,
       "collections": 290.36,
       "net_sales": 169570.55
@@ -639,7 +681,7 @@ const D={
       "month": 3,
       "sales": 663.99,
       "cogs": 282.0,
-      "mu": 2.35,
+      "mu": 2.3546,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 663.99
@@ -650,7 +692,7 @@ const D={
       "month": 3,
       "sales": 7404.62,
       "cogs": 4240.04,
-      "mu": 1.75,
+      "mu": 1.7464,
       "returns": 1895.5,
       "collections": 0.0,
       "net_sales": 5509.12
@@ -661,7 +703,7 @@ const D={
       "month": 3,
       "sales": 375.0,
       "cogs": 166.5,
-      "mu": 2.25,
+      "mu": 2.2523,
       "returns": 375.0,
       "collections": 0.0,
       "net_sales": 0.0
@@ -672,7 +714,7 @@ const D={
       "month": 3,
       "sales": 4715.85,
       "cogs": 2534.85,
-      "mu": 1.86,
+      "mu": 1.8604,
       "returns": 102.31,
       "collections": 0.0,
       "net_sales": 4613.54
@@ -683,7 +725,7 @@ const D={
       "month": 3,
       "sales": 18372.44,
       "cogs": 10040.54,
-      "mu": 1.83,
+      "mu": 1.8298,
       "returns": 0.0,
       "collections": 871.74,
       "net_sales": 17500.7
@@ -694,7 +736,7 @@ const D={
       "month": 3,
       "sales": 21793.64,
       "cogs": 10439.2,
-      "mu": 2.09,
+      "mu": 2.0877,
       "returns": 119.7,
       "collections": 0.0,
       "net_sales": 21673.94
@@ -705,7 +747,7 @@ const D={
       "month": 3,
       "sales": 108721.18,
       "cogs": 60972.29,
-      "mu": 1.78,
+      "mu": 1.7831,
       "returns": 8469.99,
       "collections": 0.0,
       "net_sales": 100251.19
@@ -716,7 +758,7 @@ const D={
       "month": 4,
       "sales": 98888.95,
       "cogs": 59896.23,
-      "mu": 1.65,
+      "mu": 1.651,
       "returns": 1098.19,
       "collections": 0.0,
       "net_sales": 97790.76
@@ -727,7 +769,7 @@ const D={
       "month": 4,
       "sales": 3692.0,
       "cogs": 1900.0,
-      "mu": 1.94,
+      "mu": 1.9432,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 3692.0
@@ -738,7 +780,7 @@ const D={
       "month": 4,
       "sales": 70535.63,
       "cogs": 42647.46,
-      "mu": 1.65,
+      "mu": 1.6539,
       "returns": 4322.75,
       "collections": 0.0,
       "net_sales": 66212.88
@@ -749,7 +791,7 @@ const D={
       "month": 4,
       "sales": 34330.9,
       "cogs": 19924.15,
-      "mu": 1.72,
+      "mu": 1.7231,
       "returns": 197.07,
       "collections": 0.0,
       "net_sales": 34133.83
@@ -760,7 +802,7 @@ const D={
       "month": 4,
       "sales": 14897.76,
       "cogs": 7901.0,
-      "mu": 1.89,
+      "mu": 1.8856,
       "returns": 1071.0,
       "collections": 194.71,
       "net_sales": 13632.05
@@ -771,7 +813,7 @@ const D={
       "month": 4,
       "sales": 5276.47,
       "cogs": 3286.05,
-      "mu": 1.61,
+      "mu": 1.6057,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 5276.47
@@ -782,7 +824,7 @@ const D={
       "month": 4,
       "sales": 28333.17,
       "cogs": 13101.15,
-      "mu": 2.16,
+      "mu": 2.1626,
       "returns": 4885.64,
       "collections": 0.0,
       "net_sales": 23447.53
@@ -793,7 +835,7 @@ const D={
       "month": 4,
       "sales": 3658.77,
       "cogs": 2811.51,
-      "mu": 1.3,
+      "mu": 1.3014,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 3658.77
@@ -804,7 +846,7 @@ const D={
       "month": 4,
       "sales": 2055.93,
       "cogs": 1002.0,
-      "mu": 2.05,
+      "mu": 2.0518,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 2055.93
@@ -826,7 +868,7 @@ const D={
       "month": 4,
       "sales": 4679.98,
       "cogs": 2842.38,
-      "mu": 1.65,
+      "mu": 1.6465,
       "returns": 591.03,
       "collections": 0.0,
       "net_sales": 4088.95
@@ -837,7 +879,7 @@ const D={
       "month": 4,
       "sales": 11805.0,
       "cogs": 6207.3,
-      "mu": 1.9,
+      "mu": 1.9018,
       "returns": 0.0,
       "collections": 1709.36,
       "net_sales": 10095.64
@@ -848,7 +890,7 @@ const D={
       "month": 4,
       "sales": 21823.0,
       "cogs": 10376.0,
-      "mu": 2.1,
+      "mu": 2.1032,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 21823.0
@@ -859,7 +901,7 @@ const D={
       "month": 4,
       "sales": 35970.08,
       "cogs": 20456.62,
-      "mu": 1.76,
+      "mu": 1.7584,
       "returns": 2620.0,
       "collections": 0.0,
       "net_sales": 33350.08
@@ -870,7 +912,7 @@ const D={
       "month": 5,
       "sales": 71308.68,
       "cogs": 43849.0,
-      "mu": 1.63,
+      "mu": 1.6262,
       "returns": 1584.0,
       "collections": 516.43,
       "net_sales": 69208.25
@@ -881,7 +923,7 @@ const D={
       "month": 5,
       "sales": 31087.03,
       "cogs": 17167.4,
-      "mu": 1.81,
+      "mu": 1.8108,
       "returns": 999.99,
       "collections": 0.0,
       "net_sales": 30087.04
@@ -892,7 +934,7 @@ const D={
       "month": 5,
       "sales": 44878.11,
       "cogs": 27500.4,
-      "mu": 1.63,
+      "mu": 1.6319,
       "returns": 1632.0,
       "collections": 0.0,
       "net_sales": 43246.11
@@ -903,7 +945,7 @@ const D={
       "month": 5,
       "sales": 34802.4,
       "cogs": 18150.6,
-      "mu": 1.92,
+      "mu": 1.9174,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 34802.4
@@ -914,7 +956,7 @@ const D={
       "month": 5,
       "sales": 39873.55,
       "cogs": 21347.76,
-      "mu": 1.87,
+      "mu": 1.8678,
       "returns": 0.0,
       "collections": 3816.07,
       "net_sales": 36057.48
@@ -925,7 +967,7 @@ const D={
       "month": 5,
       "sales": 8348.0,
       "cogs": 6205.0,
-      "mu": 1.35,
+      "mu": 1.3454,
       "returns": 150.0,
       "collections": 200.14,
       "net_sales": 7997.86
@@ -936,7 +978,7 @@ const D={
       "month": 5,
       "sales": 129929.84,
       "cogs": 63972.66,
-      "mu": 2.03,
+      "mu": 2.031,
       "returns": 3498.89,
       "collections": 6792.02,
       "net_sales": 119638.93
@@ -947,7 +989,7 @@ const D={
       "month": 5,
       "sales": 4705.5,
       "cogs": 2947.8,
-      "mu": 1.6,
+      "mu": 1.5963,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 4705.5
@@ -958,7 +1000,7 @@ const D={
       "month": 5,
       "sales": 3958.0,
       "cogs": 2353.5,
-      "mu": 1.68,
+      "mu": 1.6818,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 3958.0
@@ -980,7 +1022,7 @@ const D={
       "month": 5,
       "sales": 15593.67,
       "cogs": 9454.0,
-      "mu": 1.65,
+      "mu": 1.6494,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 15593.67
@@ -1002,7 +1044,7 @@ const D={
       "month": 5,
       "sales": 26668.65,
       "cogs": 14006.0,
-      "mu": 1.9,
+      "mu": 1.9041,
       "returns": 0.0,
       "collections": 1026.66,
       "net_sales": 25641.99
@@ -1013,7 +1055,7 @@ const D={
       "month": 5,
       "sales": 53709.9,
       "cogs": 32374.84,
-      "mu": 1.66,
+      "mu": 1.659,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 53709.9
@@ -1024,7 +1066,7 @@ const D={
       "month": 5,
       "sales": 49869.9,
       "cogs": 27332.1,
-      "mu": 1.82,
+      "mu": 1.8246,
       "returns": 1584.0,
       "collections": 0.0,
       "net_sales": 48285.9
@@ -1067,7 +1109,7 @@ const D={
       "month": 6,
       "sales": 74784.16,
       "cogs": 45075.24,
-      "mu": 1.66,
+      "mu": 1.6591,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 74784.16,
@@ -1078,7 +1120,7 @@ const D={
       "month": 6,
       "sales": 32041.19,
       "cogs": 17970.0,
-      "mu": 1.78,
+      "mu": 1.783,
       "returns": 607.19,
       "collections": 504.45,
       "net_sales": 30929.55,
@@ -1089,7 +1131,7 @@ const D={
       "month": 6,
       "sales": 66762.88,
       "cogs": 37607.54,
-      "mu": 1.78,
+      "mu": 1.7753,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 66762.88,
@@ -1100,7 +1142,7 @@ const D={
       "month": 6,
       "sales": 71397.05,
       "cogs": 40225.11,
-      "mu": 1.77,
+      "mu": 1.7749,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 71397.05,
@@ -1111,7 +1153,7 @@ const D={
       "month": 6,
       "sales": 38133.7,
       "cogs": 19729.0,
-      "mu": 1.93,
+      "mu": 1.9329,
       "returns": 4079.78,
       "collections": 0.0,
       "net_sales": 34053.92,
@@ -1122,7 +1164,7 @@ const D={
       "month": 6,
       "sales": 26832.75,
       "cogs": 15348.0,
-      "mu": 1.75,
+      "mu": 1.7483,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 26832.75,
@@ -1133,7 +1175,7 @@ const D={
       "month": 6,
       "sales": 32185.88,
       "cogs": 15343.0,
-      "mu": 2.1,
+      "mu": 2.0978,
       "returns": 357.2,
       "collections": 0.0,
       "net_sales": 31828.68,
@@ -1144,7 +1186,7 @@ const D={
       "month": 6,
       "sales": 105577.92,
       "cogs": 65406.39,
-      "mu": 1.61,
+      "mu": 1.6142,
       "returns": 0.0,
       "collections": 468.5,
       "net_sales": 105109.42,
@@ -1155,7 +1197,7 @@ const D={
       "month": 6,
       "sales": 16727.4,
       "cogs": 8941.0,
-      "mu": 1.87,
+      "mu": 1.8709,
       "returns": 5599.75,
       "collections": 0.0,
       "net_sales": 11127.65,
@@ -1166,7 +1208,7 @@ const D={
       "month": 6,
       "sales": 15829.05,
       "cogs": 10349.5,
-      "mu": 1.53,
+      "mu": 1.5295,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 15829.05,
@@ -1177,7 +1219,7 @@ const D={
       "month": 6,
       "sales": 15051.89,
       "cogs": 7435.9,
-      "mu": 2.02,
+      "mu": 2.0242,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 15051.89,
@@ -1199,7 +1241,7 @@ const D={
       "month": 6,
       "sales": 259.9,
       "cogs": 131.2,
-      "mu": 1.98,
+      "mu": 1.9809,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 259.9,
@@ -1232,7 +1274,7 @@ const D={
       "month": 7,
       "sales": 32839.64,
       "cogs": 19235.98,
-      "mu": 1.71,
+      "mu": 1.7072,
       "returns": 986.0,
       "collections": 632.82,
       "net_sales": 31220.82,
@@ -1243,7 +1285,7 @@ const D={
       "month": 7,
       "sales": 5067.4,
       "cogs": 3564.0,
-      "mu": 1.42,
+      "mu": 1.4218,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 5067.4,
@@ -1254,7 +1296,7 @@ const D={
       "month": 7,
       "sales": 30461.96,
       "cogs": 17225.4,
-      "mu": 1.77,
+      "mu": 1.7684,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 30461.96,
@@ -1265,7 +1307,7 @@ const D={
       "month": 7,
       "sales": 30338.97,
       "cogs": 17625.4,
-      "mu": 1.72,
+      "mu": 1.7213,
       "returns": 1199.88,
       "collections": 0.0,
       "net_sales": 29139.09,
@@ -1276,7 +1318,7 @@ const D={
       "month": 7,
       "sales": 18527.01,
       "cogs": 11885.5,
-      "mu": 1.56,
+      "mu": 1.5588,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 18527.01,
@@ -1287,7 +1329,7 @@ const D={
       "month": 7,
       "sales": 5283.75,
       "cogs": 3687.75,
-      "mu": 1.43,
+      "mu": 1.4328,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 5283.75,
@@ -1298,7 +1340,7 @@ const D={
       "month": 7,
       "sales": 41358.09,
       "cogs": 18838.3,
-      "mu": 2.2,
+      "mu": 2.1954,
       "returns": 0.0,
       "collections": 3984.33,
       "net_sales": 37373.76,
@@ -1309,7 +1351,7 @@ const D={
       "month": 7,
       "sales": 2059.92,
       "cogs": 1108.0,
-      "mu": 1.86,
+      "mu": 1.8591,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 2059.92,
@@ -1320,7 +1362,7 @@ const D={
       "month": 7,
       "sales": 711.0,
       "cogs": 361.0,
-      "mu": 1.97,
+      "mu": 1.9695,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 711.0,
@@ -1331,7 +1373,7 @@ const D={
       "month": 7,
       "sales": 4269.38,
       "cogs": 2365.5,
-      "mu": 1.8,
+      "mu": 1.8049,
       "returns": 8750.0,
       "collections": 632.82,
       "net_sales": -5113.44,
@@ -1342,7 +1384,7 @@ const D={
       "month": 7,
       "sales": 10955.94,
       "cogs": 5612.3,
-      "mu": 1.95,
+      "mu": 1.9521,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 10955.94,
@@ -1353,7 +1395,7 @@ const D={
       "month": 7,
       "sales": 12928.8,
       "cogs": 6106.0,
-      "mu": 2.12,
+      "mu": 2.1174,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 12928.8,
@@ -1364,7 +1406,7 @@ const D={
       "month": 7,
       "sales": 34605.16,
       "cogs": 21843.5,
-      "mu": 1.58,
+      "mu": 1.5842,
       "returns": 5230.28,
       "collections": 7848.77,
       "net_sales": 21526.11,
@@ -1397,7 +1439,7 @@ const D={
       "month": 8,
       "sales": 76324.24,
       "cogs": 49487.73,
-      "mu": 1.54,
+      "mu": 1.5423,
       "returns": 419.98,
       "collections": 0.0,
       "net_sales": 75904.26,
@@ -1408,7 +1450,7 @@ const D={
       "month": 8,
       "sales": 9828.38,
       "cogs": 6476.3,
-      "mu": 1.52,
+      "mu": 1.5176,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 9828.38,
@@ -1419,7 +1461,7 @@ const D={
       "month": 8,
       "sales": 102024.62,
       "cogs": 56751.56,
-      "mu": 1.8,
+      "mu": 1.7977,
       "returns": 1850.0,
       "collections": 0.0,
       "net_sales": 100174.62,
@@ -1430,7 +1472,7 @@ const D={
       "month": 8,
       "sales": 129675.49,
       "cogs": 77395.24,
-      "mu": 1.68,
+      "mu": 1.6755,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 129675.49,
@@ -1441,7 +1483,7 @@ const D={
       "month": 8,
       "sales": 35976.49,
       "cogs": 20317.2,
-      "mu": 1.77,
+      "mu": 1.7707,
       "returns": 190.0,
       "collections": 0.0,
       "net_sales": 35786.49,
@@ -1452,7 +1494,7 @@ const D={
       "month": 8,
       "sales": 4159.9,
       "cogs": 2396.76,
-      "mu": 1.74,
+      "mu": 1.7356,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 4159.9,
@@ -1463,7 +1505,7 @@ const D={
       "month": 8,
       "sales": 51692.58,
       "cogs": 27924.1,
-      "mu": 1.85,
+      "mu": 1.8512,
       "returns": 0.0,
       "collections": 1092.88,
       "net_sales": 50599.7,
@@ -1474,7 +1516,7 @@ const D={
       "month": 8,
       "sales": 8047.95,
       "cogs": 4837.0,
-      "mu": 1.66,
+      "mu": 1.6638,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 8047.95,
@@ -1485,7 +1527,7 @@ const D={
       "month": 8,
       "sales": 4594.0,
       "cogs": 2449.5,
-      "mu": 1.88,
+      "mu": 1.8755,
       "returns": 190.0,
       "collections": 0.0,
       "net_sales": 4404.0,
@@ -1496,7 +1538,7 @@ const D={
       "month": 8,
       "sales": 10201.0,
       "cogs": 5591.0,
-      "mu": 1.82,
+      "mu": 1.8245,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 10201.0,
@@ -1507,7 +1549,7 @@ const D={
       "month": 8,
       "sales": 28216.0,
       "cogs": 14342.55,
-      "mu": 1.97,
+      "mu": 1.9673,
       "returns": 450.0,
       "collections": 0.0,
       "net_sales": 27766.0,
@@ -1518,7 +1560,7 @@ const D={
       "month": 8,
       "sales": 23214.9,
       "cogs": 12412.0,
-      "mu": 1.87,
+      "mu": 1.8704,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 23214.9,
@@ -1529,7 +1571,7 @@ const D={
       "month": 8,
       "sales": 58905.47,
       "cogs": 34152.2,
-      "mu": 1.72,
+      "mu": 1.7248,
       "returns": 450.0,
       "collections": 0.0,
       "net_sales": 58455.47,
@@ -1563,10 +1605,21 @@ const D={
       "month": 7,
       "sales": 1267.0,
       "cogs": 591.9,
-      "mu": 2.14,
+      "mu": 2.1406,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 1267.0
+    },
+    {
+      "rep_id": "W967",
+      "rep_name": "JAMES B",
+      "month": 7,
+      "sales": 150.0,
+      "cogs": 97.5,
+      "mu": 1.5385,
+      "returns": 1694.93,
+      "collections": 0.0,
+      "net_sales": -1544.93
     },
     {
       "rep_id": "W948",
@@ -1602,6 +1655,28 @@ const D={
       "net_sales": 0.0
     },
     {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 1,
+      "sales": 1237.5,
+      "cogs": 712.8,
+      "mu": 1.7361,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 1237.5
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 1,
+      "sales": 7912.5,
+      "cogs": 5211.8,
+      "mu": 1.5182,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 7912.5
+    },
+    {
       "rep_id": "W966",
       "rep_name": "Blake M",
       "month": 2,
@@ -1611,6 +1686,28 @@ const D={
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 0.0
+    },
+    {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 2,
+      "sales": 1862.0,
+      "cogs": 1085.85,
+      "mu": 1.7148,
+      "returns": 0.0,
+      "collections": 286.44,
+      "net_sales": 1575.56
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 2,
+      "sales": 3392.49,
+      "cogs": 1975.11,
+      "mu": 1.7176,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 3392.49
     },
     {
       "rep_id": "W966",
@@ -1624,6 +1721,39 @@ const D={
       "net_sales": 0.0
     },
     {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 3,
+      "sales": 5840.15,
+      "cogs": 3316.0,
+      "mu": 1.7612,
+      "returns": 0.0,
+      "collections": 179.53,
+      "net_sales": 5660.62
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 3,
+      "sales": 3642.94,
+      "cogs": 2202.0,
+      "mu": 1.6544,
+      "returns": 102.31,
+      "collections": 0.0,
+      "net_sales": 3540.63
+    },
+    {
+      "rep_id": "TERM",
+      "rep_name": "TERM",
+      "month": 3,
+      "sales": 0.0,
+      "cogs": 0.0,
+      "mu": 0,
+      "returns": 209.97,
+      "collections": 135.0,
+      "net_sales": -344.97
+    },
+    {
       "rep_id": "W966",
       "rep_name": "Blake M",
       "month": 4,
@@ -1635,15 +1765,59 @@ const D={
       "net_sales": 0.0
     },
     {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 4,
+      "sales": 709.95,
+      "cogs": 273.0,
+      "mu": 2.6005,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 709.95
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 4,
+      "sales": 2838.25,
+      "cogs": 1676.8,
+      "mu": 1.6927,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 2838.25
+    },
+    {
       "rep_id": "W966",
       "rep_name": "Blake M",
       "month": 5,
       "sales": 337.5,
       "cogs": 144.0,
-      "mu": 2.34,
+      "mu": 2.3438,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 337.5
+    },
+    {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 5,
+      "sales": 317.0,
+      "cogs": 166.0,
+      "mu": 1.9096,
+      "returns": 0.0,
+      "collections": 259.58,
+      "net_sales": 57.42
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 5,
+      "sales": 4548.22,
+      "cogs": 1599.5,
+      "mu": 2.8435,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 4548.22
     },
     {
       "rep_id": "W966",
@@ -1651,10 +1825,43 @@ const D={
       "month": 6,
       "sales": 1133.0,
       "cogs": 500.0,
-      "mu": 2.27,
+      "mu": 2.266,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 1133.0
+    },
+    {
+      "rep_id": "W953",
+      "rep_name": "JAMEL L",
+      "month": 6,
+      "sales": 0.0,
+      "cogs": 0.0,
+      "mu": 0,
+      "returns": 0.0,
+      "collections": 662.15,
+      "net_sales": -662.15
+    },
+    {
+      "rep_id": "W963",
+      "rep_name": "NICO T",
+      "month": 6,
+      "sales": 0.0,
+      "cogs": 0.0,
+      "mu": 0,
+      "returns": 0.0,
+      "collections": 132.55,
+      "net_sales": -132.55
+    },
+    {
+      "rep_id": "W967",
+      "rep_name": "JAMES B",
+      "month": 6,
+      "sales": 5731.5,
+      "cogs": 3180.0,
+      "mu": 1.8024,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 5731.5
     },
     {
       "rep_id": "W966",
@@ -1672,7 +1879,7 @@ const D={
       "month": 9,
       "sales": 83634.46,
       "cogs": 49291.94,
-      "mu": 1.7,
+      "mu": 1.6967,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 83634.46,
@@ -1683,7 +1890,7 @@ const D={
       "month": 9,
       "sales": 15367.56,
       "cogs": 7963.42,
-      "mu": 1.93,
+      "mu": 1.9298,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 15367.56,
@@ -1694,7 +1901,7 @@ const D={
       "month": 9,
       "sales": 52340.69,
       "cogs": 29913.19,
-      "mu": 1.75,
+      "mu": 1.7498,
       "returns": 1040.0,
       "collections": 0.0,
       "net_sales": 51300.69,
@@ -1705,7 +1912,7 @@ const D={
       "month": 9,
       "sales": 43027.31,
       "cogs": 23329.2,
-      "mu": 1.84,
+      "mu": 1.8444,
       "returns": 430.65,
       "collections": 0.0,
       "net_sales": 42596.66,
@@ -1716,7 +1923,7 @@ const D={
       "month": 9,
       "sales": 9013.76,
       "cogs": 6469.25,
-      "mu": 1.39,
+      "mu": 1.3933,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 9013.76,
@@ -1727,7 +1934,7 @@ const D={
       "month": 9,
       "sales": 30176.99,
       "cogs": 18509.24,
-      "mu": 1.63,
+      "mu": 1.6304,
       "returns": 3952.0,
       "collections": 0.0,
       "net_sales": 26224.99,
@@ -1738,7 +1945,7 @@ const D={
       "month": 9,
       "sales": 32558.02,
       "cogs": 16410.9,
-      "mu": 1.98,
+      "mu": 1.9839,
       "returns": 0.0,
       "collections": 1865.33,
       "net_sales": 30692.69,
@@ -1749,7 +1956,7 @@ const D={
       "month": 9,
       "sales": 1122.0,
       "cogs": 496.5,
-      "mu": 2.26,
+      "mu": 2.2598,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 1122.0,
@@ -1760,7 +1967,7 @@ const D={
       "month": 9,
       "sales": 1348.8,
       "cogs": 802.25,
-      "mu": 1.68,
+      "mu": 1.6813,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 1348.8,
@@ -1771,7 +1978,7 @@ const D={
       "month": 9,
       "sales": 10801.0,
       "cogs": 5955.19,
-      "mu": 1.81,
+      "mu": 1.8137,
       "returns": 529.0,
       "collections": 422.54,
       "net_sales": 9849.46,
@@ -1782,7 +1989,7 @@ const D={
       "month": 9,
       "sales": 6902.88,
       "cogs": 3475.0,
-      "mu": 1.99,
+      "mu": 1.9864,
       "returns": 1620.0,
       "collections": 0.0,
       "net_sales": 5282.88,
@@ -1793,7 +2000,7 @@ const D={
       "month": 9,
       "sales": 17816.41,
       "cogs": 9072.9,
-      "mu": 1.96,
+      "mu": 1.9637,
       "returns": 0.0,
       "collections": 0.0,
       "net_sales": 17816.41,
@@ -1804,7 +2011,7 @@ const D={
       "month": 9,
       "sales": 40763.29,
       "cogs": 20439.0,
-      "mu": 1.99,
+      "mu": 1.9944,
       "returns": 1040.0,
       "collections": 0.0,
       "net_sales": 39723.29,
@@ -1813,52 +2020,52 @@ const D={
     {
       "rep_id": "W603",
       "month": 10,
-      "sales": 48081.29,
-      "cogs": 28938.92,
-      "mu": 1.6615,
-      "returns": 0,
-      "collections": 0,
-      "net_sales": 46873.49
+      "sales": 50616.29,
+      "cogs": 30201.92,
+      "mu": 1.6759,
+      "returns": 0.0,
+      "collections": 1207.8,
+      "net_sales": 49408.49
     },
     {
       "rep_id": "W762",
       "month": 10,
-      "sales": 16434.27,
-      "cogs": 9408.78,
-      "mu": 1.7467,
-      "returns": 0,
-      "collections": 0,
-      "net_sales": 16434.27
+      "sales": 17574.21,
+      "cogs": 9984.78,
+      "mu": 1.7601,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 17574.21
     },
     {
       "rep_id": "W784",
       "month": 10,
-      "sales": 52227.05,
-      "cogs": 28498.94,
-      "mu": 1.8326,
-      "returns": 0,
-      "collections": 0,
-      "net_sales": 52227.05
+      "sales": 54762.05,
+      "cogs": 29761.94,
+      "mu": 1.84,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 54762.05
     },
     {
       "rep_id": "W839",
       "month": 10,
-      "sales": 52652.94,
-      "cogs": 29987.47,
-      "mu": 1.7558,
-      "returns": 0,
-      "collections": 0,
-      "net_sales": 51646.72
+      "sales": 53252.94,
+      "cogs": 30161.47,
+      "mu": 1.7656,
+      "returns": 0.0,
+      "collections": 1006.22,
+      "net_sales": 52246.72
     },
     {
       "rep_id": "W849",
       "month": 10,
-      "sales": 9657.6,
-      "cogs": 5229.45,
-      "mu": 1.8468,
-      "returns": 0,
-      "collections": 0,
-      "net_sales": 8904.97
+      "sales": 11699.59,
+      "cogs": 6263.45,
+      "mu": 1.8679,
+      "returns": 149.5,
+      "collections": 603.13,
+      "net_sales": 10946.96
     },
     {
       "rep_id": "W909",
@@ -1873,12 +2080,12 @@ const D={
     {
       "rep_id": "W930",
       "month": 10,
-      "sales": 72985.19,
-      "cogs": 35231.82,
-      "mu": 2.0716,
-      "returns": 0,
-      "collections": 0,
-      "net_sales": 71635.19
+      "sales": 101629.67,
+      "cogs": 49030.82,
+      "mu": 2.0728,
+      "returns": 1350.0,
+      "collections": 0.0,
+      "net_sales": 100279.67
     },
     {
       "rep_id": "W934",
@@ -1896,8 +2103,8 @@ const D={
       "sales": 510.4,
       "cogs": 237.0,
       "mu": 2.1536,
-      "returns": 0,
-      "collections": 0,
+      "returns": 149.5,
+      "collections": 0.0,
       "net_sales": 360.9
     },
     {
@@ -1933,12 +2140,22 @@ const D={
     {
       "rep_id": "W983",
       "month": 10,
-      "sales": 40237.4,
-      "cogs": 18814.06,
-      "mu": 2.1387,
-      "returns": 0,
-      "collections": 0,
-      "net_sales": 34779.85
+      "sales": 51708.14,
+      "cogs": 26812.56,
+      "mu": 1.9285,
+      "returns": 4249.75,
+      "collections": 1207.8,
+      "net_sales": 46250.59
+    },
+    {
+      "rep_id": "W968",
+      "month": 10,
+      "sales": 574.0,
+      "cogs": 324.5,
+      "mu": 1.7689,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 574.0
     },
     {
       "rep_id": "W948",
@@ -2114,13 +2331,24 @@ const D={
       "net_sales": 4349.84
     },
     {
+      "rep_id": "TERM",
+      "rep_name": "TERM",
+      "month": 11,
+      "sales": 0.0,
+      "cogs": 0.0,
+      "mu": 0,
+      "returns": 225.0,
+      "collections": 440.76,
+      "net_sales": -665.76
+    },
+    {
       "rep_id": "W603",
       "month": 12,
       "sales": 18462.44,
       "cogs": 11614.7,
       "mu": 1.5896,
-      "returns": 0,
-      "collections": 0,
+      "returns": 3750.0,
+      "collections": 0.0,
       "net_sales": 14712.44
     },
     {
@@ -2149,8 +2377,8 @@ const D={
       "sales": 38987.72,
       "cogs": 22577.14,
       "mu": 1.7269,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 38987.72
     },
     {
@@ -2159,8 +2387,8 @@ const D={
       "sales": 14231.48,
       "cogs": 7275.0,
       "mu": 1.9562,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 14231.48
     },
     {
@@ -2169,8 +2397,8 @@ const D={
       "sales": 45284.2,
       "cogs": 27764.46,
       "mu": 1.631,
-      "returns": 0,
-      "collections": 0,
+      "returns": 4125.0,
+      "collections": 0.0,
       "net_sales": 41159.2
     },
     {
@@ -2179,8 +2407,8 @@ const D={
       "sales": 6357.76,
       "cogs": 4268.0,
       "mu": 1.4896,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 6357.76
     },
     {
@@ -2209,8 +2437,8 @@ const D={
       "sales": 10178.65,
       "cogs": 5909.5,
       "mu": 1.7224,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 10178.65
     },
     {
@@ -2229,8 +2457,8 @@ const D={
       "sales": 1325.0,
       "cogs": 1012.5,
       "mu": 1.3086,
-      "returns": 0,
-      "collections": 0,
+      "returns": 1475.0,
+      "collections": 0.0,
       "net_sales": -150.0
     },
     {
@@ -2239,8 +2467,8 @@ const D={
       "sales": 7613.98,
       "cogs": 4481.5,
       "mu": 1.699,
-      "returns": 0,
-      "collections": 0,
+      "returns": 1325.0,
+      "collections": 0.0,
       "net_sales": 6288.98
     },
     {
@@ -7664,6 +7892,48 @@ const D={
           "amount": -20.93
         }
       ],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 122.33
+        },
+        {
+          "date": "2026-10-29",
+          "commission": -68.36
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 306.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": -48.82
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 148.52
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 432.66
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-13-2026",
       "pp_range": "2026-10-28 to 2026-11-10"
     },
@@ -7689,6 +7959,48 @@ const D={
           "amount": 347.8
         }
       ],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 301.54
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 142.11
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 130.9
+        },
+        {
+          "date": "2026-11-05",
+          "commission": -12.5
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 193.79
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-13-2026",
       "pp_range": "2026-10-28 to 2026-11-10"
     },
@@ -7699,6 +8011,48 @@ const D={
       "grand_total": 3057.81,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 379.96
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 256.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 1710.04
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 279.15
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 432.66
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-13-2026",
       "pp_range": "2026-10-28 to 2026-11-10"
     },
@@ -7715,6 +8069,48 @@ const D={
           "section": "Hold",
           "desc": "hold payment plan (8.5% unpaid)",
           "amount": -689.99
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 396.55
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 57.36
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 149.1
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 1194.09
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
         }
       ],
       "payday": "11-13-2026",
@@ -7741,6 +8137,48 @@ const D={
           "amount": 500.0
         }
       ],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 38.04
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 62.25
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 169.33
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 406.1
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-13-2026",
       "pp_range": "2026-10-28 to 2026-11-10"
     },
@@ -7757,6 +8195,48 @@ const D={
           "section": "Hold",
           "desc": "PWWGP - NO COMMISSION AFTER 12/15/26",
           "amount": 768.56
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": -48.0
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 323.89
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-06",
+          "commission": -76.5
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
         }
       ],
       "payday": "11-13-2026",
@@ -7777,6 +8257,48 @@ const D={
           "amount": 88.54
         }
       ],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 1861.95
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 924.12
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 118.56
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 1166.53
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 4829.0
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 218.23
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-13-2026",
       "pp_range": "2026-10-28 to 2026-11-10"
     },
@@ -7787,6 +8309,48 @@ const D={
       "grand_total": 5.16,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 5.16
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-13-2026",
       "pp_range": "2026-10-28 to 2026-11-10"
     },
@@ -7797,6 +8361,48 @@ const D={
       "grand_total": 59.78,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 59.78
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-13-2026",
       "pp_range": "2026-10-28 to 2026-11-10"
     },
@@ -7813,6 +8419,48 @@ const D={
           "section": "Adjustment",
           "desc": "PWWGP 50% - PAID IN FULL 11/2/26",
           "amount": 310.61
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
         }
       ],
       "payday": "11-13-2026",
@@ -7840,6 +8488,48 @@ const D={
           "amount": 136.68
         }
       ],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 123.93
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-13-2026",
       "pp_range": "2026-10-28 to 2026-11-10"
     },
@@ -7850,6 +8540,48 @@ const D={
       "grand_total": 139.45,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 139.27
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 0.18
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-13-2026",
       "pp_range": "2026-10-28 to 2026-11-10"
     },
@@ -7860,6 +8592,48 @@ const D={
       "grand_total": 1411.24,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 595.86
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 230.4
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 287.35
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 224.04
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 73.59
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-13-2026",
       "pp_range": "2026-10-28 to 2026-11-10"
     },
@@ -7883,6 +8657,48 @@ const D={
           "section": "Hold",
           "desc": "hold until 631839 retun",
           "amount": 139.17
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-29",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-10-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "commission": 187.88
+        },
+        {
+          "date": "2026-11-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-05",
+          "commission": 47.28
+        },
+        {
+          "date": "2026-11-06",
+          "commission": 534.3
+        },
+        {
+          "date": "2026-11-09",
+          "commission": 123.93
+        },
+        {
+          "date": "2026-11-10",
+          "commission": 0.0
         }
       ],
       "payday": "11-13-2026",
@@ -7915,6 +8731,48 @@ const D={
           "amount": -100.0
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 490.46
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 329.91
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 35.1
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 176.73
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 708.44
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-27-2026",
       "pp_range": "2026-11-11 to 2026-11-24"
     },
@@ -7931,6 +8789,48 @@ const D={
           "section": "Hold",
           "desc": "PWWGP - NO COMMISSION AFTER 12/22/26",
           "amount": 347.8
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 26.0
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 21.74
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 43.98
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
         }
       ],
       "payday": "11-27-2026",
@@ -7957,6 +8857,48 @@ const D={
           "amount": -16.0
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 926.04
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 385.16
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 103.7
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 176.73
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 322.32
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 589.58
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-27-2026",
       "pp_range": "2026-11-11 to 2026-11-24"
     },
@@ -7972,6 +8914,48 @@ const D={
           "inv": "632715",
           "section": "120-Day Chew",
           "amount": -197.34
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 161.16
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 459.02
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 290.63
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 4460.53
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 410.41
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 80.73
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
         }
       ],
       "payday": "11-27-2026",
@@ -7995,6 +8979,48 @@ const D={
           "inv": "632115",
           "section": "120-Day Chew",
           "amount": -17.34
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 20.79
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 57.25
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 1170.2
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 63.2
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 62.5
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
         }
       ],
       "payday": "11-27-2026",
@@ -8028,6 +9054,48 @@ const D={
           "amount": 180.45
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 143.92
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 32.89
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-27-2026",
       "pp_range": "2026-11-11 to 2026-11-24"
     },
@@ -8058,6 +9126,48 @@ const D={
           "amount": 88.54
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 1506.11
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 705.14
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 1991.73
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 61.75
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 163.11
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 562.85
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 755.0
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-27-2026",
       "pp_range": "2026-11-11 to 2026-11-24"
     },
@@ -8068,6 +9178,48 @@ const D={
       "grand_total": 167.05,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 70.15
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 96.9
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-27-2026",
       "pp_range": "2026-11-11 to 2026-11-24"
     },
@@ -8083,6 +9235,48 @@ const D={
           "inv": "632115",
           "section": "120-Day Chew",
           "amount": -17.34
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 4.41
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 454.55
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
         }
       ],
       "payday": "11-27-2026",
@@ -8128,6 +9322,48 @@ const D={
           "amount": 136.68
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 702.03
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 114.9
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 61.93
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 535.75
+        },
+        {
+          "date": "2026-11-17",
+          "commission": -16.0
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 57.45
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 661.25
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 90.0
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 31.2
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-27-2026",
       "pp_range": "2026-11-11 to 2026-11-24"
     },
@@ -8146,6 +9382,48 @@ const D={
           "amount": 186.25
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-27-2026",
       "pp_range": "2026-11-11 to 2026-11-24"
     },
@@ -8156,6 +9434,48 @@ const D={
       "grand_total": 1357.47,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 326.4
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 260.77
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 17.0
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 68.3
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 42.12
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 426.13
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        }
+      ],
       "payday": "11-27-2026",
       "pp_range": "2026-11-11 to 2026-11-24"
     },
@@ -8184,6 +9504,48 @@ const D={
           "section": "Adjustment",
           "desc": "chew 10/14 payroll; paid in full 11/11/26",
           "amount": 406.86
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-11",
+          "commission": 573.92
+        },
+        {
+          "date": "2026-11-12",
+          "commission": 68.97
+        },
+        {
+          "date": "2026-11-13",
+          "commission": 282.25
+        },
+        {
+          "date": "2026-11-16",
+          "commission": 560.95
+        },
+        {
+          "date": "2026-11-17",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-18",
+          "commission": 526.87
+        },
+        {
+          "date": "2026-11-19",
+          "commission": 438.17
+        },
+        {
+          "date": "2026-11-20",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "commission": 566.87
+        },
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
         }
       ],
       "payday": "11-27-2026",
@@ -8217,6 +9579,48 @@ const D={
           "amount": 200.0
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-25",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 12.49
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 2552.7
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 466.66
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 448.78
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 576.01
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 0.0
+        }
+      ],
       "payday": "12-11-2026",
       "pp_range": "2026-11-25 to 2026-12-08"
     },
@@ -8233,6 +9637,48 @@ const D={
           "section": "Hold",
           "desc": "PWWGP - NO COMMISSION AFTER 12/22/26",
           "amount": 347.8
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-25",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 0.0
         }
       ],
       "payday": "12-11-2026",
@@ -8253,6 +9699,48 @@ const D={
           "amount": 200.0
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-25",
+          "commission": 600.01
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 1176.6
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 31.58
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 127.46
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 655.86
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 0.0
+        }
+      ],
       "payday": "12-11-2026",
       "pp_range": "2026-11-25 to 2026-12-08"
     },
@@ -8263,6 +9751,52 @@ const D={
       "grand_total": 4426.18,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-11-24",
+          "commission": 162.75
+        },
+        {
+          "date": "2026-11-25",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 795.38
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 795.18
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 217.83
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 1817.58
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 637.47
+        }
+      ],
       "payday": "12-11-2026",
       "pp_range": "2026-11-25 to 2026-12-08"
     },
@@ -8278,6 +9812,52 @@ const D={
           "inv": "633242",
           "section": "120-Day Chew",
           "amount": -381.63
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "commission": 227.17
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 152.1
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 102.0
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 263.2
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 168.0
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 31.46
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 0.0
         }
       ],
       "payday": "12-11-2026",
@@ -8305,6 +9885,52 @@ const D={
           "amount": 180.45
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 1556.23
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 621.06
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 1120.55
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 119.58
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 647.68
+        }
+      ],
       "payday": "12-11-2026",
       "pp_range": "2026-11-25 to 2026-12-08"
     },
@@ -8315,6 +9941,52 @@ const D={
       "grand_total": 2426.77,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 51.3
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 1954.32
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 421.15
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 0.0
+        }
+      ],
       "payday": "12-11-2026",
       "pp_range": "2026-11-25 to 2026-12-08"
     },
@@ -8325,6 +9997,52 @@ const D={
       "grand_total": 12.49,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 12.49
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 0.0
+        }
+      ],
       "payday": "12-11-2026",
       "pp_range": "2026-11-25 to 2026-12-08"
     },
@@ -8341,6 +10059,52 @@ const D={
           "section": "Hold",
           "desc": "chew",
           "amount": -381.63
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 17.34
         }
       ],
       "payday": "12-11-2026",
@@ -8368,6 +10132,48 @@ const D={
           "amount": 187.5
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-25",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 179.99
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 204.03
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 87.5
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 44.5
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 6.0
+        }
+      ],
       "payday": "12-11-2026",
       "pp_range": "2026-11-25 to 2026-12-08"
     },
@@ -8378,6 +10184,52 @@ const D={
       "grand_total": 1088.62,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-11-24",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 37.5
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 751.77
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 239.35
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 60.0
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 0.0
+        }
+      ],
       "payday": "12-11-2026",
       "pp_range": "2026-11-25 to 2026-12-08"
     },
@@ -8395,6 +10247,48 @@ const D={
           "amount": -30.0
         }
       ],
+      "daily": [
+        {
+          "date": "2026-11-25",
+          "commission": 51.35
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 3219.25
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "commission": 233.82
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 39.75
+        }
+      ],
       "payday": "12-11-2026",
       "pp_range": "2026-11-25 to 2026-12-08"
     },
@@ -8405,79 +10299,121 @@ const D={
       "grand_total": 5575.08,
       "returns_total": 0.0,
       "line_items": [],
+      "daily": [
+        {
+          "date": "2026-11-25",
+          "commission": 51.35
+        },
+        {
+          "date": "2026-11-26",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "commission": 1865.88
+        },
+        {
+          "date": "2026-12-02",
+          "commission": 2699.98
+        },
+        {
+          "date": "2026-12-03",
+          "commission": -7.32
+        },
+        {
+          "date": "2026-12-04",
+          "commission": 753.37
+        },
+        {
+          "date": "2026-12-07",
+          "commission": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "commission": 211.81
+        }
+      ],
       "payday": "12-11-2026",
       "pp_range": "2026-11-25 to 2026-12-08"
     }
   ],
   "ytd": {
     "W603": {
-      "sales": 714785.41,
-      "cogs": 436030.6,
-      "returns": 11527.2,
-      "collections": 1149.25,
-      "net_sales": 697151.16,
-      "gross_profit": 278754.81,
-      "mu": 1.6393
+      "sales": 717320.41,
+      "cogs": 437293.6,
+      "returns": 15277.2,
+      "collections": 2357.05,
+      "net_sales": 699686.16,
+      "gross_profit": 280026.81,
+      "mu": 1.6404
     },
     "W762": {
-      "sales": 116364.17,
-      "cogs": 64397.8,
+      "sales": 117504.11,
+      "cogs": 64973.8,
       "returns": 1191.99,
-      "collections": 0,
-      "net_sales": 115172.18,
-      "gross_profit": 51966.37,
-      "mu": 1.807
+      "collections": 0.0,
+      "net_sales": 116312.12,
+      "gross_profit": 52530.31,
+      "mu": 1.8085
     },
     "W784": {
-      "sales": 715524.4,
-      "cogs": 414476.55,
+      "sales": 718059.4,
+      "cogs": 415739.55,
       "returns": 29600.6,
       "collections": 5135.34,
-      "net_sales": 680788.46,
-      "gross_profit": 301047.85,
-      "mu": 1.7263
+      "net_sales": 683323.46,
+      "gross_profit": 302319.85,
+      "mu": 1.7272
     },
     "W839": {
-      "sales": 740871.66,
-      "cogs": 426474.78,
+      "sales": 741471.66,
+      "cogs": 426648.78,
       "returns": 1827.6,
-      "collections": 0,
-      "net_sales": 738037.84,
-      "gross_profit": 314396.88,
-      "mu": 1.7372
+      "collections": 1006.22,
+      "net_sales": 738637.84,
+      "gross_profit": 314822.88,
+      "mu": 1.7379
     },
     "W849": {
-      "sales": 241932.62,
-      "cogs": 135705.66,
-      "returns": 5786.58,
-      "collections": 4720.3,
-      "net_sales": 230673.11,
-      "gross_profit": 106226.96,
-      "mu": 1.7828
+      "sales": 243974.61,
+      "cogs": 136739.66,
+      "returns": 5936.08,
+      "collections": 5323.43,
+      "net_sales": 232715.1,
+      "gross_profit": 107234.95,
+      "mu": 1.7842
     },
     "W909": {
       "sales": 173618.45,
       "cogs": 109808.27,
-      "returns": 4252.0,
+      "returns": 8377.0,
       "collections": 2311.35,
       "net_sales": 162930.1,
       "gross_profit": 63810.18,
       "mu": 1.5811
     },
     "W930": {
-      "sales": 687377.51,
-      "cogs": 345142.52,
-      "returns": 23641.7,
+      "sales": 716021.99,
+      "cogs": 358941.52,
+      "returns": 24991.7,
       "collections": 14734.92,
-      "net_sales": 647650.89,
-      "gross_profit": 342234.99,
-      "mu": 1.9916
+      "net_sales": 676295.37,
+      "gross_profit": 357080.47,
+      "mu": 1.9948
     },
     "W934": {
       "sales": 47789.37,
       "cogs": 29669.41,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 47789.37,
       "gross_profit": 18119.96,
       "mu": 1.6107
@@ -8485,8 +10421,8 @@ const D={
     "W938": {
       "sales": 29035.0,
       "cogs": 16259.49,
-      "returns": 2085.5,
-      "collections": 0,
+      "returns": 2235.0,
+      "collections": 0.0,
       "net_sales": 26800.0,
       "gross_profit": 12775.51,
       "mu": 1.7857
@@ -8521,26 +10457,26 @@ const D={
     "W973": {
       "sales": 266720.19,
       "cogs": 137754.36,
-      "returns": 476.9,
-      "collections": 0,
+      "returns": 1951.9,
+      "collections": 0.0,
       "net_sales": 264768.29,
       "gross_profit": 128965.83,
       "mu": 1.9362
     },
     "W983": {
-      "sales": 603115.88,
-      "cogs": 338848.81,
-      "returns": 30996.86,
-      "collections": 7848.77,
-      "net_sales": 557487.7,
-      "gross_profit": 264267.07,
-      "mu": 1.7799
+      "sales": 614586.62,
+      "cogs": 346847.31,
+      "returns": 36571.61,
+      "collections": 9056.57,
+      "net_sales": 568958.44,
+      "gross_profit": 267739.31,
+      "mu": 1.7719
     },
     "W961": {
       "sales": 600.0,
       "cogs": 338.0,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 600.0,
       "gross_profit": 262.0,
       "mu": 1.7751
@@ -8548,47 +10484,65 @@ const D={
     "W966": {
       "sales": 2737.5,
       "cogs": 1235.9,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 2737.5,
       "gross_profit": 1501.6,
       "mu": 2.215
     },
     "W953": {
-      "sales": 0,
-      "cogs": 0,
+      "sales": 9966.6,
+      "cogs": 5553.65,
       "returns": 140.0,
-      "collections": 0,
-      "net_sales": -140.0,
-      "gross_profit": 0,
-      "mu": 0.0
+      "collections": 1387.7,
+      "net_sales": 8438.9,
+      "gross_profit": 4412.95,
+      "mu": 1.7946
     },
     "W963": {
-      "sales": 0,
-      "cogs": 0,
-      "returns": 0,
-      "collections": 1756.34,
-      "net_sales": -1756.34,
-      "gross_profit": 0,
-      "mu": 0.0
+      "sales": 22334.4,
+      "cogs": 12665.21,
+      "returns": 102.31,
+      "collections": 1888.89,
+      "net_sales": 20343.2,
+      "gross_profit": 9669.19,
+      "mu": 1.7634
     },
     "W968": {
-      "sales": 6201.83,
-      "cogs": 3189.0,
-      "returns": 0,
-      "collections": 0,
-      "net_sales": 6201.83,
-      "gross_profit": 3012.83,
-      "mu": 1.9448
+      "sales": 6775.83,
+      "cogs": 3513.5,
+      "returns": 0.0,
+      "collections": 0.0,
+      "net_sales": 6775.83,
+      "gross_profit": 3262.33,
+      "mu": 1.9285
     },
     "W969": {
       "sales": 220.0,
       "cogs": 128.0,
-      "returns": 0,
-      "collections": 0,
+      "returns": 0.0,
+      "collections": 0.0,
       "net_sales": 220.0,
       "gross_profit": 92.0,
       "mu": 1.7188
+    },
+    "W967": {
+      "sales": 5881.5,
+      "cogs": 3277.5,
+      "returns": 1694.93,
+      "collections": 0.0,
+      "net_sales": 4186.57,
+      "gross_profit": 2604.0,
+      "mu": 1.7945
+    },
+    "TERM": {
+      "sales": 0.0,
+      "cogs": 0.0,
+      "returns": 434.97,
+      "collections": 575.76,
+      "net_sales": -1010.73,
+      "gross_profit": 0.0,
+      "mu": 0
     }
   },
   "comm_ytd": {
@@ -8612,7 +10566,34 @@ const D={
     "W967": 531.45,
     "W968": 1414.32
   },
-  "pay_periods": ["1-9-2026","1-23-2026","2-6-2026","2-20-2026","3-6-2026","3-20-2026","4-3-2026","4-17-2026","5-1-2026","5-15-2026","5-29-2026","6-12-2026","6-26-2026","7-10-2026","8-7-2026","7-24-2026","8-21-2026","9-4-2026","9-18-2026","10-2-2026","10-16-2026","10-30-2026","11-13-2026","11-27-2026","12-11-2026","12-25-2026"],
+  "pay_periods": [
+    "1-9-2026",
+    "1-23-2026",
+    "2-6-2026",
+    "2-20-2026",
+    "3-6-2026",
+    "3-20-2026",
+    "4-3-2026",
+    "4-17-2026",
+    "5-1-2026",
+    "5-15-2026",
+    "5-29-2026",
+    "6-12-2026",
+    "6-26-2026",
+    "7-10-2026",
+    "7-24-2026",
+    "8-7-2026",
+    "8-21-2026",
+    "9-4-2026",
+    "9-18-2026",
+    "10-2-2026",
+    "10-16-2026",
+    "10-30-2026",
+    "11-13-2026",
+    "11-27-2026",
+    "12-11-2026",
+    "12-25-2026"
+  ],
   "months": [
     1,
     2,
@@ -8654,7 +10635,9 @@ const D={
     "W959",
     "W762",
     "W938",
-    "W934"
+    "W934",
+    "W968",
+    "W969"
   ],
   "rep_apps": [
     "W603",
@@ -8669,7 +10652,8 @@ const D={
     "W962",
     "W973",
     "W983",
-    "W968"
+    "W968",
+    "W969"
   ],
   "may_mtd": {
     "W603": {
@@ -8753,8 +10737,8 @@ const D={
       "comm": 0
     }
   },
-  "may_day": 12,
-  "may_total_days": 20,
+  "may_day": 10,
+  "may_total_days": 18,
   "bonus_ytd": {
     "W839": 1724.53,
     "W983": 6703.15,
@@ -8763,7 +10747,8 @@ const D={
     "W784": 22250.52,
     "W962": 1287.01,
     "W973": 760.64,
-    "W930": 9905.95
+    "W930": 9905.95,
+    "W953": 113.21
   },
   "bonus_months_confirmed": [
     "January",
@@ -8773,7 +10758,8 @@ const D={
     "February",
     "April"
   ]
-};;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+};;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+if(window.tieOut)tieOut(D);
 /* AUDIT FIX 2026-06-09: re-sort the leaderboard by net sales on every load so the
    medals/ranks never go stale (D.ranked had been frozen in an older May-3 order while
    the dollar figures were updated to final-May, putting #1 on the wrong rep). */
@@ -8783,33 +10769,28 @@ try{D.ranked.sort((a,b)=>(((D.ytd[b]||{}).net_sales)||0)-(((D.ytd[a]||{}).net_sa
 // The terminated/inactive flags in D.roster are NOT checked by render code (except monthly
 // office summary and qTotals, which filter them explicitly). This is intentional design.
 // W784 (GSM, Justin Greco) is in D.ranked but intentionally absent from D.rep_apps (no public rep page).
-function fmt$(n){return n==null||isNaN(n)?'—':'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function muClass(mu){return mu>=1.8?'mu-hi':mu>=1.6?'mu-mid':'mu-lo'}
+function fmt$(n){return n==null||isNaN(n)?'—':(Number(n)<=-0.005?'-$':'$')+Math.abs(Number(n)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function muClass(mu){return mu>=1.75?'mu-hi':mu>=1.6?'mu-mid':'mu-lo'}
 
 document.getElementById('gen-ts').textContent='Last updated: '+D.generated;
 
-// Office totals (net)
-let offNet=0,offGross=0,offCogs=0,offRet=0,offColl=0,offComm=0;
-D.ranked.forEach(rid=>{
-  const y=D.ytd[rid]||{};
-  offNet+=(y.net_sales||0);
-  offGross+=(y.sales||0);
-  offCogs+=(y.cogs||0);
-  offRet+=(y.returns||0);
-  offComm+=(D.comm_ytd[rid]||0);
-});
-// Collections from monthly
-D.monthly.forEach(r=>{offColl+=(r.collections||0);});
-const offGrossP=offGross-offCogs;
-const offNetP=offGross-offCogs-offComm;
-const offMU=offCogs>0?offNet/offCogs:0;
+// Office totals: every rep who shipped this year, current or not, so they tie to the company's WI total.
+const sumM=k=>D.monthly.reduce((a,r)=>a+(r[k]||0),0);
+const offNet=sumM('net_sales'),offGross=sumM('sales'),offCogs=sumM('cogs'),offRet=sumM('returns'),offColl=sumM('collections');
+const offComm=D.payroll.reduce((a,p)=>a+(p.grand_total||0),0);
+// One meaning of profit on every table: net sales (after returns and collections) minus COGS, then minus commission.
+const offGrossP=offNet-offCogs;
+const offNetP=offGrossP-offComm;
+const offMU=offCogs>0?offGross/offCogs:0; /* AUDIT FIX 2026-12-22: markup = gross / COGS everywhere */
+const former=Object.keys(D.ytd).concat(D.payroll.map(p=>p.rep_id)).filter((x,i,a)=>a.indexOf(x)===i&&!D.ranked.includes(x));
+const sumOf=(ids,k)=>ids.reduce((a,x)=>a+(((D.ytd[x]||{})[k])||0),0), commOf=ids=>ids.reduce((a,x)=>a+(D.comm_ytd[x]||0),0);
 
 document.getElementById('office-hero').innerHTML=[
   {l:'Office Net Sales',v:fmt$(offNet),cls:''},
   {l:'Office Avg M/U',v:offMU.toFixed(3),cls:'blue'},
-  {l:'Gross Profit',v:fmt$(offGrossP),cls:'green'},
+  {l:'Profit Before Commission',v:fmt$(offGrossP),cls:'green'},
   {l:'Commission Paid',v:fmt$(offComm),cls:'green'},
-  {l:'Office Net Profit*',v:fmt$(offNetP),cls:'green'},
+  {l:'Profit After Commission',v:fmt$(offNetP),cls:'green'},
   {l:'Total Returns',v:fmt$(offRet),cls:'red'},
   {l:'Total Collections',v:fmt$(offColl),cls:'blue'},
   {l:'Active Reps',v:D.ranked.length,cls:''},
@@ -8820,23 +10801,16 @@ const mt={};
 D.months.forEach(m=>{mt[m]={gross:0,ret:0,coll:0,net:0,cogs:0,mu_n:0,mu_d:0};});
 D.monthly.forEach(r=>{
   if(!mt[r.month])return;
-  // Skip terminated/inactive reps from office monthly summary
-  if(D.roster[r.rep_id]&&(D.roster[r.rep_id].terminated||D.roster[r.rep_id].inactive))return;
   const x=mt[r.month];
   x.gross+=(r.sales||0);x.ret+=(r.returns||0);x.coll+=(r.collections||0);
   x.net+=(r.net_sales||0);x.cogs+=(r.cogs||0);
-  if(r.cogs>0){x.mu_n+=(r.net_sales||0);x.mu_d+=r.cogs;}
+  if(r.cogs>0){x.mu_n+=(r.sales||0);x.mu_d+=r.cogs;}
 });
-// Payroll costs by month (commission + hourly guarantee for W959/W962)
-// Source: bi-weekly payroll recaps, assigned by pay-period-end date
-// May: sum of grand_total for paydays 5-1-2026, 5-15-2026, and 6-1-2026 (see D.payroll)
-const PAYROLL_COST={
-  1:18567.64,  // Jan: comm $13,374 + hrly $5,194 (2 periods)
-  2:25022.99,  // Feb: comm $20,073 + hrly $4,950 (2 periods)
-  3:41212.79,  // Mar: comm $34,170 + hrly $7,043 (3 periods: PPE 3/3,3/17,3/31)
-  4:15917.44,  // Apr: comm $11,076 + hrly $4,841 (2 periods: PPE 4/14,4/28)
-  5:50711.62   // May: grand_total sum of paydays 5-1-2026 + 5-15-2026 + 6-1-2026
-};
+// Commission checks by the fiscal month their payday falls in, straight from the payroll data.
+// (This used to be typed in by hand and stopped at May. Hourly pay is not in the payroll data, so it is not in here.)
+const _ME=['2026-01-30','2026-02-27','2026-04-03','2026-05-01','2026-06-05','2026-07-03','2026-07-31','2026-09-04','2026-10-02','2026-11-06','2026-12-04','2026-12-31'];
+const PAYROLL_COST={};
+D.payroll.forEach(p=>{const [mo,d,y]=p.payday.split('-'),iso=y+'-'+mo.padStart(2,'0')+'-'+d.padStart(2,'0'),i=_ME.findIndex(e=>iso<=e),m=i<0?12:i+1;PAYROLL_COST[m]=(PAYROLL_COST[m]||0)+(p.grand_total||0);});
 let moHtml='';
 D.months.forEach(m=>{
   const x=mt[m];
@@ -8844,7 +10818,7 @@ D.months.forEach(m=>{
   const np=x.net-x.cogs;
   const pc=PAYROLL_COST[m]||0;
   const adj_np=np-pc;
-  const adjCell=pc===0?'<span style="color:#8892a4;font-size:11px">TBD*</span>':fmt$(adj_np);
+  const adjCell=fmt$(adj_np);
   moHtml+=`<tr>
     <td>${D.month_names[m]}</td>
     <td>${fmt$(x.gross)}</td>
@@ -8862,12 +10836,8 @@ const tGross=Object.values(mt).reduce((a,x)=>a+x.gross,0);
 const tRet=Object.values(mt).reduce((a,x)=>a+x.ret,0);
 const tColl=Object.values(mt).reduce((a,x)=>a+x.coll,0);
 const tCogs=Object.values(mt).reduce((a,x)=>a+x.cogs,0);
-const tMU=tCogs>0?tNet/tCogs:0;
-// Adj Net Profit only exists for months whose payroll is entered; the total covers those months only
-// (it used to subtract Jan-May payroll from all nine months of profit, overstating it).
-const payMonths=D.months.filter(m=>PAYROLL_COST[m]);
-const tAdjNP=payMonths.reduce((a,m)=>a+(mt[m].net-mt[m].cogs)-PAYROLL_COST[m],0);
-const adjLabel=payMonths.length===D.months.length?'':'<div style="font-size:10px;color:#8892a4;font-weight:400">'+payMonths.map(m=>D.month_names[m].slice(0,3)).join('–').replace(/–.*–/,'–')+' only</div>';
+const tMU=tCogs>0?tGross/tCogs:0;
+const tAdjNP=tNet-tCogs-Object.values(PAYROLL_COST).reduce((a,x)=>a+x,0);
 moHtml+=`<tr class="total-tr">
   <td>TOTAL</td>
   <td>${fmt$(tGross)}</td>
@@ -8876,7 +10846,7 @@ moHtml+=`<tr class="total-tr">
   <td>${fmt$(tNet)}</td>
   <td>${fmt$(tCogs)}</td>
   <td style="color:#4caf7d">${fmt$(tNet-tCogs)}</td>
-  <td style="color:#f5a623;font-weight:900">${payMonths.length?fmt$(tAdjNP)+adjLabel:'TBD*'}</td>
+  <td style="color:#f5a623;font-weight:900">${fmt$(tAdjNP)}</td>
   <td><span class="mu-chip ${muClass(tMU)}">${tMU.toFixed(3)}</span></td>
 </tr>`;
 document.getElementById('monthly-office-body').innerHTML=moHtml;
@@ -8886,12 +10856,12 @@ const collByRep={};
 D.monthly.forEach(r=>{collByRep[r.rep_id]=(collByRep[r.rep_id]||0)+(r.collections||0);});
 let profHtml='';
 let ptGross=0,ptCogs=0,ptComm=0,ptBonus=0;
-D.ranked.forEach(rid=>{
-  const r=D.roster[rid]||{name:rid,nick:'',scale:'new_guy'};
-  const y=D.ytd[rid]||{};
-  const comm=D.comm_ytd[rid]||0;
-  const bonus=D.bonus_ytd&&D.bonus_ytd[rid]!=null?D.bonus_ytd[rid]:null;
-  const gross=(y.sales||0),cogs=(y.cogs||0);
+[...D.ranked,'FORMER'].forEach(rid=>{
+  const ids=rid==='FORMER'?former:[rid];
+  const r=rid==='FORMER'?{name:'Former reps'}:(D.roster[rid]||{name:rid,nick:'',scale:'new_guy'});
+  const comm=commOf(ids);
+  const paid=ids.filter(x=>D.bonus_ytd&&D.bonus_ytd[x]!=null),bonus=paid.length?paid.reduce((a,x)=>a+D.bonus_ytd[x],0):null;
+  const gross=sumOf(ids,'net_sales'),cogs=sumOf(ids,'cogs');
   const grossP=gross-cogs;
   const netP=gross-cogs-comm-(bonus||0);
   ptGross+=gross;ptCogs+=cogs;ptComm+=comm;ptBonus+=(bonus||0);
@@ -8921,7 +10891,7 @@ document.getElementById('profit-body').innerHTML=profHtml;
 // ── INDIVIDUAL BONUS PAYOUT TABLE ──────────────────────────────
 const JAN_B={'W603':844.22,'W784':2242.78,'W959':318.86,'W962':674.49,'W973':760.64,'W983':1350.11};
 const MAR_B={'W603':20322.03,'W784':20007.74,'W839':1724.53,'W930':9905.95,'W953':113.21,'W962':612.52,'W983':5353.04};
-const bonusReps=D.ranked.filter(r=>JAN_B[r]||MAR_B[r]);
+const bonusReps=[...D.ranked,...former].filter(r=>JAN_B[r]||MAR_B[r]);
 let bHtml='';
 let bTotJ=0,bTotM=0;
 bonusReps.forEach(rid=>{
@@ -8957,8 +10927,8 @@ D.ranked.forEach((rid,i)=>{
   const r=D.roster[rid]||{name:rid,nick:'',scale:'new_guy'};
   const comm=D.comm_ytd[rid]||0;
   const hasYtd=D.ytd.hasOwnProperty(rid);
-  const mu=y.mu||0;
-  const np=(y.sales||0)-(y.cogs||0)-comm;
+  const mu=y.cogs>0?(y.sales||0)/y.cogs:0;
+  const np=(y.net_sales||0)-(y.cogs||0)-comm;
   const coll=monthCollByRep[rid]||0;
   const link=D.rep_apps.includes(rid)?`<a class="rep-link" href="rep.html?id=${rid}" target="_blank">↗ View</a>`:'<span style="color:#5a6375;font-size:11px">GSM</span>';
   lbHtml+=`<tr class="rank-${i+1}">
@@ -8972,6 +10942,9 @@ D.ranked.forEach((rid,i)=>{
     <td>${fmt$(comm)}</td>
   </tr>`;
 });
+{const row=(n,ids,cls)=>{const g=sumOf(ids,'sales'),c=sumOf(ids,'cogs'),net=sumOf(ids,'net_sales'),cm=commOf(ids),mu=c>0?g/c:0;
+  return `<tr class="${cls}"><td></td><td>${n}</td><td style="font-weight:600">${fmt$(net)}</td><td style="color:#4caf7d">${fmt$(net-c-cm)}</td><td style="color:#e05555">${fmt$(sumOf(ids,'returns'))}</td><td style="color:#4a9eff">${fmt$(sumOf(ids,'collections'))}</td><td>${mu.toFixed(3)}</td><td>${fmt$(cm)}</td></tr>`;};
+ lbHtml+=row('Former reps',former,'')+row('OFFICE TOTAL',[...D.ranked,...former],'total-tr');}
 document.getElementById('lb-body').innerHTML=lbHtml;
 
 // Per-rep accordions
@@ -8987,7 +10960,7 @@ D.ranked.forEach((rid,i)=>{
   const months=moByRep[rid]||[];
   const periods=prByRep[rid]||[];
   const coll=monthCollByRep[rid]||0;
-  const np=(y.sales||0)-(y.cogs||0)-comm;
+  const np=(y.net_sales||0)-(y.cogs||0)-comm;
 
   // Monthly rows
   let mRows='';
@@ -9028,9 +11001,9 @@ D.ranked.forEach((rid,i)=>{
     <div class="rep-body">
       <div class="rep-stats">
         <div class="stat-box"><div class="sl">Net Sales</div><div class="sv" style="color:#f5a623">${fmt$(y.net_sales)}</div></div>
-        <div class="stat-box"><div class="sl">Net Profit</div><div class="sv" style="color:#4caf7d">${fmt$(np)}</div></div>
+        <div class="stat-box"><div class="sl">After Commission</div><div class="sv" style="color:#4caf7d">${fmt$(np)}</div></div>
         <div class="stat-box"><div class="sl">Commission YTD</div><div class="sv" style="color:#4caf7d">${fmt$(comm)}</div></div>
-        <div class="stat-box"><div class="sl">Avg M/U</div><div class="sv" style="color:#${(y.mu||0)>=1.8?'4caf7d':(y.mu||0)>=1.6?'f5a623':'e05555'}">${D.ytd.hasOwnProperty(rid)?(y.mu||0).toFixed(3):'—'}</div></div>
+        <div class="stat-box"><div class="sl">Avg M/U</div><div class="sv" style="color:#${((y.sales||0)/(y.cogs||1))>=1.75?'4caf7d':((y.sales||0)/(y.cogs||1))>=1.6?'f5a623':'e05555'}">${D.ytd.hasOwnProperty(rid)?((y.sales||0)/(y.cogs||1)).toFixed(3):'—'}</div></div>
         <div class="stat-box"><div class="sl">Gross Sales</div><div class="sv">${fmt$(y.sales)}</div></div>
         <div class="stat-box"><div class="sl">Returns</div><div class="sv" style="color:#e05555">${(y.returns||0)?fmt$(y.returns):'—'}</div></div>
         <div class="stat-box"><div class="sl">Collections</div><div class="sv" style="color:#4a9eff">${coll?fmt$(coll):'—'}</div></div>
@@ -9038,7 +11011,7 @@ D.ranked.forEach((rid,i)=>{
       </div>
       <div style="font-size:11px;font-weight:700;color:#8892a4;text-transform:uppercase;margin-bottom:6px">Monthly</div>
       <table class="inner">
-        <thead><tr><th>Month</th><th>Gross</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Net Profit</th></tr></thead>
+        <thead><tr><th>Month</th><th>Gross</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Before Commission</th></tr></thead>
         <tbody>${mRows}</tbody>
       </table>
       <div style="font-size:11px;font-weight:700;color:#8892a4;text-transform:uppercase;margin:14px 0 6px">Pay Periods — Commission Earned</div>
@@ -9053,10 +11026,9 @@ document.getElementById('rep-list').innerHTML=repHtml;
 const GOAL_LOW  = 1250000;
 const GOAL_HIGH = 1500000;
 
-// Compute Q totals from monthly data (exclude inactive/terminated: W961, W953, W963)
+// Quarter totals from every WI rep's months, so they tie to the company's numbers
 const qTotals = {};
 D.monthly.forEach(r=>{
-  if(r.rep_id==='W961'||r.rep_id==='W953'||r.rep_id==='W963') return;
   const q = r.month<=3 ? 1 : r.month<=6 ? 2 : r.month<=9 ? 3 : 4;
   if(!qTotals[q]) qTotals[q]={net:0,gross:0,cogs:0,months:[]};
   qTotals[q].net   += (r.net_sales||0);
@@ -9073,12 +11045,11 @@ const _maxMonth = Math.max.apply(null, D.months);
 // Fiscal month ends (2026). Once the data's last month has closed, its quarter is FINAL even
 // before the next month's numbers arrive (Sept closed Oct 2, so Q3 is final on Oct 5).
 const _FISCAL_END=['2026-01-30','2026-02-27','2026-04-03','2026-05-01','2026-06-05','2026-07-03','2026-07-31','2026-09-04','2026-10-02','2026-11-06','2026-12-04','2026-12-31'];
-const _today=new Date();_today.setHours(0,0,0,0);
-const _monthClosed=m=>{const e=_FISCAL_END[m-1];if(!e)return false;const [y,mo,d]=e.split('-').map(Number);return _today>new Date(y,mo-1,d);};
+const _monthClosed=m=>monthFinal(D,m,_FISCAL_END[m-1]);
 const _curMonth = _monthClosed(_maxMonth) ? _maxMonth+1 : _maxMonth;
 const _curQ = _curMonth<=3?1:_curMonth<=6?2:_curMonth<=9?3:4;
 const qStatus = {};
-[1,2,3,4].forEach(q=>{ qStatus[q] = q<_curQ ? 'FINAL' : q===_curQ ? 'IN PROGRESS' : 'UPCOMING'; });
+[1,2,3,4].forEach(q=>{ qStatus[q] = q<_curQ||_curMonth>12 ? 'FINAL' : q===_curQ ? 'IN PROGRESS' : 'UPCOMING'; });
 
 function pctBar(pct, color){
   const w = Math.min(pct,100).toFixed(1);
@@ -9094,7 +11065,7 @@ let qHtml = '';
 [1,2,3,4].filter(q=>q<=_curQ).forEach(q=>{
   const qt = qTotals[q]||{net:0};
   const net = qt.net;
-  const mu  = qt.cogs>0?net/qt.cogs:0;
+  const mu  = qt.cogs>0?qt.gross/qt.cogs:0;
   const isFinal = q<_curQ;
   const isActive = q===_curQ;
 
@@ -9151,6 +11122,20 @@ let qHtml = '';
 
 document.getElementById('quarterly-section').innerHTML = qHtml;
 // ── END QUARTERLY GOALS ──────────────────────────────────────
+
+if(window.salesByYear)salesByYear(document.getElementById('sales-by-year'),D);
+// ── SPIFF PAYOUTS: from spiffs.json, exported from the Wisco spiff log. Hidden until that file is there. ──
+fetch('spiffs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{
+  if(!x||!x.reps)return;
+  const ids=Object.keys(x.reps).map(id=>[id,Object.values(x.reps[id]).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0])]).sort((a,b)=>b[1][0]-a[1][0]);
+  const whole=n=>n?fmt$(n).replace(/\.00$/,''):'—',col=m=>ids.reduce((a,[id])=>a+((x.reps[id][m]||[0])[0]),0),sum=i=>ids.reduce((a,r)=>a+r[1][i],0);
+  const cells=(e,p)=>`<td style="color:#4caf7d;font-weight:800">${whole(e)}</td><td>${whole(p)}</td><td style="color:#f5a623">${whole(Math.round((e-p)*100)/100)}</td>`;
+  document.getElementById('spiff-head').innerHTML='<tr><th style="text-align:left">Rep</th><th>Year</th><th>Paid</th><th>Owed</th>'+D.months.map(m=>`<th>${D.month_names[m].slice(0,3)}</th>`).join('')+'</tr>';
+  document.getElementById('spiff-body').innerHTML=ids.map(([id,t])=>`<tr><td style="white-space:nowrap">${(D.roster[id]||{name:id}).name}</td>${cells(t[0],t[1])}${D.months.map(m=>`<td>${whole((x.reps[id][m]||[0])[0])}</td>`).join('')}</tr>`).join('')
+    +`<tr class="total-tr"><td>TOTAL</td>${cells(sum(0),sum(1))}${D.months.map(m=>`<td>${whole(col(m))}</td>`).join('')}</tr>`;
+  document.getElementById('spiff-note').textContent='Spiff cash earned by month, from the Wisco spiff log. A minus under Owed means paid ahead.';
+  document.getElementById('spiff-wrap').hidden=false;document.getElementById('jump-spiffs').hidden=false;
+}).catch(()=>{});
 
 function tog(el){
   const b=el.nextElementSibling;

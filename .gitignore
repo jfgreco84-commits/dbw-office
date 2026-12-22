@@ -4,3 +4,7 @@
 tools/wisco/*.xlsx
 wisco/*.xlsx
 tools/wisco/__pycache__/
+
+# Spiff pay stays out of this public repo until Froggy decides how to show it.
+spiffs.json
+tools/__pycache__/
