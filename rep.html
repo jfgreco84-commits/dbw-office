@@ -170,7 +170,7 @@ table.inner td{padding:5px 8px;border-bottom:1px solid #141820}
   <nav class="jump" aria-label="Jump to">
     <a href="#go-sales">📊 Sales &amp; Commission by Year</a>
     <a href="#go-money">💵 My Money</a><a href="#go-checks">🧾 My Paychecks</a>
-    <a href="#go-calc">🧮 Order Calculator</a><a href="#mtd-title">📦 This Month</a><a href="#spiff-wrap" id="jump-spiffs" hidden>🎁 My Spiffs</a>
+    <a href="#go-calc">🧮 Order Calculator</a><a href="#mtd-title">📦 This Month</a><a href="#spiff-wrap" id="jump-spiffs">🎁 My Spiffs</a>
   </nav>
   <div id="bonus-section"></div>
   <div class="section-title" style="margin-top:0" id="mtd-title">📦 MTD — Shipped</div>
@@ -179,7 +179,8 @@ table.inner td{padding:5px 8px;border-bottom:1px solid #141820}
   <div id="sales-by-year" style="margin-bottom:24px"></div>
 <div class="section-title" id="go-money">💵 My Money This Year</div>
   <div id="my-money" style="margin-bottom:24px"></div>
-  <div id="spiff-wrap" hidden><div class="section-title">🎁 Spiff Payouts for the Year</div>
+  <div id="spiff-wrap"><div class="section-title">🎁 Spiff Payouts for the Year</div>
+  <div id="spiff-box" style="margin-bottom:24px"></div>
   <div id="spiffs" style="margin-bottom:24px"></div></div>
 <div class="section-title">2026 YTD Snapshot</div>
   <div id="daily-msg"></div>
@@ -196,6 +197,7 @@ table.inner td{padding:5px 8px;border-bottom:1px solid #141820}
 <script src="numbers.js"></script>
 <script src="rep-history.js"></script>
 <script src="volume.js"></script>
+<script src="spiff-pay.js"></script>
 <script type="application/json" id="__dbw">
 {
   "generated": "Data through December 21, 2026",
@@ -25295,8 +25297,8 @@ if(repId==='W603'||repId==='W784'){
 }
 
 // ── MY MONEY + SPIFF PAYOUTS ─────────────────────────────────────────────────
-// Commission comes from the paychecks above, by payday. Spiffs come from spiffs.json, which is exported from the
-// Wisco spiff log; the section stays hidden until that file is there. Nothing here is typed by hand.
+// Commission comes from the paychecks above, by payday. Spiffs come from the office database, copied from the
+// Wisco spiff log, and show only after the rep's code is entered (spiff-pay.js). Nothing here is typed by hand.
 function renderMoney(sp){
   const el=document.getElementById('my-money');if(!el)return;
   const mine=(D.payroll||[]).filter(r=>r.rep_id===repId),paidFor=new Set(mine.map(r=>r.payday)),t=p=>{const [mo,d,y]=p.split('-').map(Number);return new Date(y,mo-1,d).getTime();};
@@ -25331,7 +25333,7 @@ function renderSpiffs(sp,thru){
 }
 const byYear=window.salesByYear?salesByYear(document.getElementById('sales-by-year'),D,repId):{spiffs(){}};
 renderMoney(null);
-fetch('spiffs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{if(x&&x.reps){const mine=x.reps[repId]||{};byYear.spiffs(mine);renderMoney(mine);renderSpiffs(mine,x.through);document.getElementById('jump-spiffs').hidden=false;}}).catch(()=>{});
+if(window.spiffPay)spiffPay(repId,document.getElementById('spiff-box'),x=>{const mine=x.months||{};byYear.spiffs(mine);renderMoney(mine);renderSpiffs(mine,x.through);});
 renderDailyMsg(repId);
 
 } // end initDashboard

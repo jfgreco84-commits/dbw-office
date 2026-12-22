@@ -82,7 +82,7 @@ a.rep-link:hover{text-decoration:underline}
   <nav class="jump" aria-label="Jump to">
     <a href="#go-sales">📊 Sales &amp; Commission by Rep and Year</a>
     <a href="#go-board">🏆 Leaderboard</a><a href="#go-months">📅 Office by Month</a>
-    <a href="#go-reps">👥 Rep Details</a><a href="#go-profit">💰 Profit</a><a href="#spiff-wrap" id="jump-spiffs" hidden>🎁 Spiffs</a>
+    <a href="#go-reps">👥 Rep Details</a><a href="#go-profit">💰 Profit</a><a href="#spiff-wrap" id="jump-spiffs">🎁 Spiffs</a>
     <a href="https://jfgreco84-commits.github.io/wi-sales-history/">🗂 Full History</a>
   </nav>
   <div class="section-title">Office Totals — 2026 YTD (Net)</div>
@@ -94,8 +94,9 @@ a.rep-link:hover{text-decoration:underline}
   <!-- QUARTERLY GOALS -->
   <div class="section-title">Quarterly Goals — Office Net Sales</div>
   <div id="quarterly-section"></div>
-<div id="spiff-wrap" hidden><div class="section-title">🎁 Spiff Payouts for the Year</div>
-  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main"><thead id="spiff-head"></thead><tbody id="spiff-body"></tbody></table></div>
+<div id="spiff-wrap"><div class="section-title">🎁 Spiff Payouts for the Year</div>
+  <div id="spiff-box"></div>
+  <div id="spiff-table" hidden style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main"><thead id="spiff-head"></thead><tbody id="spiff-body"></tbody></table></div>
   <div id="spiff-note" style="font-size:12px;color:#8892a4;margin-top:6px;padding:0 4px"></div></div>
 <div class="section-title" id="go-months">Monthly Office Summary</div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="monthly-office">
@@ -156,6 +157,7 @@ a.rep-link:hover{text-decoration:underline}
 <script src="numbers.js"></script>
 <script src="rep-history.js"></script>
 <script src="volume.js"></script>
+<script src="spiff-pay.js"></script>
 <script>
 const D={
   "generated": "Data through December 21, 2026",
@@ -11124,8 +11126,8 @@ document.getElementById('quarterly-section').innerHTML = qHtml;
 // ── END QUARTERLY GOALS ──────────────────────────────────────
 
 if(window.salesByYear)salesByYear(document.getElementById('sales-by-year'),D);
-// ── SPIFF PAYOUTS: from spiffs.json, exported from the Wisco spiff log. Hidden until that file is there. ──
-fetch('spiffs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{
+// ── SPIFF PAYOUTS: from the office database, copied from the Wisco spiff log. Needs the GSM code (spiff-pay.js). ──
+if(window.spiffPay)spiffPay('GSM',document.getElementById('spiff-box'),x=>{
   if(!x||!x.reps)return;
   const ids=Object.keys(x.reps).map(id=>[id,Object.values(x.reps[id]).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0])]).sort((a,b)=>b[1][0]-a[1][0]);
   const whole=n=>n?fmt$(n).replace(/\.00$/,''):'—',col=m=>ids.reduce((a,[id])=>a+((x.reps[id][m]||[0])[0]),0),sum=i=>ids.reduce((a,r)=>a+r[1][i],0);
@@ -11133,9 +11135,9 @@ fetch('spiffs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{
   document.getElementById('spiff-head').innerHTML='<tr><th style="text-align:left">Rep</th><th>Year</th><th>Paid</th><th>Owed</th>'+D.months.map(m=>`<th>${D.month_names[m].slice(0,3)}</th>`).join('')+'</tr>';
   document.getElementById('spiff-body').innerHTML=ids.map(([id,t])=>`<tr><td style="white-space:nowrap">${(D.roster[id]||{name:id}).name}</td>${cells(t[0],t[1])}${D.months.map(m=>`<td>${whole((x.reps[id][m]||[0])[0])}</td>`).join('')}</tr>`).join('')
     +`<tr class="total-tr"><td>TOTAL</td>${cells(sum(0),sum(1))}${D.months.map(m=>`<td>${whole(col(m))}</td>`).join('')}</tr>`;
-  document.getElementById('spiff-note').textContent='Spiff cash earned by month, from the Wisco spiff log. A minus under Owed means paid ahead.';
-  document.getElementById('spiff-wrap').hidden=false;document.getElementById('jump-spiffs').hidden=false;
-}).catch(()=>{});
+  document.getElementById('spiff-note').textContent='Spiff cash earned by month, from the Wisco spiff log. A minus under Owed means paid ahead.'+(x.through?' Sales through '+new Date(x.through+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})+'.':'');
+  document.getElementById('spiff-table').hidden=false;
+});
 
 function tog(el){
   const b=el.nextElementSibling;
