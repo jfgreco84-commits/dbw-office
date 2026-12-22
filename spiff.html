@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spiff Tracker">
+<meta name="theme-color" content="#F7F8FA">
+<meta name="color-scheme" content="light">
+<title>DBW Wisco Spiff Tracker</title>
+<!--
+  DBW Wisco Spiff Tracker.
+  This page holds NO numbers. Every dollar figure lives in the owner's private
+  database row and only loads after the owner signs in. Never paste spiff, bank
+  or payout figures into this file: the repo and the site are public.
+-->
+<style>
+:root{--bg:#F7F8FA;--card:#fff;--line:#E3E6EB;--tx:#1A1D23;--tx2:#4A5160;
+--pu:#6B3FC4;--put:#F1EAFB;--ye:#7A5600;--yet:#FFF6D6;--yeb:#F2B600;--bl:#1D5FC2;--blt:#E6F0FD;
+--gr:#12693A;--grt:#E3F5EA;--gy:#4A5160;--gyt:#EEF0F3;--red:#B42318;--redt:#FDECEA}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:22px;margin:6px 0 2px}
+h2{font-size:19px;margin:0}
+.sub{color:var(--tx2);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card.edge{border-left:6px solid var(--c)}
+.pu{--c:var(--pu);--t:var(--put)}.ye{--c:var(--yeb);--t:var(--yet)}.bl{--c:var(--bl);--t:var(--blt)}.gr{--c:var(--gr);--t:var(--grt)}.gy{--c:var(--gy);--t:var(--gyt)}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;background:var(--t);color:var(--c);white-space:nowrap}
+.ye .chip,.chip.ye{color:var(--ye)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tot{font-weight:800;font-size:20px;white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);min-height:48px;align-items:center;cursor:pointer}
+.row .l{min-width:0}.row .l b{display:block;overflow-wrap:anywhere}
+.row .l span{color:var(--tx2);font-size:15px}
+.row .r{text-align:right;white-space:nowrap;font-weight:700}
+.row .r small{display:block;font-weight:600;font-size:14px;color:var(--tx2)}
+.neg,.row .r small.neg{color:var(--red)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{background:var(--t);border-radius:14px;padding:12px 14px}
+.tile .k{font-size:14px;font-weight:700;color:var(--c)}.tile.ye .k{color:var(--ye)}
+.tile .v{font-size:22px;font-weight:800}
+.tile.big{grid-column:1/3}.tile.big .v{font-size:32px}
+button{font:inherit;font-weight:700;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--tx);padding:11px 14px;min-height:46px;cursor:pointer}
+button.pri{background:var(--gr);border-color:var(--gr);color:#fff}
+button.warn{color:var(--red);border-color:var(--red)}
+button.sm{min-height:38px;padding:6px 12px;font-size:15px}
+.nav{display:flex;align-items:center;gap:8px;margin:8px 0}
+.nav .m{flex:1;text-align:center;font-weight:800;font-size:20px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px;z-index:5}
+.tabs button{flex:1;border:0;min-height:50px;font-size:15px;color:var(--tx2);background:none}
+.tabs button.on{background:var(--grt);color:var(--gr)}
+.banner{background:var(--put);color:var(--pu);border-radius:12px;padding:12px 14px;font-weight:700;margin:12px 0}
+.banner.err{background:var(--redt);color:var(--red)}
+.banner button{margin-top:8px}
+dialog{border:0;border-radius:16px;padding:18px;width:min(520px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(20,25,37,.45)}
+label{display:block;font-size:15px;font-weight:700;color:var(--tx2);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #AEB4C0;border-radius:10px;background:#fff;color:var(--tx);min-height:46px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.btns button{flex:1}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:10px 4px;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--tx2);font-size:14px;border-top:0}
+.scroll{overflow-x:auto}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--tx);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:15px;display:none;z-index:9}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Wisco Spiff Tracker</h1>
+  <div class="sub" id="status">Private. Sign in to load.</div>
+
+  <div id="login" class="card hide">
+    <h2>Sign in</h2>
+    <div class="sub">Same email and password as the Best Solution app.</div>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email">
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="btns"><button class="pri" id="go">Sign in</button></div>
+    <div id="lerr" class="banner err hide"></div>
+  </div>
+
+  <div id="app" class="hide"></div>
+</div>
+<div class="tabs hide" id="tabs">
+  <button data-t="month">Month</button><button data-t="year">Year</button><button data-t="pay">Payouts</button><button data-t="dep">Deposits</button>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+
+<script>
+"use strict";
+var SBU="https://ylotwhvkrlobrpdmngul.supabase.co",KEY="sb_publishable_WeQ8Xw3xKkTr1KqRyRt_Iw_IT1_qph4",DK="spiffData",SK="dbw_spiff_sess";
+var S=null,D=null,TAB="month",MK=null;
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(n,whole){n=Math.round((+n||0)*100)/100;var neg=n<0,a=Math.abs(n);
+  var s=a.toLocaleString("en-US",{minimumFractionDigits:whole&&a%1===0?0:2,maximumFractionDigits:2});return (neg?"-$":"$")+s;}
+function pct(a,b){return b?((a/b)*100).toFixed(2)+"%":"n/a";}
+function r2(n){return Math.round((+n||0)*100)/100;}
+/* Excel-style ROUND: half away from zero. Matches =ROUND(shipped*rate%,0) in the old log. */
+function xround(n){return (n<0?-1:1)*Math.round(Math.abs(n)+1e-9);}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none";},2200);}
+var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function mname(k){return MN[+k.slice(5)-1]+" "+k.slice(0,4);}
+function keys(){return Object.keys(D.months).sort();}
+function nextKey(k){var y=+k.slice(0,4),m=+k.slice(5)+1;if(m>12){m=1;y++;}return y+"-"+(m<10?"0":"")+m;}
+function today(){var n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");}
+function sdate(e){if(e.date){var p=e.date.split("-");return MN[+p[1]-1].slice(0,3)+" "+(+p[2]);}return e.label||"";}
+
+/* ---------- pure math: every total is computed from records, never from row positions ---------- */
+function live(a){return (a||[]).filter(function(x){return !x.del;});}
+function sum(a,f){return r2(a.reduce(function(t,x){return t+(+f(x)||0);},0));}
+function monthTotals(m){
+  var ex=live(m.exp),rp=live(m.reps),o={};
+  o.bills=sum(ex.filter(function(e){return e.cat==="MISC"&&e.bill;}),function(e){return e.amt;});
+  o.other=sum(ex.filter(function(e){return e.cat==="MISC"&&!e.bill;}),function(e){return e.amt;});
+  o.misc=r2(o.bills+o.other);
+  o.food=sum(ex.filter(function(e){return e.cat==="FOOD";}),function(e){return e.amt;});
+  o.earned=sum(rp,function(r){return r.earned;});
+  o.paid=sum(rp,function(r){return r.paid;});
+  o.banked=r2(o.earned-o.paid);
+  o.shipped=sum(rp,function(r){return r.shipped;});
+  o.spent=r2(o.misc+o.food+o.earned);          /* same rule as the old log: rep cash counts when earned */
+  return o;
+}
+function yearTotals(y){
+  var o={misc:0,bills:0,other:0,food:0,earned:0,paid:0,banked:0,shipped:0,spent:0};
+  keys().forEach(function(k){if(k.slice(0,4)!==String(y))return;var t=monthTotals(D.months[k]);for(var f in o)o[f]=r2(o[f]+t[f]);});
+  return o;
+}
+function allTotals(){
+  var o={spent:0,paidOut:0,banked:0};
+  keys().forEach(function(k){var t=monthTotals(D.months[k]);o.spent=r2(o.spent+t.spent);o.banked=r2(o.banked+t.banked);});
+  o.received=sum(live(D.deposits),function(d){return d.amt;});
+  o.bank=r2(o.received-o.spent);               /* the log's BANK number */
+  o.onhand=r2(o.bank+o.banked);                /* what should physically be there: unpaid rep cash is still in the account */
+  return o;
+}
+function missingBills(m){
+  var have=live(m.exp).filter(function(e){return e.bill;}).map(function(e){return e.what.toUpperCase();});
+  var skip=(m.skipBills||[]).map(function(s){return s.toUpperCase();});
+  return (D.bills||[]).filter(function(b){var u=b.what.toUpperCase();return have.indexOf(u)<0&&skip.indexOf(u)<0;});
+}
+if(typeof module!=="undefined"){module.exports={monthTotals:monthTotals,xround:xround};}
+
+/* ---------- sign in and cloud ---------- */
+async function api(path,opt){
+  opt=opt||{};opt.headers=Object.assign({apikey:KEY,"Content-Type":"application/json"},opt.headers||{});
+  if(S&&!opt.noauth)opt.headers.Authorization="Bearer "+S.access_token;
+  return fetch(SBU+path,opt);
+}
+function keep(j){S={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in-60)*1000,uid:j.user.id,email:j.user.email};
+  try{localStorage.setItem(SK,JSON.stringify(S));}catch(e){}}
+async function fresh(){
+  if(!S)return false;if(Date.now()<S.exp)return true;
+  try{var r=await api("/auth/v1/token?grant_type=refresh_token",{method:"POST",noauth:true,body:JSON.stringify({refresh_token:S.refresh_token})});
+    if(!r.ok){S=null;localStorage.removeItem(SK);return false;}keep(await r.json());return true;}catch(e){return true;}
+}
+async function signIn(){
+  $("lerr").classList.add("hide");$("go").disabled=true;
+  try{var r=await api("/auth/v1/token?grant_type=password",{method:"POST",noauth:true,body:JSON.stringify({email:$("em").value.trim(),password:$("pw").value})});
+    var j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||"Sign in failed");
+    keep(j);$("pw").value="";await load();
+  }catch(e){$("lerr").textContent=e.message;$("lerr").classList.remove("hide");}
+  $("go").disabled=false;
+}
+function signOut(){S=null;D=null;SETUP=false;try{localStorage.removeItem(SK);}catch(e){}show();}
+async function load(){
+  $("status").textContent="Loading...";
+  if(!(await fresh())){show();return;}
+  try{var r=await api("/rest/v1/app_data?data_key=eq."+DK+"&user_id=eq."+S.uid+"&select=data_value");
+    if(r.status===401){S=null;show();return;}
+    if(!r.ok)throw new Error("Could not reach the tracker data ("+r.status+")");
+    var rows=await r.json();
+    if(!rows.length){SETUP=true;D=null;show();return;}
+    SETUP=false;
+    D=rows[0].data_value;if(typeof D==="string")D=JSON.parse(D);
+    var ks=keys(),now=today().slice(0,7);MK=ks.indexOf(now)>=0?now:ks[ks.length-1];
+    show();
+  }catch(e){$("status").textContent=e.message;}
+}
+var SETUP=false;
+/* First-time setup and restore: load a tracker file (the 2026 log export or a backup made here). */
+function validData(d){return d&&d.v===1&&d.months&&typeof d.months==="object"&&Object.keys(d.months).length>0&&Array.isArray(d.deposits)&&d.reps;}
+async function importFile(f){
+  try{var d=JSON.parse(await f.text());if(!validData(d))throw new Error("That file is not a Spiff Tracker file.");
+    if(!(await fresh()))throw new Error("Signed out. Sign in again.");
+    var r=await api("/rest/v1/app_data?on_conflict=user_id,data_key",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify({user_id:S.uid,data_key:DK,data_value:d})});
+    var j=r.ok?await r.json():[];if(!r.ok||!j.length)throw new Error("Could not save the file to your private store ("+r.status+").");
+    await load();toast("Loaded");
+  }catch(e){alert(e.message);}
+}
+function backup(){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));
+  a.download="spiff-tracker-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();
+}
+var saving=false;
+async function save(msg){
+  if(saving){setTimeout(function(){save(msg);},400);return;}
+  saving=true;D.updated=new Date().toISOString();render();
+  try{if(!(await fresh()))throw new Error("Signed out. Sign in again, your last change did not save.");
+    var r=await api("/rest/v1/app_data?data_key=eq."+DK+"&user_id=eq."+S.uid,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({data_value:D})});
+    var j=r.ok?await r.json():[];
+    if(!r.ok||!j.length)throw new Error("NOT SAVED. Check your connection, then tap Retry.");
+    saveErr=null;toast(msg||"Saved");
+  }catch(e){saveErr=e.message;}
+  saving=false;render();
+}
+var saveErr=null;
+
+/* ---------- views ---------- */
+function show(){
+  var inn=!!(S&&D);
+  $("login").classList.toggle("hide",inn);$("app").classList.toggle("hide",!inn);$("tabs").classList.toggle("hide",!inn);
+  $("login").classList.toggle("hide",inn||!!(S&&SETUP));
+  if(S&&SETUP){$("app").classList.remove("hide");$("status").textContent="Signed in as "+S.email;
+    $("app").innerHTML='<div class="card"><h2>First-time setup</h2><div class="sub">Nothing is loaded for this sign-in yet. Pick the Spiff Tracker starting file (spiff-tracker-2026.json). It goes straight into your private store, not onto this website.</div><label for="imp">Starting file</label><input id="imp" type="file" accept=".json,application/json"><div class="btns"><button data-so="1">Sign out</button></div></div>';
+    $("imp").onchange=function(){if(this.files[0])importFile(this.files[0]);};$("app").querySelector("[data-so]").onclick=signOut;return;}
+  if(!inn){$("status").textContent="Private. Sign in to load.";return;}
+  render();
+}
+function render(){
+  if(!D)return;
+  $("status").innerHTML="Signed in as "+esc(S.email)+' · <a href="#" id="so">Sign out</a>';
+  $("so").onclick=function(e){e.preventDefault();signOut();};
+  Array.prototype.forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.t===TAB);});
+  var h=saveErr?'<div class="banner err">'+esc(saveErr)+'<br><button class="sm" data-a="retry">Retry</button></div>':"";
+  h+=TAB==="month"?vMonth():TAB==="year"?vYear():TAB==="pay"?vPay():vDep();
+  $("app").innerHTML=h;
+}
+function expRow(e,i){return '<div class="row" data-a="exp" data-i="'+i+'"><div class="l"><b>'+esc(e.what)+'</b><span>'+esc(sdate(e))+(e.note?" · "+esc(e.note):"")+'</span></div><div class="r">'+money(e.amt)+'</div></div>';}
+function section(cls,chip,total,rows,addA,addT,extra){
+  return '<div class="card edge '+cls+'"><div class="head"><span class="chip">'+chip+'</span><span class="tot">'+money(total)+'</span></div>'+(extra||"")+rows+
+    '<div class="btns"><button class="sm" data-a="'+addA+'">+ '+addT+'</button></div></div>';
+}
+function vMonth(){
+  var m=D.months[MK],t=monthTotals(m),ks=keys(),i=ks.indexOf(MK),h="";
+  h+='<div class="nav"><button data-a="prev"'+(i<=0?" disabled":"")+'>&lsaquo;</button><div class="m">'+esc(mname(MK))+'</div><button data-a="next">'+(i>=ks.length-1?"+ New":"&rsaquo;")+'</button></div>';
+  h+='<div class="tiles"><div class="tile gr big"><div class="k">Total spent this month</div><div class="v">'+money(t.spent)+'</div><div class="sub">'+pct(t.spent,t.shipped)+' of '+money(t.shipped)+' shipped</div></div>'+
+     '<div class="tile pu"><div class="k">Bills + misc</div><div class="v">'+money(t.misc)+'</div></div>'+
+     '<div class="tile ye"><div class="k">Food</div><div class="v">'+money(t.food)+'</div></div>'+
+     '<div class="tile bl"><div class="k">Rep cash earned</div><div class="v">'+money(t.earned)+'</div></div>'+
+     '<div class="tile gy"><div class="k">Still owed to reps</div><div class="v'+(t.banked<0?" neg":"")+'">'+money(t.banked)+'</div></div></div>';
+  var mb=missingBills(m);
+  if(mb.length)h+='<div class="banner">'+mb.length+' monthly bill'+(mb.length>1?"s":"")+' not logged for '+esc(mname(MK))+': '+esc(mb.map(function(b){return b.what;}).join(", "))+
+    '<br><button class="sm" data-a="logbills">Log all '+mb.length+'</button> <button class="sm" data-a="skipbills">Skip this month</button></div>';
+  var bills="",other="",food="";
+  m.exp.forEach(function(e,ix){if(e.del)return;var r=expRow(e,ix);if(e.cat==="FOOD")food+=r;else if(e.bill)bills+=r;else other+=r;});
+  h+=section("pu","Bills and subscriptions",t.bills,bills,"addbill","Add bill");
+  h+=section("gy","Misc",t.other,other,"addmisc","Add misc");
+  h+=section("ye","Food",t.food,food,"addfood","Add food");
+  var reps="";
+  m.reps.forEach(function(r,ix){if(r.del)return;var b=r2(r.earned-r.paid),nm=(D.reps[r.rep]||{}).name||r.rep;
+    if(!r.shipped&&!r.earned&&!r.paid)return;
+    reps+='<div class="row" data-a="rep" data-i="'+ix+'"><div class="l"><b>'+esc(nm)+'</b><span>'+money(r.shipped)+' shipped'+(r.deal?" · "+esc(r.deal):r.why?" · "+esc(r.why):"")+(r.note?" · "+esc(r.note):"")+'</span></div>'+
+      '<div class="r">'+money(r.earned,1)+'<small class="'+(b<0?"neg":"")+'">'+(b===0?(r.earned?"paid":""):b>0?money(b,1)+" owed":money(-b,1)+" overpaid")+'</small></div></div>';});
+  var idle=m.reps.filter(function(r){return !r.del&&!r.shipped&&!r.earned&&!r.paid;}).length;
+  h+=section("bl","Rep cash and prizes",t.earned,reps,"addrep","Add rep or cash",'<div class="sub">Paid out '+money(t.paid,1)+' · owed '+money(t.banked,1)+(idle?" · "+idle+" reps with nothing this month hidden":"")+'</div>');
+  if(m.cashNotes&&m.cashNotes.length)h+='<div class="card"><b>Notes carried from the old log</b>'+m.cashNotes.map(function(c){return '<div class="sub">'+esc((c.label||c.date||"")+" · "+c.what+" · "+money(c.amt))+'</div>';}).join("")+'</div>';
+  return h;
+}
+function vYear(){
+  var y=MK.slice(0,4),t=yearTotals(y),a=allTotals(),h="";
+  h+='<div class="tiles"><div class="tile gr big"><div class="k">Spiff fund balance (received minus spent)</div><div class="v'+(a.bank<0?" neg":"")+'">'+money(a.bank)+'</div>'+
+     '<div class="sub">Should be in the account: '+money(a.onhand)+' (includes '+money(a.banked,1)+' owed to reps)</div></div>'+
+     '<div class="tile gr"><div class="k">Received to date</div><div class="v">'+money(a.received,1)+'</div></div>'+
+     '<div class="tile gr"><div class="k">Spent to date</div><div class="v">'+money(a.spent)+'</div></div>'+
+     '<div class="tile gy"><div class="k">'+y+' shipped</div><div class="v">'+money(t.shipped,1)+'</div></div>'+
+     '<div class="tile gy"><div class="k">Spent vs shipped</div><div class="v">'+pct(t.spent,t.shipped)+'</div></div>'+
+     '<div class="tile pu"><div class="k">Bills + misc</div><div class="v">'+money(t.misc)+'</div></div>'+
+     '<div class="tile ye"><div class="k">Food</div><div class="v">'+money(t.food)+'</div></div>'+
+     '<div class="tile bl"><div class="k">Rep cash earned</div><div class="v">'+money(t.earned,1)+'</div></div>'+
+     '<div class="tile bl"><div class="k">Rep cash paid</div><div class="v">'+money(t.paid,1)+'</div></div></div>';
+  if(D.goal&&String(D.year)===y)h+='<div class="card"><b>'+y+' shipped goal</b><div class="sub">'+money(t.shipped,1)+' of '+money(D.goal,1)+' · '+money(D.goal-t.shipped,1)+' to go</div></div>';
+  h+='<div class="card"><h2>By month</h2><div class="scroll"><table><tr><th>Month</th><th>Shipped</th><th>Spent</th><th>%</th><th>Owed</th></tr>';
+  keys().forEach(function(k){if(k.slice(0,4)!==y)return;var x=monthTotals(D.months[k]);
+    h+='<tr data-a="gom" data-k="'+k+'"><td><b>'+MN[+k.slice(5)-1].slice(0,3)+'</b></td><td>'+money(x.shipped,1).replace(/\.\d\d$/,"")+'</td><td>'+money(x.spent)+'</td><td>'+pct(x.spent,x.shipped)+'</td><td class="'+(x.banked<0?"neg":"")+'">'+money(x.banked,1)+'</td></tr>';});
+  h+='</table></div></div>';
+  h+='<div class="card"><b>Backup</b><div class="sub">Saves a copy of everything in the tracker to this device.'+(D.updated?" Last change "+esc(new Date(D.updated).toLocaleString())+".":"")+'</div><div class="btns"><button class="sm" data-a="backup">Download backup</button><label class="sm" style="flex:1;margin:0"><input id="rest" type="file" accept=".json,application/json"></label></div><div class="sub">Choosing a file above replaces everything with that backup.</div></div>';
+  return h;
+}
+function vPay(){
+  var by={},h="";
+  keys().forEach(function(k){live(D.months[k].reps).forEach(function(r){var o=by[r.rep]||(by[r.rep]={e:0,p:0,s:0,open:[]});
+    o.e=r2(o.e+r.earned);o.p=r2(o.p+r.paid);o.s=r2(o.s+r.shipped);var b=r2(r.earned-r.paid);if(b)o.open.push({k:k,b:b});});});
+  var ids=Object.keys(by).filter(function(i){return by[i].e||by[i].p;}).sort(function(a,b){return (by[b].e-by[b].p)-(by[a].e-by[a].p);});
+  var owed=r2(ids.reduce(function(t,i){return t+by[i].e-by[i].p;},0));
+  h+='<div class="tiles"><div class="tile bl big"><div class="k">Owed to reps right now</div><div class="v">'+money(owed,1)+'</div></div></div>';
+  ids.forEach(function(i){var o=by[i],b=r2(o.e-o.p);
+    h+='<div class="card edge bl"><div class="head"><h2>'+esc((D.reps[i]||{}).name||i)+'</h2><span class="tot'+(b<0?" neg":"")+'">'+(b===0?"Paid up":b>0?money(b,1)+" owed":money(-b,1)+" overpaid")+'</span></div>'+
+      '<div class="sub">Earned '+money(o.e,1)+' · paid '+money(o.p,1)+' · shipped '+money(o.s,1)+'</div>'+
+      o.open.map(function(x){return '<div class="row" data-a="gom" data-k="'+x.k+'"><div class="l"><b>'+esc(mname(x.k))+'</b></div><div class="r'+(x.b<0?" neg":"")+'">'+(x.b>0?money(x.b,1)+" owed":money(-x.b,1)+" overpaid")+'</div></div>';}).join("")+'</div>';});
+  return h;
+}
+function vDep(){
+  var a=allTotals(),h='<div class="tiles"><div class="tile gr big"><div class="k">Received from company to date</div><div class="v">'+money(a.received,1)+'</div></div></div><div class="card edge gr"><div class="head"><span class="chip">Deposits</span></div>';
+  D.deposits.map(function(d,i){return {d:d,i:i};}).filter(function(x){return !x.d.del;}).sort(function(x,y){return x.d.date<y.d.date?1:-1;}).forEach(function(x){
+    h+='<div class="row" data-a="dep" data-i="'+x.i+'"><div class="l"><b>'+esc(sdate(x.d))+", "+esc(x.d.date.slice(0,4))+'</b><span>'+esc(x.d.note||"Amount received from company")+'</span></div><div class="r">'+money(x.d.amt,1)+'</div></div>';});
+  h+='<div class="btns"><button class="sm" data-a="adddep">+ Add deposit</button></div></div>';
+  h+='<div class="card edge pu"><div class="head"><span class="chip">Monthly bill list</span></div><div class="sub">These get offered every new month. Tap one to change the usual amount.</div>';
+  (D.bills||[]).forEach(function(b,i){h+='<div class="row" data-a="tpl" data-i="'+i+'"><div class="l"><b>'+esc(b.what)+'</b></div><div class="r">'+money(b.amt)+'</div></div>';});
+  h+='<div class="btns"><button class="sm" data-a="addtpl">+ Add monthly bill</button></div></div>';
+  return h;
+}
+
+/* ---------- editing ---------- */
+function dlg(html,onok,ondel){
+  var d=$("dlg");d.innerHTML='<form method="dialog">'+html+'<div class="btns"><button value="x">Cancel</button>'+(ondel?'<button value="del" class="warn">Delete</button>':"")+'<button value="ok" class="pri">Save</button></div></form>';
+  d.onclose=function(){if(d.returnValue==="ok")onok(function(n){return d.querySelector('[name="'+n+'"]').value;});else if(d.returnValue==="del"&&ondel)ondel();d.returnValue="";};
+  d.showModal();
+}
+function fld(l,n,v,type,extra){return '<label>'+l+'</label><input name="'+n+'" value="'+esc(v==null?"":v)+'" type="'+(type||"text")+'" '+(type==="number"?'step="0.01" inputmode="decimal" ':"")+(extra||"")+'>';}
+function editExp(ix,kind){
+  var m=D.months[MK],e=ix==null?{cat:kind==="food"?"FOOD":"MISC",bill:kind==="bill"?1:0,what:"",amt:"",date:today()}:m.exp[ix];
+  var k=e.cat==="FOOD"?"food":e.bill?"bill":"misc";
+  dlg('<h2>'+(ix==null?"Add":"Edit")+' entry · '+esc(mname(MK))+'</h2>'+fld("What was it","what",e.what,"text","required")+fld("Amount","amt",e.amt,"number","required")+
+    fld("Date","date",e.date||"","date")+'<label>Type</label><select name="k"><option value="bill"'+(k==="bill"?" selected":"")+'>Bill or subscription</option><option value="misc"'+(k==="misc"?" selected":"")+'>Misc</option><option value="food"'+(k==="food"?" selected":"")+'>Food</option></select>'+fld("Note (optional)","note",e.note||""),
+    function(v){var n=ix==null?{}:e;n.what=v("what").trim();n.amt=r2(v("amt"));var dt=v("date");if(dt){n.date=dt;delete n.label;}
+      var kk=v("k");n.cat=kk==="food"?"FOOD":"MISC";if(kk==="bill")n.bill=1;else delete n.bill;var nt=v("note").trim();if(nt)n.note=nt;else delete n.note;
+      if(ix==null)m.exp.push(n);save();},
+    ix==null?null:function(){e.del=1;save("Deleted");});
+}
+function editRep(ix){
+  var m=D.months[MK],r=m.reps[ix],nm=(D.reps[r.rep]||{}).name||r.rep;
+  dlg('<h2>'+esc(nm)+' · '+esc(mname(MK))+'</h2>'+fld("Shipped business","shipped",r.shipped,"number")+fld("Deal rate % (blank if flat cash)","rate",r.rate==null?"":r.rate,"number")+
+    fld("Spiff earned (leave blank to use shipped x rate)","earned",r.rate!=null?"":r.earned,"number")+fld("Paid so far","paid",r.paid,"number")+
+    '<label><input type="checkbox" name="full" style="width:auto;min-height:0" onchange="this.value=this.checked?1:0" value="0"> Mark paid in full</label>'+fld("What it was for / note","note",r.note||r.why||""),
+    function(v){r.shipped=r2(v("shipped"));var rt=v("rate"),en=v("earned");
+      if(rt!==""){r.rate=+rt;r.deal=String(+rt).replace(/^0\./,".")+"% DEAL";}else{delete r.rate;delete r.deal;}
+      r.earned=en!==""?r2(en):r.rate!=null?xround(r.shipped*r.rate/100):0;
+      r.paid=v("full")==="1"?r.earned:r2(v("paid"));var nt=v("note").trim();delete r.why;if(nt)r.note=nt;else delete r.note;save();},
+    function(){r.del=1;save("Removed");});
+}
+function addRep(){
+  var m=D.months[MK],opts=Object.keys(D.reps).sort(function(a,b){return D.reps[a].name.localeCompare(D.reps[b].name);}).map(function(i){return '<option value="'+esc(i)+'">'+esc(D.reps[i].name)+'</option>';}).join("");
+  dlg('<h2>Add rep or cash · '+esc(mname(MK))+'</h2><label>Rep</label><select name="rep"><option value="">New rep (type name below)</option>'+opts+'</select>'+fld("New rep name","nm","")+
+    fld("Cash or spiff amount","earned","","number")+fld("Paid so far","paid","","number")+fld("What it was for","note",""),
+    function(v){var id=v("rep"),nm=v("nm").trim();
+      if(!id){if(!nm)return;id=nm.toLowerCase().replace(/[^a-z0-9]+/g,"")||("rep"+Date.now());if(!D.reps[id])D.reps[id]={name:nm,code:""};}
+      var row=m.reps.filter(function(r){return r.rep===id&&!r.del;})[0];
+      if(!row){row={rep:id,shipped:0,earned:0,paid:0};m.reps.push(row);}
+      row.earned=r2(row.earned+(+v("earned")||0));row.paid=r2(row.paid+(+v("paid")||0));var nt=v("note").trim();if(nt)row.note=row.note?row.note+" / "+nt:nt;save();});
+}
+function editDep(ix){
+  var d=ix==null?{date:today(),amt:"",note:""}:D.deposits[ix];
+  dlg('<h2>'+(ix==null?"Add":"Edit")+' deposit</h2>'+fld("Date received","date",d.date,"date","required")+fld("Amount","amt",d.amt,"number","required")+fld("Note (optional)","note",d.note||""),
+    function(v){d.date=v("date");d.amt=r2(v("amt"));d.note=v("note").trim();if(ix==null)D.deposits.push(d);save();},ix==null?null:function(){d.del=1;save("Deleted");});
+}
+function editTpl(ix){
+  var b=ix==null?{what:"",amt:""}:D.bills[ix];
+  dlg('<h2>Monthly bill</h2>'+fld("Bill name","what",b.what,"text","required")+fld("Usual amount","amt",b.amt,"number","required"),
+    function(v){b.what=v("what").trim();b.amt=r2(v("amt"));if(ix==null)D.bills.push(b);save();},ix==null?null:function(){D.bills.splice(ix,1);save("Removed");});
+}
+function newMonth(){
+  var ks=keys(),last=ks[ks.length-1],nk=nextKey(last);
+  if(!confirm("Start "+mname(nk)+"?"))return;
+  D.months[nk]={name:MN[+nk.slice(5)-1],exp:[],reps:live(D.months[last].reps).filter(function(r){return (D.reps[r.rep]||{}).name;}).map(function(r){var n={rep:r.rep,shipped:0,earned:0,paid:0};if(r.rate!=null){n.rate=r.rate;n.deal=r.deal;}return n;})};
+  MK=nk;save("Started "+mname(nk));
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest("[data-a],[data-t]");if(!t||!D)return;
+  if(t.dataset.t){TAB=t.dataset.t;render();window.scrollTo(0,0);return;}
+  var a=t.dataset.a,i=t.dataset.i==null?null:+t.dataset.i,ks=keys(),p=ks.indexOf(MK),m=D.months[MK];
+  if(a==="prev"&&p>0){MK=ks[p-1];render();}
+  else if(a==="next"){if(p<ks.length-1){MK=ks[p+1];render();}else newMonth();}
+  else if(a==="gom"){MK=t.dataset.k;TAB="month";render();window.scrollTo(0,0);}
+  else if(a==="exp")editExp(i);
+  else if(a==="addbill")editExp(null,"bill");else if(a==="addmisc")editExp(null,"misc");else if(a==="addfood")editExp(null,"food");
+  else if(a==="rep")editRep(i);else if(a==="addrep")addRep();
+  else if(a==="dep")editDep(i);else if(a==="adddep")editDep(null);
+  else if(a==="tpl")editTpl(i);else if(a==="addtpl")editTpl(null);
+  else if(a==="logbills"){missingBills(m).forEach(function(b){m.exp.push({cat:"MISC",bill:1,what:b.what,amt:b.amt,label:MN[+MK.slice(5)-1].slice(0,3).toUpperCase()});});save("Bills logged");}
+  else if(a==="skipbills"){m.skipBills=(m.skipBills||[]).concat(missingBills(m).map(function(b){return b.what;}));save("Skipped");}
+  else if(a==="retry")save();
+  else if(a==="backup")backup();
+});
+document.addEventListener("change",function(ev){if(ev.target.id==="rest"&&ev.target.files[0]&&confirm("Replace everything in the tracker with this backup file?"))importFile(ev.target.files[0]);});
+$("go").onclick=signIn;
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")signIn();});
+(async function(){try{S=JSON.parse(localStorage.getItem(SK)||"null");}catch(e){S=null;}
+  if(S)await load();else show();})();
+</script>
+</body>
+</html>
