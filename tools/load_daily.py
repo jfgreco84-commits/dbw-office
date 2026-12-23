@@ -2,9 +2,13 @@
    python tools/load_daily.py <Colin's DAILY SALES .xlsx> <Jeff's daily numbers .xlsx>
 Shipped comes from Colin's "INDIVIDUAL NET TOTALS" sheet, written from Jeff's newest "WI WEEK n" sheet.
 Only data values are rewritten, never page code. Order lines are not loaded. Safe to run twice.
-It stops without writing if a sheet does not add up. Run tools/rep_audit.py after it. Needs openpyxl."""
+It stops without writing if a sheet does not add up. Run tools/rep_audit.py after it. Needs openpyxl.
+
+Do not open board.html in a browser to preview it: the page writes its numbers to the live board when it loads.
+Block supabase.co first."""
 import json, os, re, sys
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
 import openpyxl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -173,7 +177,7 @@ def main(sales_file, written_file):
     data = page_data(new["rep.html"], 'id="__dbw"')
     new["board.html"] = load_board(old["board.html"], data, day, weeks)
     if new["board.html"] != old["board.html"]:
-        new["board.html"] = re.sub(r'BOARD_VER="[^"]*"', 'BOARD_VER="%s"' % datetime.now().strftime("%Y-%m-%d_%H%M%S"), new["board.html"], count=1)
+        new["board.html"] = re.sub(r'BOARD_VER="[^"]*"', 'BOARD_VER="%s"' % datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d_%H%M%S"), new["board.html"], count=1)
     t = json.loads(old["tools/wi_totals.json"])
     t["months"][str(day.month)] = {"through": str(day), "net_sales": wi, "source": "Colin %d/%d daily sales" % (day.month, day.day)}
     new["tools/wi_totals.json"] = json.dumps(t, indent=2) + "\n"
