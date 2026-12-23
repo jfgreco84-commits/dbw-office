@@ -113,16 +113,17 @@ body:not(.locked)>#lock{display:none}</style>
 <div class="section-title" id="go-months">Monthly Office Summary</div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="monthly-office">
     <thead><tr>
-      <th style="text-align:left">Month</th><th>Gross Sales</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Before Commission</th><th style="color:#f5a623;white-space:nowrap">After Commission</th><th>Avg M/U</th>
+      <th style="text-align:left">Month</th><th>Gross Sales</th><th>Returns</th><th>Collections</th><th>Net Sales</th><th>COGS</th><th>Profit Before Commission</th><th style="color:#f5a623">Profit After Commission</th><th>Avg M/U</th>
     </tr></thead>
     <tbody id="monthly-office-body"></tbody>
   </table></div>
 
-  <div style="font-size:10px;color:#8892a4;margin-top:6px;padding:0 4px"><strong style="color:#f5a623">After Commission</strong> = Net Sales − COGS − commission checks, by payday. Hourly pay and bonuses are not taken out.</div>
+  <div style="font-size:14px;line-height:1.5;color:#c3cad6;margin:8px 0 0;padding:0 4px"><strong style="color:#4caf7d">Profit After Commission</strong> = what the company has left after paying for the product and the rep's commission checks. Hourly pay and bonuses are not taken out.</div>
   <div class="section-title" id="go-board">YTD Leaderboard — Net Sales</div>
+  <div style="font-size:14px;line-height:1.5;color:#c3cad6;margin:0 0 10px;padding:0 4px"><strong style="color:#4caf7d">Profit After Commission</strong> = what the company has left after paying for the product and the rep's commission checks. Hourly pay and bonuses are not taken out. <span id="pac-example"></span></div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="leaderboard">
     <thead><tr>
-      <th>#</th><th>Rep</th><th>Net Sales</th><th>After Commission</th><th>Returns</th><th>Collections</th><th>Avg M/U</th><th>Commission YTD</th>
+      <th>#</th><th>Rep</th><th>Net Sales</th><th>Profit After Commission</th><th>Returns</th><th>Collections</th><th>Avg M/U</th><th>Commission YTD</th>
     </tr></thead>
     <tbody id="lb-body"></tbody>
   </table></div>
@@ -10927,6 +10928,8 @@ D.ranked.forEach((rid,i)=>{
   return `<tr class="${cls}"><td></td><td>${n}</td><td style="font-weight:600">${fmt$(net)}</td><td style="color:#4caf7d">${fmt$(net-c-cm)}</td><td style="color:#e05555">${fmt$(sumOf(ids,'returns'))}</td><td style="color:#4a9eff">${fmt$(sumOf(ids,'collections'))}</td><td>${mu.toFixed(3)}</td><td>${fmt$(cm)}</td></tr>`;};
  lbHtml+=row('Former reps',former,'')+row('OFFICE TOTAL',[...D.ranked,...former],'total-tr');}
 document.getElementById('lb-body').innerHTML=lbHtml;
+{const id=D.ranked[0],y=D.ytd[id]||{},c=D.comm_ytd[id]||0; /* the top rep's own numbers, so the example always matches the first row */
+ document.getElementById('pac-example').textContent='Example, '+(D.roster[id]||{}).name+': '+fmt$(y.net_sales)+' net sales − '+fmt$(y.cogs)+' product cost − '+fmt$(c)+' commission = '+fmt$((y.net_sales||0)-(y.cogs||0)-c)+'.';}
 
 // Per-rep accordions
 const prByRep={};
@@ -10982,7 +10985,7 @@ D.ranked.forEach((rid,i)=>{
     <div class="rep-body">
       <div class="rep-stats">
         <div class="stat-box"><div class="sl">Net Sales</div><div class="sv" style="color:#f5a623">${fmt$(y.net_sales)}</div></div>
-        <div class="stat-box"><div class="sl">After Commission</div><div class="sv" style="color:#4caf7d">${fmt$(np)}</div></div>
+        <div class="stat-box"><div class="sl">Profit After Commission</div><div class="sv" style="color:#4caf7d">${fmt$(np)}</div></div>
         <div class="stat-box"><div class="sl">Commission YTD</div><div class="sv" style="color:#4caf7d">${fmt$(comm)}</div></div>
         <div class="stat-box"><div class="sl">Avg M/U</div><div class="sv" style="color:#${((y.sales||0)/(y.cogs||1))>=1.75?'4caf7d':((y.sales||0)/(y.cogs||1))>=1.6?'f5a623':'e05555'}">${D.ytd.hasOwnProperty(rid)?((y.sales||0)/(y.cogs||1)).toFixed(3):'—'}</div></div>
         <div class="stat-box"><div class="sl">Gross Sales</div><div class="sv">${fmt$(y.sales)}</div></div>
