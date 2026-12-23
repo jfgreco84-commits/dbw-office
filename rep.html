@@ -200,6 +200,7 @@ body:not(.locked)>#lock{display:none}
 <div id="gsm-section"></div>
 <script src="numbers.js"></script>
 <script src="volume.js"></script>
+<script src="written.js"></script>
 <script src="spiff-pay.js"></script>
 <script type="application/json" id="__dbw">
 {
@@ -24867,31 +24868,34 @@ const mayCogs=mtdRow?(mtdRow.cogs||0):(mayData.cogs||0);
 const mayGross=mtdRow?(mtdRow.sales||0):maySell;
 const mayBack=Math.round((mayGross-maySell)*100)/100;
 const mayMu=mayCogs>0?mayGross/mayCogs:0;
-const mayProjMonth=MTD_CLOSED?maySell:(MTD_DAY>0?(maySell/MTD_DAY)*MTD_TOTAL:0);
-const mayPct=MTD_TOTAL>0?Math.round((MTD_DAY/MTD_TOTAL)*100):0;
+const mayProjShipped=MTD_CLOSED?maySell:(MTD_DAY>0?(maySell/MTD_DAY)*MTD_TOTAL:0);
 // The bonus tiers are for BONUS_MONTH; only compare against them when the MTD numbers are that month.
 const goalApplies=MTD_LABEL===BONUS_MONTH;
 const topTier=(()=>{const bd=BONUS_DATA[repId];return bd&&bd.tiers&&bd.tiers.length?bd.tiers[bd.tiers.length-1].t:null;})();
-{const t=document.getElementById('mtd-title');if(t)t.textContent='📦 '+MTD_LABEL+(MTD_CLOSED?' FINAL':' MTD')+' — Shipped';}
-const mayShipPct=mayProjMonth>0?Math.min(Math.round((maySell/mayProjMonth)*100),100):0;
+{const t=document.getElementById('mtd-title');if(t)t.textContent='📦 '+MTD_LABEL+(MTD_CLOSED?' FINAL':' MTD')+(wiNumbers(D,repId)?' — Written, Shipped & Float':' — Shipped');}
+const mayShipPct=mayProjShipped>0?Math.min(Math.round((maySell/mayProjShipped)*100),100):0;
 
 const mayMtdEl=document.getElementById('may-mtd-section');
-if(mayMtdEl){
+function renderMonth(){
+  if(!mayMtdEl)return;
+  const wn=wiNumbers(D,repId),mayProjMonth=wn&&!MTD_CLOSED?wn.pace:mayProjShipped,dayNow=wn&&!MTD_CLOSED?wn.day:MTD_DAY,mayPct=MTD_TOTAL>0?Math.round(dayNow/MTD_TOTAL*100):0;
+  const barPct=wn?(wn.written>0?Math.max(0,Math.min(100,Math.round(wn.shipped/wn.written*100))):0):mayShipPct;
   mayMtdEl.innerHTML=`
   <div style="background:#0f1825;border:2px solid #f5a62366;border-radius:10px;padding:16px;margin-bottom:6px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <div style="color:#f5a623;font-weight:900;font-size:14px;letter-spacing:1px">${MTD_LABEL} 2026 — ${MTD_CLOSED?'FINAL':'DAY '+MTD_DAY+' OF '+MTD_TOTAL}</div>
-      <div style="background:#1a2535;border-radius:16px;padding:4px 14px;color:#f5a623;font-weight:700;font-size:13px">${MTD_DAY}/${MTD_TOTAL} days • ${MTD_CLOSED?'month closed':mayPct+'% through'}</div>
+      <div style="color:#f5a623;font-weight:900;font-size:14px;letter-spacing:1px">${MTD_LABEL} 2026 — ${MTD_CLOSED?'FINAL':'DAY '+dayNow+' OF '+MTD_TOTAL}</div>
+      <div style="background:#1a2535;border-radius:16px;padding:4px 14px;color:#f5a623;font-weight:700;font-size:13px">${dayNow}/${MTD_TOTAL} days • ${MTD_CLOSED?'month closed':mayPct+'% through'}</div>
     </div>
+    ${wn?wiCards(wn):''}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px">
-      <div style="background:#1a2535;border-radius:8px;padding:12px;text-align:center">
-        <div style="color:#8892a4;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${MTD_CLOSED?'Net Sales':'MTD Net Sales'}</div>
+      <div${wn?' hidden':''} style="background:#1a2535;border-radius:8px;padding:12px;text-align:center">
+        <div style="color:#8892a4;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${MTD_CLOSED?'Shipped (net)':'Shipped MTD (net)'}</div>
         <div style="color:${maySell<0?'#e05555':'#f5a623'};font-size:20px;font-weight:900">${fmt$(maySell)}</div>
         <div style="color:#8892a4;font-size:10px;margin-top:2px">Shipped ${fmt$(mayGross)}${mayBack?' · Returns/coll. −'+fmt$(mayBack):''}</div>
       </div>
       <div style="background:#1a2535;border-radius:8px;padding:12px;text-align:center">
-        <div style="color:#8892a4;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${MTD_CLOSED?'Month Total (net)':'Proj Month-End (net)'}</div>
-        <div style="color:${mayProjMonth>=85000?'#4caf7d':mayProjMonth>=60000?'#f5a623':'#e05555'};font-size:20px;font-weight:900">${mayProjMonth>0?fmt$(mayProjMonth):'—'}</div>
+        <div style="color:#8892a4;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${MTD_CLOSED?'Month Total (net)':wn?'Pace: Written by Month-End':'Proj Month-End (net)'}</div>
+        <div style="color:${mayProjMonth>=85000?'#4caf7d':mayProjMonth>=60000?'#f5a623':'#e05555'};font-size:20px;font-weight:900" id="wi-pace">${mayProjMonth>0?fmt$(mayProjMonth):'—'}</div>
       </div>
       <div style="background:#1a2535;border-radius:8px;padding:12px;text-align:center">
         <div style="color:#8892a4;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${titleCase(MTD_LABEL)} M/U</div>
@@ -24904,14 +24908,16 @@ if(mayMtdEl){
       </div>
     </div>
     <div style="background:#1a2535;border-radius:6px;height:10px;overflow:hidden;margin-bottom:6px">
-      <div style="background:linear-gradient(90deg,#f5a623,#e8960d);width:${mayShipPct}%;height:100%;border-radius:6px;transition:width 0.4s"></div>
+      <div style="background:linear-gradient(90deg,#f5a623,#e8960d);width:${barPct}%;height:100%;border-radius:6px;transition:width 0.4s"></div>
     </div>
     <div style="display:flex;justify-content:space-between;font-size:10px;color:#5a6375">
-      <span>MTD net: ${fmt$(maySell)} (${mayShipPct}% of projected)</span>
+      <span>${wn?'Shipped '+fmt$(maySell)+(wn.written>0&&wn.float>=0?' = '+barPct+'% of written':''):'Shipped: '+fmt$(maySell)+' ('+mayShipPct+'% of projected)'}</span>
       <span>Goal: ${goalApplies&&topTier?fmt$(topTier)+' (top tier)':'See GSM for targets'}</span>
     </div>
   </div>`;
 }
+renderMonth();
+if(MTD_MONTH_NUM===WI_WRITTEN.month)wiLoad().then(newer=>{if(newer)renderMonth();}).catch(()=>{}); /* no signal: the page keeps the numbers loaded with it, dated */
 
 
 // Pay periods

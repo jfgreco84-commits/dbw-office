@@ -85,7 +85,7 @@ body:not(.locked)>#lock{display:none}</style>
 <div class="container">
   <nav class="jump" aria-label="Jump to">
     <a href="#go-sales">📊 Sales &amp; Commission by Rep and Year</a>
-    <a href="#go-board">🏆 Leaderboard</a><a href="#go-months">📅 Office by Month</a>
+    <a href="#go-written">✍️ Written, Shipped &amp; Float</a><a href="#go-board">🏆 Leaderboard</a><a href="#go-months">📅 Office by Month</a>
     <a href="#go-reps">👥 Rep Details</a><a href="#go-profit">💰 Profit</a><a href="#spiff-wrap" id="jump-spiffs">🎁 Spiffs</a>
     <a href="https://jfgreco84-commits.github.io/wi-sales-history/">🗂 Full History</a>
   </nav>
@@ -93,6 +93,11 @@ body:not(.locked)>#lock{display:none}</style>
   <div class="hero" id="office-hero"></div>
 
   
+  <style>@media(max-width:600px){#wi-table th,#wi-table td{padding:9px 4px;font-size:12px;letter-spacing:0}#wi-table th:last-child,#wi-table td:last-child{display:none}}#wi-table th:not(:first-child),#wi-table td:not(:first-child){text-align:right;white-space:nowrap}</style>
+  <div id="wi-wrap" hidden><div class="section-title" id="go-written">✍️ This Month: Written, Shipped &amp; Float</div>
+  <div id="wi-office"></div>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="wi-table"><thead><tr><th style="text-align:left">Rep</th><th>Written</th><th>Shipped</th><th>Float</th><th>Written Pace</th></tr></thead><tbody id="wi-body"></tbody></table></div>
+  <div id="wi-note" style="font-size:12px;color:#8892a4;margin:6px 0 20px;padding:0 4px"></div></div>
   <div class="section-title" id="go-sales">📊 Sales &amp; Commission by Rep and Year</div>
   <div id="sales-by-year"></div>
   <!-- QUARTERLY GOALS -->
@@ -160,6 +165,7 @@ body:not(.locked)>#lock{display:none}</style>
 <div style="text-align:center;padding:24px 0 40px;font-size:11px;color:#3a4255;letter-spacing:1px">DIAMOND BLADE WAREHOUSE &nbsp;·&nbsp; WISCONSIN OFFICE &nbsp;·&nbsp; GSM COMMAND CENTER &nbsp;·&nbsp; 2026</div>
 <script src="numbers.js"></script>
 <script src="volume.js"></script>
+<script src="written.js"></script>
 <script src="spiff-pay.js"></script>
 <script>
 const D={
@@ -10800,6 +10806,20 @@ document.getElementById('office-hero').innerHTML=[
   {l:'Total Collections',v:fmt$(offColl),cls:'blue'},
   {l:'Active Reps',v:D.ranked.length,cls:''},
 ].map(h=>`<div class="hero-card ${h.cls}"><div class="label">${h.l}</div><div class="value">${h.v}</div></div>`).join('');
+
+// Written, shipped and float: every rep with either one this month, then the office.
+function renderWritten(){
+  const o=wiNumbers(D,null);document.querySelector('a[href="#go-written"]').hidden=!o;document.getElementById('wi-wrap').hidden=!o;if(!o)return;
+  const m=WI_WRITTEN.month,ids=[...new Set([...Object.keys(WI_WRITTEN.reps),...Object.keys(wiLive.add),...D.monthly.filter(r=>r.month===m).map(r=>r.rep_id)])];
+  const rows=ids.map(id=>({id,...wiNumbers(D,id)})).filter(r=>r.written||r.shipped).sort((a,b)=>b.written-a.written);
+  const name=id=>id==='MISC'?'No rep assigned (MISC)':((D.roster[id]||{}).name||'Former reps'),col=v=>v<0?'#e05555':'#4a9eff';
+  const tr=(l,r,b)=>`<tr${b?' style="font-weight:900"':''}><td style="text-align:left">${l}</td><td style="color:#f5a623">${wiMoney(r.written)}</td><td style="color:#4caf7d">${wiMoney(r.shipped)}</td><td style="color:${col(r.float)}">${wiMoney(r.float)}</td><td>${wiMoney(r.pace)}</td></tr>`;
+  document.getElementById('wi-office').innerHTML=wiCards(o);
+  document.getElementById('wi-body').innerHTML=rows.map(r=>tr(name(r.id),r)).join('')+tr('WISCONSIN',o,1);
+  document.getElementById('wi-note').textContent='Day '+o.day+' of '+o.days+'. Written through '+o.writtenThrough+', shipped through '+o.shippedThrough+' (after returns). Float = written minus shipped. A minus means more shipped than was written this month, because earlier orders went out.';
+}
+renderWritten();
+if(Math.max(...D.months)===WI_WRITTEN.month)wiLoad().then(newer=>{if(newer)renderWritten();}).catch(()=>{}); /* no signal: keeps the dated numbers loaded with the page */
 
 // Monthly office summary
 const mt={};

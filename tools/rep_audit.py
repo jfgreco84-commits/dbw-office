@@ -117,6 +117,22 @@ def board_audit(rep, html):
     return bad
 
 
+def written_audit(rep, js, html):
+    """written.js: the reps add up to Jeff's total, and its board baseline is the board's own rep list."""
+    W = json.JSONDecoder().raw_decode(js[js.index("{", js.index("const WI_WRITTEN=")):])[0]
+    bad = []
+    if abs(sum(W["reps"].values()) - W["total"]) > 0.02:
+        bad.append("written: the reps do not add up to the sheet total")
+    if W["month"] != max(rep["months"]):
+        bad.append(f"written: loaded for month {W['month']} but the pages are on month {max(rep['months'])}, so written and float are hidden")
+    seed = html[html.index("var SEED="):html.index("__DBW_SEED_END__")]
+    for rid in set(re.findall(r"\b(W\d+):\{name:", seed)) - set(W["board"]):
+        bad.append(f"written: {rid} is on the board but has no baseline in written.js")
+    for rid in set(W["reps"]) - set(W["board"]):
+        bad.append(f"written: {rid} has written sales but no board baseline")
+    return bad
+
+
 def date_audit(rep, totals):
     """The date on the pages has to be the day the sales go through, not the day the update ran."""
     m = re.search(r"([A-Z][a-z]+) (\d+), (\d{4})", rep["generated"])
@@ -141,5 +157,6 @@ if __name__ == "__main__":
         problems.append("the bonus table on index.html does not add up to bonus_ytd")
     rep, totals = derive(load("rep.html", 'id="__dbw"')), read("tools/wi_totals.json")
     problems += board_audit(rep, open(os.path.join(ROOT, "board.html"), encoding="utf-8").read()) + date_audit(rep, totals)
+    problems += written_audit(rep, open(os.path.join(ROOT, "written.js"), encoding="utf-8").read(), open(os.path.join(ROOT, "board.html"), encoding="utf-8").read())
     print("\n".join(problems) if problems else "All rep numbers agree.")
     sys.exit(1 if problems else 0)
