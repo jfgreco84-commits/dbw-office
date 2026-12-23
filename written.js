@@ -7,7 +7,7 @@
 // goals = Froggy's goal for the combined months in goal_months. It counts SHIPPED, the same as the sales board's % GOAL.
 //         A goal changed on the live board shows here too.
 // tools/rep_audit.py checks this block. A new month needs a new block.
-const WI_WRITTEN={"month":12,"through":"2026-12-21","end":"2026-12-31","board_month":"2026-11","day":11,"days":18,"holidays":["2026-12-25"],"total":238174.77,
+const WI_WRITTEN={"month":12,"through":"2026-12-21","end":"2026-12-31","board_month":"2026-11","day":11,"days":17,"holidays":["2026-12-24","2026-12-25"],"total":238174.77,
 "goal_months":[11,12],"goal_label":"Nov + Dec Goal","goals":{"W603":100000,"W762":40000,"W784":100000,"W839":100000,"W849":70000,"W909":40000,"W930":100000,"W934":15000,"W938":15000,"W962":40000,"W968":20000,"W969":20000,"W973":60000,"W983":80000},
 "reps":{"MISC":4814.46,"W603":18882.22,"W762":0,"W784":69643.6,"W839":30812.78,"W849":17612.43,"W909":50729.2,"W930":14752.67,"W938":2576.46,"W962":11487.17,"W973":3277.87,"W983":13585.9},
 "board":{"MISC":10883,"W603":70164,"W762":2068,"W784":111943,"W839":99292,"W849":28097,"W909":73493,"W930":70730,"W934":0,"W938":4770,"W962":34127,"W968":0,"W969":0,"W973":23867,"W983":53509}};
