@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiff Log</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="Spiff Log">
+<link rel="apple-touch-icon" href="spiff-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="spiff-icon-192.png">
+<link rel="manifest" href="spiff.webmanifest">
+<script>
+/* Holds no spiff data. The log is private inside Claude; this page only gives it a home screen icon.
+   Opened from the icon (the saved address ends in ?go) it goes straight to the log. A first visit stays put, so it can be added. */
+var LOG='https://claude.ai/artifact/LghmVCXY9RkwfVHJF6FGGe';
+if(/[?&]go\b/.test(location.search)||navigator.standalone||matchMedia('(display-mode: standalone)').matches)location.replace(LOG);
+else history.replaceState(null,'','spiff.html?go');
+</script>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;color:#18306e;font:18px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:360px;padding:24px;text-align:center}
+img{width:200px;height:200px}
+h1{margin:8px 0 20px;font-size:30px}
+a{display:block;padding:16px;border-radius:12px;background:#b41228;color:#fff;font-weight:700;font-size:20px;text-decoration:none}
+h2{margin:32px 0 8px;font-size:18px}
+ol{margin:0;padding-left:24px;text-align:left;color:#333}
+</style>
+</head>
+<body>
+<main>
+<img src="spiff-icon-512.png" alt="Diamond Blade Warehouse Wisconsin eagle">
+<h1>Spiff Log</h1>
+<a href="https://claude.ai/artifact/LghmVCXY9RkwfVHJF6FGGe">Open spiff log</a>
+<h2>Put it on your home screen</h2>
+<ol><li>Tap the Share button (on Android, the ⋮ menu).</li><li>Tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>
+</main>
+</body>
+</html>
