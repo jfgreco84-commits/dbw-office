@@ -172,6 +172,11 @@ def main(sales_file, written_file):
     read = lambda n: open(path(n), encoding="utf-8", newline="").read()
     old = {n: read(n) for n in ("rep.html", "index.html", "board.html", "tools/wi_totals.json")}
     stamp = datetime.strptime(re.search(r"([A-Z][a-z]+ \d+, \d{4})", page_data(old["rep.html"], 'id="__dbw"')["generated"])[1], "%B %d, %Y").date()
+    # The desktop push stamps the day it ran. When the sales on the page still tie to a known sheet, that sheet's day counts.
+    known = json.loads(old["tools/wi_totals.json"])["months"].get(str(day.month))
+    shown = sum(x["net_sales"] for x in page_data(old["rep.html"], 'id="__dbw"')["monthly"] if x["month"] == day.month)
+    if known and abs(shown - known["net_sales"]) <= 0.02:
+        stamp = min(stamp, date.fromisoformat(known["through"]))
     need(day >= stamp, "this sheet is older than what the pages already show")
     new = {"rep.html": load_page(old["rep.html"], 'id="__dbw"', day, reps, selling_day), "index.html": load_page(old["index.html"], "const D=", day, reps, selling_day)}
     data = page_data(new["rep.html"], 'id="__dbw"')
