@@ -223,7 +223,7 @@ if(d.fiscal_month&&d.fiscal_month!==MISC_SEED.fiscal_month){m.mtd_prev=0;DAYS.fo
 else if(d.week_start&&d.week_start!==MISC_SEED.week_start){m.mtd_prev+=DAYS.reduce(function(s,k){return s+(m.week[k]||0);},0);DAYS.forEach(function(k){m.week[k]=0;});}
 d.reps.MISC=m;d.misc_ver=MISC_SEED.ver;return true;
 }catch(e){return false;}}
-var BOARD_VER="2026-12-23_191218"; /* bump on every board.html push -- TV auto-reloads when changed */
+var BOARD_VER="2026-12-23_191219"; /* bump on every board.html push -- TV auto-reloads when changed */
 var BD=null,EC=null;
 function fBig(n){return n>=1000000?"$"+(n/1000000).toFixed(2)+"M":fK(n);}
 function fK(n){if(n>=100000)return"$"+Math.round(n/1000)+"k";if(n>=10000)return"$"+(n/1000).toFixed(1)+"k";return"$"+n.toLocaleString();}
@@ -243,7 +243,7 @@ var FISCAL=[
 {q:3,s:"2026-08-03",e:"2026-09-04",h:[]},
 {q:3,s:"2026-09-08",e:"2026-10-02",h:[]},
 {q:4,s:"2026-10-05",e:"2026-11-06",h:[]},
-{q:4,s:"2026-11-09",e:"2026-12-31",h:["2026-11-26","2026-12-25"]} /* combined Nov-Dec 2026 goal period (Justin 2026-11-23) */
+{q:4,s:"2026-11-09",e:"2026-12-31",h:["2026-11-26","2026-12-24","2026-12-25"]} /* combined Nov-Dec 2026 goal period (Justin 2026-11-23) */
 ];
 function currentPeriod(){
 var n=new Date(),d=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate();

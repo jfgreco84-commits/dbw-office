@@ -108520,10 +108520,10 @@ const DBW_CAL=[
   {m:"SEPTEMBER",s:"2026-09-07",e:"2026-10-02",d:19},
   {m:"OCTOBER",  s:"2026-10-05",e:"2026-11-06",d:25},
   {m:"NOVEMBER", s:"2026-11-09",e:"2026-12-04",d:18},
-  {m:"DECEMBER", s:"2026-12-07",e:"2026-12-31",d:18},
+  {m:"DECEMBER", s:"2026-12-07",e:"2026-12-31",d:17},
 ];
 // Office holidays inside the fiscal months above (that's why some months are a day or two short).
-const DBW_HOLIDAYS=["2026-05-25","2026-07-03","2026-09-07","2026-11-26","2026-11-27","2026-12-25"];
+const DBW_HOLIDAYS=["2026-05-25","2026-07-03","2026-09-07","2026-11-26","2026-11-27","2026-12-24","2026-12-25"];
 // Parse "YYYY-MM-DD" as a LOCAL date (new Date("2026-10-05") is UTC midnight = the evening before in Wisconsin).
 function localDate(str){const [y,mo,d]=str.split('-').map(Number);return new Date(y,mo-1,d);}
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -108902,7 +108902,7 @@ function renderDailyMsg(repId) {
 if(repId==='W603'||repId==='W784'){
   // ── CONFIG ──────────────────────────────────────────────────────────────────
   const SAL_PER_CHECK=3350, GUAR_PER_CHECK=1350, PP_TOTAL=26;
-  const DBW_DAYS_TOTAL=DBW_CAL.reduce((a,c)=>a+c.d,0); /* 253 */
+  const DBW_DAYS_TOTAL=DBW_CAL.reduce((a,c)=>a+c.d,0); /* 252 */
   const DBW_DAYS_ELAPSED=Math.max(1,DBW_DAYS_DONE); /* FIX 2026-10-05: was 85+MAY_DAY (frozen at May), which made Sept read as 41% of the year */
   const Q_LOW=1250000, Q_LOW_BONUS=9000, Q_HIGH=1500000, Q_HIGH_BONUS=14000;
   const ppElapsed=[...new Set((D.payroll||[]).map(r=>r.payday))].length||D.pay_periods.length||9;
