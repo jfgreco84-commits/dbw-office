@@ -73,28 +73,6 @@ table.inner td{padding:5px 8px;border-bottom:1px solid #141820}
 .hint{font-size:11px;color:#5a6375;margin-left:8px}
 .summary-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1e2435;font-size:13px}
 .summary-row:last-child{border:none;font-weight:700;color:#fff;padding-top:10px}
-
-#bonus-section{background:linear-gradient(135deg,#1a1f2e,#12172a);border:1px solid #f5a623;border-radius:12px;padding:20px;margin-bottom:24px}
-.bonus-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.bonus-month{font-size:16px;font-weight:900;color:#f5a623;letter-spacing:1px}
-.bonus-days-badge{background:#f5a62333;border:1px solid #f5a623;border-radius:20px;padding:5px 16px;font-size:14px;color:#f5a623;font-weight:900;letter-spacing:.5px}
-.bonus-bar-wrap{background:#2a3040;border-radius:6px;height:14px;position:relative;margin-bottom:16px;overflow:hidden}
-.bonus-bar-fill{background:linear-gradient(90deg,#f5a623,#ff6b35);height:100%;border-radius:6px}
-.bonus-bar-text{position:absolute;top:0;left:0;right:0;text-align:center;font-size:10px;line-height:14px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000}
-.bonus-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
-.bonus-tier{background:#1e2535;border-radius:8px;padding:14px}
-.bt-label{font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:6px}
-.bt-threshold{font-size:13px;color:#c8d0e0;margin-bottom:4px}
-.bt-pace{font-size:12px;color:#8892a4;margin-bottom:4px}
-.bt-earn{font-size:16px;font-weight:900;margin-top:6px}
-.bonus-mu{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.mu-pill{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:700}
-.mu-pill.gain{background:#1a3a2a;color:#4caf7d;border:1px solid #4caf7d44}
-.mu-pill.lose{background:#3a1a1a;color:#e05555;border:1px solid #e0555544}
-.mu-pill.dead{background:#2a2010;color:#f5a623;border:1px solid #f5a62344}
-.bonus-atr{font-size:12px;color:#8892a4;margin-top:2px}
-.bonus-atr strong{color:#f5a623}
-
 .gsm-section{margin-top:40px;padding-top:24px;border-top:1px solid #2a3040}
 .gsm-title{font-size:12px;font-weight:700;color:#8892a4;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
 .gsm-main-title{font-size:13px;font-weight:800;color:#f5a623;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px}
@@ -176,7 +154,6 @@ body:not(.locked)>#lock{display:none}
     <a href="#go-money">💵 My Money</a><a href="#go-checks">🧾 My Paychecks</a>
     <a href="#go-calc">🧮 Order Calculator</a><a href="#mtd-title">📦 This Month</a><a href="#spiff-wrap" id="jump-spiffs">🎁 My Spiffs</a>
   </nav>
-  <div id="bonus-section"></div>
   <div class="section-title" style="margin-top:0" id="mtd-title">📦 MTD — Shipped</div>
 <div id="may-mtd-section" style="margin-bottom:18px"></div>
 <div class="section-title" id="go-sales">📊 Sales &amp; Commission by Year</div>
@@ -24622,28 +24599,6 @@ if(window.tieOut)tieOut(D);
    ranking reflect current numbers (the stored order was frozen from an older snapshot). */
 try{D.ranked.sort((a,b)=>(((D.ytd[b]||{}).net_sales)||0)-(((D.ytd[a]||{}).net_sales)||0));}catch(e){}
 
-// ── BONUS COUNTDOWN ──────────────────────────────────────────────────────────
-// Source: Jeff's OCTWISCO2026.xlsx (WI 2026 + "Kell Luis Les Geof Casie ChrisK" tabs), forwarded 2026-10-01.
-// Tiers are only valid for BONUS_MONTH; the countdown hides once that month ends until the next sheet is loaded.
-// mu = markup required at that tier (as printed on the sheet).
-const BONUS_MONTH="OCTOBER";
-const BONUS_DATA={
-  "W603":{tiers:[{t:75000,p:2},{t:85000,p:3},{t:100000,p:4}],atr:176250.46},
-  "W762":{tiers:[{t:30000,p:2},{t:40000,p:3},{t:50000,p:4}],atr:124526},
-  "W784":{tiers:[{t:75000,p:2},{t:85000,p:3},{t:100000,p:4}],atr:179748},
-  "W839":{tiers:[{t:125000,p:1},{t:150000,p:2},{t:175000,p:3}],atr:215261.32},
-  "W849":{tiers:[{t:30000,p:2},{t:40000,p:3},{t:50000,p:4}],atr:null},
-  "W930":{tiers:[{t:100000,p:4,mu:1.85}],atr:169570.55},
-  "W973":{tiers:[{t:35000,p:2,mu:1.7},{t:45000,p:3},{t:55000,p:4}],atr:null},
-  "W983":{tiers:[{t:50000,p:2},{t:60000,p:3},{t:70000,p:4}],atr:114841.91},
-  // Shared ladder for Luis, Les, Geof, Cassie, Chris K
-  "W909":{tiers:[{t:15000,p:1,mu:1.7},{t:17500,p:1.5},{t:20000,p:1.75},{t:22500,p:2},{t:25000,p:2.25},{t:27500,p:2.5},{t:30000,p:3},{t:32500,p:3.5}],atr:null},
-  "W934":{tiers:[{t:15000,p:1,mu:1.7},{t:17500,p:1.5},{t:20000,p:1.75},{t:22500,p:2},{t:25000,p:2.25},{t:27500,p:2.5},{t:30000,p:3},{t:32500,p:3.5}],atr:null},
-  "W938":{tiers:[{t:15000,p:1,mu:1.7},{t:17500,p:1.5},{t:20000,p:1.75},{t:22500,p:2},{t:25000,p:2.25},{t:27500,p:2.5},{t:30000,p:3},{t:32500,p:3.5}],atr:null},
-  "W959":{tiers:[{t:15000,p:1,mu:1.7},{t:17500,p:1.5},{t:20000,p:1.75},{t:22500,p:2},{t:25000,p:2.25},{t:27500,p:2.5},{t:30000,p:3},{t:32500,p:3.5}],atr:null},
-  "W962":{tiers:[{t:15000,p:1,mu:1.7},{t:17500,p:1.5},{t:20000,p:1.75},{t:22500,p:2},{t:25000,p:2.25},{t:27500,p:2.5},{t:30000,p:3},{t:32500,p:3.5}],atr:null},
-};
-
 const MAY_DAY=D.may_day||1;
 const MAY_TOTAL_DAYS=D.may_total_days||24;
 const MAY_MTD_DATA=D.may_mtd||{};
@@ -24698,64 +24653,6 @@ function toggle(el){
 
 function initDashboard(D) {
 
-function renderBonus(repId){
-  const el=document.getElementById('bonus-section');
-  if(!el)return;
-  const bd=BONUS_DATA[repId];
-  if(!bd||!bd.tiers.length){el.style.display='none';return;}
-  // find current DBW month
-  const today=new Date();today.setHours(0,0,0,0);
-  // Tiers belong to BONUS_MONTH only: show that month (counting down before it starts), hide after it ends.
-  const cur=DBW_CAL.find(m=>m.m===BONUS_MONTH);
-  if(!cur){el.style.display='none';return;}
-  const s=localDate(cur.s),e=localDate(cur.e);
-  if(today>e){el.style.display='none';return;}
-  const total=cur.d;
-  // Count business days off the fiscal calendar (the data's day number belongs to the MTD month, which may be a different month).
-  const done=today<s?0:bizDaysDone(cur,today);
-  const remaining=total-done;
-  const elapsed=today<s?0:Math.min(total,done+(isBizDay(today)?1:0));
-  const pct=Math.min(100,Math.round((done/total)*100));
-  const colors=['#f5a623','#4caf7d','#4a9eff'];
-  const labels=bd.tiers.map((t,i)=>i===bd.tiers.length-1?'TOP TIER':'LEVEL '+(i+1));
-  let tierHtml='';
-  bd.tiers.forEach((t,i)=>{
-    const pace=Math.ceil(t.t/total);
-    const paceRem=remaining>0?Math.ceil(t.t/remaining):null;
-    const earn=fmt$(t.t*(t.p/100));
-    const c=colors[i]||'#aaa';
-    const paceStr=remaining>0&&remaining<total
-      ?`From day 1: ${fmt$(pace)}/day &nbsp;|&nbsp; To hit from now: ${fmt$(paceRem)}/day`
-      :`${fmt$(pace)}/day`;
-    tierHtml+=`<div class="bonus-tier" style="border-left:4px solid ${c}">
-      <div class="bt-label" style="color:${c}">${labels[i]} — ${t.p}% BONUS</div>
-      <div class="bt-threshold">Target: <strong>${fmt$(t.t)}</strong>${t.mu?` &nbsp;(needs ${t.mu}+ M/U)`:''}</div>
-      <div class="bt-pace">📈 ${paceStr}</div>
-      <div class="bt-earn" style="color:${c}">💰 Earns: ${earn}</div>
-    </div>`;
-  });
-  const atr=bd.atr?`<div class="bonus-atr">🏆 All-Time Record: <strong>${fmt$(bd.atr)}</strong></div>`:'';
-  const badge=remaining>0?`${remaining} business days left`:'MONTH COMPLETE';
-  el.innerHTML=`
-  <div class="bonus-header">
-    <span class="bonus-month">${cur.m} BONUS COUNTDOWN</span>
-    <span class="bonus-days-badge">${badge}</span>
-  </div>
-  <div class="bonus-bar-wrap">
-    <div class="bonus-bar-fill" style="width:${pct}%"></div>
-    <div class="bonus-bar-text">Day ${elapsed} of ${total} &nbsp;(${pct}% through month)</div>
-  </div>
-  <div class="bonus-tiers">${tierHtml}</div>
-  <div class="bonus-mu">
-    <span class="mu-pill gain">+½% at 1.75 M/U</span>
-    <span class="mu-pill gain">+1% at 1.80 M/U</span>
-    <span class="mu-pill lose">−½% at 1.65 M/U</span>
-    <span class="mu-pill lose">−1% at 1.60 M/U</span>
-    <span class="mu-pill dead">❌ Below 1.55 = NO BONUS</span>
-  </div>
-  ${atr}`;
-}
-
 function fmt$(n){return n==null||isNaN(n)?'—':(Number(n)<=-0.005?'-$':'$')+Math.abs(Number(n)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function muClass(mu){return mu>=1.75?'mu-hi':mu>=1.60?'mu-mid':'mu-lo'}
 
@@ -24768,7 +24665,6 @@ if(!rep||!ACTIVE_IDS.has(repId)){document.body.innerHTML='<div style="padding:40
 /* AUDIT FIX 2026-06-09: YTD commission = sum of the actual paychecks shown below (the stored comm_ytd dropped the most recent 6/1 check for 6 reps). */
 const commYTD=rid=>(D.payroll||[]).filter(r=>r.rep_id===rid).reduce((a,r)=>a+(r.grand_total||0),0);
 
-renderBonus(repId);
 document.getElementById('rep-name').textContent=rep.name+(rep.nick?' "'+rep.nick+'"':'');
 document.getElementById('quote-btn').href='quick.html?rep='+encodeURIComponent(repId);document.getElementById('rep-meta').textContent=repId+' · '+(rep.scale==='veteran'?'Veteran Rep':'New Rep')+(rep.pay?' · '+rep.pay:'')+' · '+D.generated;
 document.title=rep.name+' — DBW';
@@ -24786,20 +24682,16 @@ let totCollections=0;
 (D.monthly||[]).filter(r=>r.rep_id===repId).forEach(r=>{totCollections+=(r.collections||0);});
 
 const ytdNetProfit=netSales-cogs-comm; /* net sales, so returns and collections count, same as the GSM page */
-const ytdBonus=D.bonus_ytd&&D.bonus_ytd[repId]!=null?D.bonus_ytd[repId]:null;
-const bonusMonths=(D.bonus_months_confirmed||[]).map(m=>m.slice(0,3)).join(' + ');
-const bonusSub=bonusMonths?bonusMonths+' only · other months not loaded':'Submitted after month end';
 const isGSM=(repId==='W603'||repId==='W784');
 const heroCards=[
   {label:'YTD Net Sales',value:fmt$(netSales),sub:'Gross: '+fmt$(grossSales),cls:'primary'},
-  {label:'Avg M/U',value:grossSales===0?'—':mu.toFixed(3),sub:grossSales===0?'No shipments yet':mu>=1.75?'▲ Above bonus threshold':mu>=1.60?'Watch markup trend':'▼ Below target',cls:grossSales===0?'primary':(('primary '+(mu>=1.75?'green':mu>=1.60?'':'red')).trim())},
+  {label:'Avg M/U',value:grossSales===0?'—':mu.toFixed(3),sub:grossSales===0?'No shipments yet':mu>=1.75?'▲ Strong markup':mu>=1.60?'Watch markup trend':'▼ Below target',cls:grossSales===0?'primary':(('primary '+(mu>=1.75?'green':mu>=1.60?'':'red')).trim())},
   {label:'YTD COGS',value:fmt$(cogs),sub:'Cost of goods sold',cls:'secondary'},
   {label:'YTD Returns',value:fmt$(totalRet),sub:'Returns & credits',cls:'secondary red'},
   {label:'YTD Collections',value:fmt$(totCollections),sub:'Collected on old invoices',cls:'secondary red'},
   {label:'YTD Commission',value:fmt$(comm),sub:'Sum of payroll checks',cls:'secondary green'},
-  {label:'YTD Bonus',value:ytdBonus!=null?fmt$(ytdBonus):'—',sub:bonusSub,cls:'secondary green'},
 ];
-if(isGSM){heroCards.push({label:'YTD Net Profit*',value:ytdBonus!=null?fmt$(ytdNetProfit-ytdBonus):fmt$(ytdNetProfit),sub:ytdBonus!=null?'Net sales − COGS − Comm − Bonus':'Net sales − COGS − Commission',cls:'secondary green'});}
+if(isGSM){heroCards.push({label:'YTD Net Profit*',value:fmt$(ytdNetProfit),sub:'Net sales − COGS − Commission',cls:'secondary green'});}
 document.getElementById('hero').innerHTML=heroCards.map(h=>`<div class="hero-card ${h.cls}"><div class="label">${h.label}</div><div class="value">${h.value}</div>${h.sub?'<div class="sub">'+h.sub+'</div>':''}</div>`).join('');
 // ── ORDER CALCULATOR: type any two of volume / cost of goods / markup, the third fills in. Shows the rep's month and year before and after the order. Uses the same sales and cost numbers as the cards above. Nothing is saved. ──
 {const el=document.getElementById('order-calc');
@@ -24869,9 +24761,6 @@ const mayGross=mtdRow?(mtdRow.sales||0):maySell;
 const mayBack=Math.round((mayGross-maySell)*100)/100;
 const mayMu=mayCogs>0?mayGross/mayCogs:0;
 const mayProjShipped=MTD_CLOSED?maySell:(MTD_DAY>0?(maySell/MTD_DAY)*MTD_TOTAL:0);
-// The bonus tiers are for BONUS_MONTH; only compare against them when the MTD numbers are that month.
-const goalApplies=MTD_LABEL===BONUS_MONTH;
-const topTier=(()=>{const bd=BONUS_DATA[repId];return bd&&bd.tiers&&bd.tiers.length?bd.tiers[bd.tiers.length-1].t:null;})();
 {const t=document.getElementById('mtd-title');if(t)t.textContent='📦 '+MTD_LABEL+(MTD_CLOSED?' FINAL':' MTD')+(wiNumbers(D,repId)?' — Written, Shipped & Float':' — Shipped');}
 const mayShipPct=mayProjShipped>0?Math.min(Math.round((maySell/mayProjShipped)*100),100):0;
 
@@ -24879,7 +24768,7 @@ const mayMtdEl=document.getElementById('may-mtd-section');
 function renderMonth(){
   if(!mayMtdEl)return;
   const wn=wiNumbers(D,repId),mayProjMonth=wn&&!MTD_CLOSED?wn.pace:mayProjShipped,dayNow=wn&&!MTD_CLOSED?wn.day:MTD_DAY,mayPct=MTD_TOTAL>0?Math.round(dayNow/MTD_TOTAL*100):0;
-  const barPct=wn?(wn.written>0?Math.max(0,Math.min(100,Math.round(wn.shipped/wn.written*100))):0):mayShipPct;
+  const wg=wiGoal(D,repId),barPct=wg?Math.max(0,Math.min(100,wg.pct)):wn?(wn.written>0?Math.max(0,Math.min(100,Math.round(wn.shipped/wn.written*100))):0):mayShipPct;
   mayMtdEl.innerHTML=`
   <div style="background:#0f1825;border:2px solid #f5a62366;border-radius:10px;padding:16px;margin-bottom:6px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -24901,18 +24790,18 @@ function renderMonth(){
         <div style="color:#8892a4;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${titleCase(MTD_LABEL)} M/U</div>
         <div style="color:${mayMu>=1.75?'#4caf7d':mayMu>=1.60?'#f5a623':mayMu>0?'#e05555':'#5a6375'};font-size:20px;font-weight:900">${mayMu>0?mayMu.toFixed(3):'—'}</div>
       </div>
-      <div style="background:#1a2535;border-radius:8px;padding:12px;text-align:center">
-        <div style="color:#8892a4;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Monthly Goal</div>
-        <div style="color:#4caf7d;font-size:15px;font-weight:900;padding-top:2px">${goalApplies&&topTier?fmt$(topTier):'—'}</div>
-        <div style="color:#5a6375;font-size:10px;margin-top:2px">${goalApplies?'Top-tier target':titleCase(MTD_LABEL)+' tiers not loaded yet'}</div>
+      <div id="wi-goal" style="${wg?'grid-column:1/-1;':''}background:#1a2535;border-radius:8px;padding:12px;text-align:center">
+        <div style="color:${wg?'#c3cad6;font-weight:700':'#8892a4'};font-size:${wg?12:10}px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${wg?wg.label:'Monthly Goal'}</div>
+        <div style="color:#4caf7d;font-size:${wg?20:15}px;font-weight:900;padding-top:2px">${wg?fmt$(wg.goal):'—'}</div>
+        <div style="color:${wg?'#8892a4':'#5a6375'};font-size:${wg?12:10}px;margin-top:2px">${wg?wiGoalNote(wg):titleCase(MTD_LABEL)+' goal not set yet'}</div>
       </div>
     </div>
     <div style="background:#1a2535;border-radius:6px;height:10px;overflow:hidden;margin-bottom:6px">
       <div style="background:linear-gradient(90deg,#f5a623,#e8960d);width:${barPct}%;height:100%;border-radius:6px;transition:width 0.4s"></div>
     </div>
     <div style="display:flex;justify-content:space-between;font-size:10px;color:#5a6375">
-      <span>${wn?'Shipped '+fmt$(maySell)+(wn.written>0&&wn.float>=0?' = '+barPct+'% of written':''):'Shipped: '+fmt$(maySell)+' ('+mayShipPct+'% of projected)'}</span>
-      <span>Goal: ${goalApplies&&topTier?fmt$(topTier)+' (top tier)':'See GSM for targets'}</span>
+      <span>${wg?wg.pct+'% of '+wg.label:wn?'Shipped '+fmt$(maySell)+(wn.written>0&&wn.float>=0?' = '+barPct+'% of written':''):'Shipped: '+fmt$(maySell)+' ('+mayShipPct+'% of projected)'}</span>
+      <span>${wg?(wg.left>0?fmt$(wg.left)+' to go':'Goal hit'):''}</span>
     </div>
   </div>`;
 }
@@ -25080,7 +24969,7 @@ const DAILY_MSGS = [
   (n)=>`Fun fact: the DBW all-time record proves one thing — the ceiling is higher than you think. Push it, <strong>${n}</strong>.`,
   (n)=>`<strong>${n}</strong>, momentum is a real thing in sales. You either have it or you build it. Start building.`,
   (n)=>`Every "no" moves you one call closer to a "yes." Keep dialing, <strong>${n}</strong>.`,
-  (n)=>`<strong>${n}</strong> — your bonus isn't going to chase itself. But you can chase it. Get moving.`,
+  (n)=>`<strong>${n}</strong> — your goal isn't going to chase itself. But you can chase it. Get moving.`,
   (n)=>`The best time to call a contractor is when they're about to run out of blades. Second best time? Right now. Call, <strong>${n}</strong>.`,
   (n)=>`<strong>${n}</strong>, a sharp rep and a sharp blade have one thing in common — they both cut through resistance. Stay sharp.`,
   (n)=>`Top reps don't have better leads. They make more calls. Outwork everyone today, <strong>${n}</strong>.`,
@@ -25112,7 +25001,6 @@ if(repId==='W603'||repId==='W784'){
   const Q_LOW=1250000, Q_LOW_BONUS=9000, Q_HIGH=1500000, Q_HIGH_BONUS=14000;
   const ppElapsed=[...new Set((D.payroll||[]).map(r=>r.payday))].length||D.pay_periods.length||9;
   const myComm=commYTD(repId);
-  const myIndivBonus=D.bonus_ytd&&D.bonus_ytd[repId]!=null?D.bonus_ytd[repId]:null;
 
   // ── QUARTERLY OFFICE NETS ────────────────────────────────────────────────────
   // A quarter is done once its last fiscal month has closed; the one holding today's fiscal month is in progress.
@@ -25185,11 +25073,6 @@ if(repId==='W603'||repId==='W784'){
       '<div class="gc-label">Commission YTD</div>'+
       '<div class="gc-value">'+fmt$(myComm)+'</div>'+
       '<div class="gc-sub">Proj EOY: '+fmt$(commPaced)+'</div>'+
-    '</div>'+
-    '<div class="gsm-card '+(myIndivBonus!=null?'gc-green':'')+'">'+
-      '<div class="gc-label">Indiv Sales Bonus YTD</div>'+
-      '<div class="gc-value" style="color:'+(myIndivBonus!=null?'#4caf7d':'#3a4255')+'">'+( myIndivBonus!=null?fmt$(myIndivBonus):'TBD')+'</div>'+
-      '<div class="gc-sub">'+bonusSub+'</div>'+
     '</div>';
 
   // ── W784-ONLY: GUARANTEED INCOME ─────────────────────────────────────────────
@@ -25216,8 +25099,8 @@ if(repId==='W603'||repId==='W784'){
   // ── PROJECTED TOTALS ─────────────────────────────────────────────────────────
   // Earned quarters at what they actually paid, open quarters at the low bonus (conservative).
   const qBonusProjected=quarters.reduce((a,q)=>a+(q.done?q.bonus:Q_LOW_BONUS),0);
-  const totalYTD=(repId==='W784'?salYTD+guarYTD:0)+qEarned+myComm+(myIndivBonus||0);
-  const totalEOY=(repId==='W784'?salEOY+guarEOY:0)+qBonusProjected+commPaced+(myIndivBonus||0);
+  const totalYTD=(repId==='W784'?salYTD+guarYTD:0)+qEarned+myComm;
+  const totalEOY=(repId==='W784'?salEOY+guarEOY:0)+qBonusProjected+commPaced;
   const totalPacePct=totalEOY>0?Math.min(Math.round((totalYTD/totalEOY)*100),100):0;
   const yearPctNum=Math.round((DBW_DAYS_ELAPSED/DBW_DAYS_TOTAL)*100);
 
@@ -25241,7 +25124,7 @@ if(repId==='W603'||repId==='W784'){
   // ── OFFICE PROFIT TABLE ───────────────────────────────────────────────────────
   const collByRep={};
   D.monthly.forEach(r=>{collByRep[r.rep_id]=(collByRep[r.rep_id]||0)+(r.collections||0);});
-  let ptGross=0,ptCogs=0,ptComm=0,ptBonus=0;
+  let ptGross=0,ptCogs=0,ptComm=0;
   let rowsHtml='';
   // Reps no longer on the board still count, so the office total ties to the company's WI total.
   const former=Object.keys(D.ytd).concat((D.payroll||[]).map(p=>p.rep_id)).filter((x,i,a)=>a.indexOf(x)===i&&!D.ranked.includes(x));
@@ -25249,27 +25132,24 @@ if(repId==='W603'||repId==='W784'){
     const ids=rid==='FORMER'?former:[rid], tot=k=>ids.reduce((a,x)=>a+(((D.ytd[x]||{})[k])||0),0);
     const r=rid==='FORMER'?{name:'Former reps'}:D.roster[rid];
     const c=ids.reduce((a,x)=>a+commYTD(x),0);
-    const paid=ids.filter(x=>D.bonus_ytd&&D.bonus_ytd[x]!=null),bon=paid.length?paid.reduce((a,x)=>a+D.bonus_ytd[x],0):null;
     const gross=tot('net_sales'),cogs=tot('cogs');
-    const grossP=gross-cogs, netP=gross-cogs-c-(bon||0);
-    ptGross+=gross;ptCogs+=cogs;ptComm+=c;ptBonus+=(bon||0);
+    const grossP=gross-cogs, netP=gross-cogs-c;
+    ptGross+=gross;ptCogs+=cogs;ptComm+=c;
     const isMe=rid===repId;
     rowsHtml+='<tr class="'+(isMe?'gsm-me':'')+'">'  +
       '<td style="font-weight:'+(isMe?900:600)+';color:'+(isMe?'#f5a623':'#e8eaf0')+'">'+r.name+(isMe?' ◀':'')+'</td>'+
       '<td>'+fmt$(gross)+'</td><td>'+fmt$(cogs)+'</td>'+
       '<td style="color:#4caf7d">'+fmt$(grossP)+'</td>'+
       '<td style="color:#4caf7d">'+fmt$(c)+'</td>'+
-      '<td style="color:#f5a623">'+(bon!=null?fmt$(bon):'<span style="color:#5a6375">TBD</span>')+'</td>'+
       '<td style="color:#4caf7d;font-weight:800">'+fmt$(netP)+'</td>'+
     '</tr>';
   });
-  const ptNetP=ptGross-ptCogs-ptComm-ptBonus;
+  const ptNetP=ptGross-ptCogs-ptComm;
   rowsHtml+='<tr class="gsm-total">'+
     '<td style="color:#f5a623">OFFICE TOTAL</td>'+
     '<td>'+fmt$(ptGross)+'</td><td>'+fmt$(ptCogs)+'</td>'+
     '<td style="color:#4caf7d">'+fmt$(ptGross-ptCogs)+'</td>'+
     '<td style="color:#4caf7d">'+fmt$(ptComm)+'</td>'+
-    '<td style="color:#f5a623">'+(ptBonus>0?fmt$(ptBonus):'<span style="color:#5a6375">TBD</span>')+'</td>'+
     '<td style="color:#4caf7d;font-size:15px">'+fmt$(ptNetP)+'</td>'+
   '</tr>';
 
@@ -25288,19 +25168,18 @@ if(repId==='W603'||repId==='W784'){
       projHtml+
       '<div style="padding-top:20px;border-top:1px solid #2a3040">'+
         '<div class="gsm-main-title">📊 Office Profit Breakdown — All Reps</div>'+
-        '<div class="gsm-note" style="margin-bottom:12px">Net Sales (after returns &amp; collections) − COGS − Commission − Bonus = Net Profit</div>'+
+        '<div class="gsm-note" style="margin-bottom:12px">Net Sales (after returns &amp; collections) − COGS − Commission = Net Profit</div>'+
         '<div class="gsm-table-wrap">'+
         '<table class="gsm-table">'+
           '<thead><tr>'+
             '<th>Rep</th><th>Net Sales</th><th>COGS</th>'+
             '<th style="color:#4caf7d">Gross Profit</th>'+
             '<th style="color:#4caf7d">Commission</th>'+
-            '<th style="color:#f5a623">Bonus</th>'+
             '<th style="color:#4caf7d;font-weight:900">Net Profit*</th>'+
           '</tr></thead>'+
           '<tbody>'+rowsHtml+'</tbody>'+
         '</table></div>'+
-        '<div class="gsm-note">* Bonus column: '+bonusSub+'</div>'+
+        '<div class="gsm-note">* Hourly pay and bonuses are not taken out.</div>'+
       '</div>'+
     '</div>';
 }
@@ -25318,15 +25197,14 @@ function renderMoney(sp){
   const day=p=>new Date(t(p)).toLocaleDateString('en-US',{month:'short',day:'numeric'});
   const spYTD=sp?Object.values(sp).reduce((a,v)=>a+v[0],0):0;
   const card=(l,v,s,c)=>`<div style="background:#1a2535;border-radius:8px;padding:14px 10px;text-align:center"><div style="color:#aab4c6;font-size:12px;margin-bottom:4px">${l}</div><div style="color:${c};font-size:21px;font-weight:900">${v}</div><div style="color:#8f9bb0;font-size:12px;margin-top:3px">${s}</div></div>`;
-  const total=comm+(ytdBonus||0)+spYTD;
+  const total=comm+spYTD;
   const cards=[
     next?card('Next check, '+day(next),fmt$(soFar),'commission so far, before returns','#e0b84c'):'',
     card('Commission paid',fmt$(comm),mine.length+' paychecks','#4caf7d'),
-    ytdBonus!=null?card('Bonus',fmt$(ytdBonus),bonusMonths?bonusMonths+' loaded':'','#4caf7d'):'',
     sp?card('Spiffs earned',fmt$(spYTD),'cash, month by month below','#4caf7d'):'',
-    card('Total this year',fmt$(total),['commission',ytdBonus!=null?'bonus':'',sp?'spiffs':''].filter(Boolean).join(' + '),'#f5a623')].join('');
+    card('Total this year',fmt$(total),['commission',sp?'spiffs':''].filter(Boolean).join(' + '),'#f5a623')].join('');
   el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px">${cards}</div>
-   <p style="font-size:13px;color:#8f9bb0">Hourly pay and guarantees are not included.</p>`;
+   <p style="font-size:13px;color:#8f9bb0">Hourly pay, guarantees and bonuses are not included.</p>`;
 }
 function renderSpiffs(sp,thru){
   const wrap=document.getElementById('spiff-wrap'),el=document.getElementById('spiffs');if(!wrap||!el)return;

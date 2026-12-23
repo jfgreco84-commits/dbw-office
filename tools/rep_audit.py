@@ -126,6 +126,9 @@ def written_audit(rep, js, html):
     if W["month"] != max(rep["months"]):
         bad.append(f"written: loaded for month {W['month']} but the pages are on month {max(rep['months'])}, so written and float are hidden")
     seed = html[html.index("var SEED="):html.index("__DBW_SEED_END__")]
+    board_goals = {r: float(g) for r, g in re.findall(r"\b(W\d+):\{name:\"[^\"]*\",\s*ytd:[^,]*,\s*goal:\s*([\d.]+)", seed) if float(g)}
+    if board_goals != W["goals"]:
+        bad.append("written: the goals in written.js are not the goals on the sales board")
     for rid in set(re.findall(r"\b(W\d+):\{name:", seed)) - set(W["board"]):
         bad.append(f"written: {rid} is on the board but has no baseline in written.js")
     for rid in set(W["reps"]) - set(W["board"]):
@@ -148,13 +151,6 @@ if __name__ == "__main__":
     read = lambda name: json.load(open(os.path.join(ROOT, name), encoding="utf-8"))
     spiffs = read("spiffs.json") if os.path.exists(os.path.join(ROOT, "spiffs.json")) else None
     problems = audit(derive(load("rep.html", 'id="__dbw"')), derive(load("index.html", "const D=")), read("tools/wi_totals.json"), spiffs)
-    # The bonus table on the GSM page is typed in by month; it has to add up to the yearly bonus in the data.
-    page, typed = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read(), {}
-    for table in re.findall(r"const [A-Z]{3}_B=\{(.*?)\};", page):
-        for rid, amt in re.findall(r"'(W\d+)':([\d.]+)", table):
-            typed[rid] = round(typed.get(rid, 0) + float(amt), 2)
-    if typed != load("index.html", "const D=")["bonus_ytd"]:
-        problems.append("the bonus table on index.html does not add up to bonus_ytd")
     rep, totals = derive(load("rep.html", 'id="__dbw"')), read("tools/wi_totals.json")
     problems += board_audit(rep, open(os.path.join(ROOT, "board.html"), encoding="utf-8").read()) + date_audit(rep, totals)
     problems += written_audit(rep, open(os.path.join(ROOT, "written.js"), encoding="utf-8").read(), open(os.path.join(ROOT, "board.html"), encoding="utf-8").read())

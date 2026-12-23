@@ -93,11 +93,14 @@ body:not(.locked)>#lock{display:none}</style>
   <div class="hero" id="office-hero"></div>
 
   
-  <style>@media(max-width:600px){#wi-table th,#wi-table td{padding:9px 4px;font-size:12px;letter-spacing:0}#wi-table th:last-child,#wi-table td:last-child{display:none}}#wi-table th:not(:first-child),#wi-table td:not(:first-child){text-align:right;white-space:nowrap}</style>
+  <style>@media(max-width:600px){#wi-table th,#wi-table td,#wg-table th,#wg-table td{padding:9px 4px;font-size:12px;letter-spacing:0}#wi-table th:last-child,#wi-table td:last-child{display:none}}#wi-table th:not(:first-child),#wi-table td:not(:first-child),#wg-table th:not(:first-child),#wg-table td:not(:first-child){text-align:right;white-space:nowrap}</style>
   <div id="wi-wrap" hidden><div class="section-title" id="go-written">✍️ This Month: Written, Shipped &amp; Float</div>
   <div id="wi-office"></div>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="wi-table"><thead><tr><th style="text-align:left">Rep</th><th>Written</th><th>Shipped</th><th>Float</th><th>Written Pace</th></tr></thead><tbody id="wi-body"></tbody></table></div>
-  <div id="wi-note" style="font-size:12px;color:#8892a4;margin:6px 0 20px;padding:0 4px"></div></div>
+  <div id="wi-note" style="font-size:12px;color:#8892a4;margin:6px 0 20px;padding:0 4px"></div>
+  <div id="wg-wrap" hidden><div class="section-title" id="go-goals">🎯 <span id="wg-title"></span></div>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="main" id="wg-table"><thead><tr><th style="text-align:left">Rep</th><th>Goal</th><th>Shipped</th><th>To Go</th><th>%</th></tr></thead><tbody id="wg-body"></tbody></table></div>
+  <div style="font-size:12px;color:#8892a4;margin:6px 0 20px;padding:0 4px">November and December are one goal. It counts shipped, the same as the sales board.</div></div></div>
   <div class="section-title" id="go-sales">📊 Sales &amp; Commission by Rep and Year</div>
   <div id="sales-by-year"></div>
   <!-- QUARTERLY GOALS -->
@@ -133,34 +136,13 @@ body:not(.locked)>#lock{display:none}</style>
   <thead><tr>
     <th style="text-align:left">Rep</th>
     <th>Net Sales</th><th>COGS</th><th style="color:#4caf7d">Before Commission</th>
-    <th style="color:#4caf7d">Commission</th><th style="color:#f5a623">Bonus</th>
+    <th style="color:#4caf7d">Commission</th>
     <th style="color:#4caf7d;font-weight:900">Net Profit*</th>
   </tr></thead>
   <tbody id="profit-body"></tbody>
 </table>
 </div>
-<div style="font-size:10px;color:#5a6375;margin-top:8px">* Net Profit = Net Sales (after returns &amp; collections) − COGS − Commission − Bonus. Only January and March bonuses are loaded.</div>
-
-<div style="margin-top:20px;padding:16px;background:#141820;border-radius:10px;border-left:3px solid #f5a623">
-  <div style="font-size:12px;font-weight:700;color:#f5a623;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">
-    📋 Individual Rep Bonus Payouts — 2026 YTD
-  </div>
-  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
-  <table style="width:100%;border-collapse:collapse;font-size:13px">
-    <thead>
-      <tr style="color:#8892a4;font-size:10px;text-transform:uppercase;letter-spacing:1px">
-        <th style="text-align:left;padding:4px 8px">Rep</th>
-        <th style="text-align:right;padding:4px 8px">January ✓</th>
-        <th style="text-align:right;padding:4px 8px">February</th>
-        <th style="text-align:right;padding:4px 8px">March ✓</th>
-        <th style="text-align:right;padding:4px 8px">April</th>
-        <th style="text-align:right;padding:4px 8px;color:#4caf7d">YTD (Jan+Mar)</th>
-      </tr>
-    </thead>
-    <tbody id="bonus-payout-body"></tbody>
-  </table>
-  </div>
-</div>
+<div style="font-size:10px;color:#5a6375;margin-top:8px">* Net Profit = Net Sales (after returns &amp; collections) − COGS − Commission. Hourly pay and bonuses are not taken out.</div>
 
 <div style="text-align:center;padding:24px 0 40px;font-size:11px;color:#3a4255;letter-spacing:1px">DIAMOND BLADE WAREHOUSE &nbsp;·&nbsp; WISCONSIN OFFICE &nbsp;·&nbsp; GSM COMMAND CENTER &nbsp;·&nbsp; 2026</div>
 <script src="numbers.js"></script>
@@ -10816,6 +10798,13 @@ function renderWritten(){
   const tr=(l,r,b)=>`<tr${b?' style="font-weight:900"':''}><td style="text-align:left">${l}</td><td style="color:#f5a623">${wiMoney(r.written)}</td><td style="color:#4caf7d">${wiMoney(r.shipped)}</td><td style="color:${col(r.float)}">${wiMoney(r.float)}</td><td>${wiMoney(r.pace)}</td></tr>`;
   document.getElementById('wi-office').innerHTML=wiCards(o);
   document.getElementById('wi-body').innerHTML=rows.map(r=>tr(name(r.id),r)).join('')+tr('WISCONSIN',o,1);
+  const g=wiGoal(D,null);document.getElementById('wg-wrap').hidden=!g;
+  if(g){const line=(l,x,b)=>`<tr${b?' style="font-weight:900"':''}><td style="text-align:left">${l}</td><td>$${x.goal.toLocaleString('en-US')}</td><td style="color:#4caf7d">${wiMoney(x.shipped)}</td><td style="color:#f5a623">${x.left>0?wiMoney(x.left):'HIT 🎉'}</td><td>${x.pct}%</td></tr>`;
+    const withGoal=Object.keys({...WI_WRITTEN.goals,...wiLive.goals}).map(id=>({id,...wiGoal(D,id)})).sort((a,b)=>b.pct-a.pct);
+    const F=D.monthly.filter(r=>WI_WRITTEN.goal_months.includes(r.month)&&!withGoal.some(x=>x.id===r.rep_id)).reduce((a,r)=>a+(r.net_sales||0),0);
+    const formerRow=Math.abs(F)>=.005?`<tr><td style="text-align:left">Former reps</td><td>—</td><td style="color:#4caf7d">${wiMoney(F)}</td><td>—</td><td>—</td></tr>`:'';
+    document.getElementById('wg-title').textContent=g.label+': Shipped vs Goal';
+    document.getElementById('wg-body').innerHTML=withGoal.map(x=>line(name(x.id),x)).join('')+formerRow+line('WISCONSIN',g,1);}
   document.getElementById('wi-note').textContent='Day '+o.day+' of '+o.days+'. Written through '+o.writtenThrough+', shipped through '+o.shippedThrough+' (after returns). Float = written minus shipped. A minus means more shipped than was written this month, because earlier orders went out.';
 }
 renderWritten();
@@ -10880,68 +10869,35 @@ document.getElementById('monthly-office-body').innerHTML=moHtml;
 const collByRep={};
 D.monthly.forEach(r=>{collByRep[r.rep_id]=(collByRep[r.rep_id]||0)+(r.collections||0);});
 let profHtml='';
-let ptGross=0,ptCogs=0,ptComm=0,ptBonus=0;
+let ptGross=0,ptCogs=0,ptComm=0;
 [...D.ranked,'FORMER'].forEach(rid=>{
   const ids=rid==='FORMER'?former:[rid];
   const r=rid==='FORMER'?{name:'Former reps'}:(D.roster[rid]||{name:rid,nick:'',scale:'new_guy'});
   const comm=commOf(ids);
-  const paid=ids.filter(x=>D.bonus_ytd&&D.bonus_ytd[x]!=null),bonus=paid.length?paid.reduce((a,x)=>a+D.bonus_ytd[x],0):null;
   const gross=sumOf(ids,'net_sales'),cogs=sumOf(ids,'cogs');
   const grossP=gross-cogs;
-  const netP=gross-cogs-comm-(bonus||0);
-  ptGross+=gross;ptCogs+=cogs;ptComm+=comm;ptBonus+=(bonus||0);
+  const netP=gross-cogs-comm;
+  ptGross+=gross;ptCogs+=cogs;ptComm+=comm;
   profHtml+=`<tr>
     <td style="text-align:left;font-weight:600">${r.name}</td>
     <td>${fmt$(gross)}</td>
     <td>${fmt$(cogs)}</td>
     <td style="color:#4caf7d">${fmt$(grossP)}</td>
     <td style="color:#4caf7d">${fmt$(comm)}</td>
-    <td style="color:#f5a623">${bonus!=null?fmt$(bonus):'<span style="color:#5a6375">TBD</span>'}</td>
     <td style="color:#4caf7d;font-weight:800">${fmt$(netP)}</td>
   </tr>`;
 });
 const ptGrossP=ptGross-ptCogs;
-const ptNetP=ptGross-ptCogs-ptComm-ptBonus;
+const ptNetP=ptGross-ptCogs-ptComm;
 profHtml+=`<tr style="background:#0d1117;border-top:2px solid #4caf7d;font-weight:900">
   <td style="text-align:left;color:#f5a623">OFFICE TOTAL</td>
   <td>${fmt$(ptGross)}</td>
   <td>${fmt$(ptCogs)}</td>
   <td style="color:#4caf7d">${fmt$(ptGrossP)}</td>
   <td style="color:#4caf7d">${fmt$(ptComm)}</td>
-  <td style="color:#f5a623">${ptBonus>0?fmt$(ptBonus):'<span style="color:#5a6375">TBD</span>'}</td>
   <td style="color:#4caf7d;font-size:18px">${fmt$(ptNetP)}</td>
 </tr>`;
 document.getElementById('profit-body').innerHTML=profHtml;
-
-// ── INDIVIDUAL BONUS PAYOUT TABLE ──────────────────────────────
-const JAN_B={'W603':844.22,'W784':2242.78,'W959':318.86,'W962':674.49,'W973':760.64,'W983':1350.11};
-const MAR_B={'W603':20322.03,'W784':20007.74,'W839':1724.53,'W930':9905.95,'W953':113.21,'W962':612.52,'W983':5353.04};
-const bonusReps=[...D.ranked,...former].filter(r=>JAN_B[r]||MAR_B[r]);
-let bHtml='';
-let bTotJ=0,bTotM=0;
-bonusReps.forEach(rid=>{
-  const name=(D.roster[rid]||{}).name||rid;
-  const j=JAN_B[rid]||0, m=MAR_B[rid]||0;
-  bTotJ+=j; bTotM+=m;
-  bHtml+=`<tr style="border-top:1px solid #1e2435">
-    <td style="padding:6px 8px;font-weight:600;text-align:left">${name}</td>
-    <td style="text-align:right;padding:6px 8px;color:#4caf7d">${j?fmt$(j):'—'}</td>
-    <td style="text-align:right;padding:6px 8px;color:#8892a4;font-style:italic">Pending</td>
-    <td style="text-align:right;padding:6px 8px;color:#4caf7d">${m?fmt$(m):'—'}</td>
-    <td style="text-align:right;padding:6px 8px;color:#8892a4;font-style:italic">Pending</td>
-    <td style="text-align:right;padding:6px 8px;font-weight:700;color:#4caf7d">${fmt$(j+m)}</td>
-  </tr>`;
-});
-bHtml+=`<tr style="border-top:2px solid #2a3040;font-weight:900;background:#0d1117">
-  <td style="padding:6px 8px;text-align:left;color:#f5a623">TOTAL (Jan+Mar)</td>
-  <td style="text-align:right;padding:6px 8px;color:#4caf7d">${fmt$(bTotJ)}</td>
-  <td style="text-align:right;padding:6px 8px;color:#8892a4;font-style:italic">Pending</td>
-  <td style="text-align:right;padding:6px 8px;color:#4caf7d">${fmt$(bTotM)}</td>
-  <td style="text-align:right;padding:6px 8px;color:#8892a4;font-style:italic">Pending</td>
-  <td style="text-align:right;padding:6px 8px;font-weight:900;color:#4caf7d">${fmt$(bTotJ+bTotM)}</td>
-</tr>`;
-const bonusEl=document.getElementById('bonus-payout-body');
-if(bonusEl) bonusEl.innerHTML=bHtml;
 
 // Leaderboard
 const monthCollByRep={};
