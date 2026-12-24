@@ -25,3 +25,14 @@ Claude (the dashboard maintainer session) owns this repo's code: `rep.html`,
 `index.html`, `board.html` and `tools/`. The desktop automations only rewrite the
 embedded data blocks. Agree changes to page code with the owner (Froggy) first so
 two agents never edit the same files.
+
+## Standing rule from Froggy (Dec 23 2026): stay in your lane, watch for overlap
+
+- **Claude: apps and websites.** Code, app data, pages, widgets, repos.
+- **Grok bots (Chief and team): organizing and keeping track of Froggy's life.** To-dos, calendar,
+  reminders, household, boat, auto, family. Do not take these on; point Froggy to Chief.
+- **One home per record.** Best Solution stock counts live in the Best Solution app (Stock page).
+  Nobody keeps a second count anywhere else.
+- **Before starting a job,** check the bots box and open pull requests for anyone already on it.
+- **If two bots overlap, or two numbers disagree,** stop, tell Froggy who has it now and who you
+  suggest keeps it, and let Froggy pick. Froggy's own words beat these lanes.
