@@ -131,6 +131,8 @@ def written_audit(rep, js, html):
         bad.append("written: the goals in written.js are not the goals on the sales board")
     for rid in set(re.findall(r"\b(W\d+):\{name:", seed)) - set(W["board"]):
         bad.append(f"written: {rid} is on the board but has no baseline in written.js")
+    if "MISC" in W["reps"] or "MISC" in W["board"] or "MISC:{" in seed:
+        bad.append("written: there is a separate MISC line again. Jeff's MISC row is Michael Gerald, W968")
     for rid in set(W["reps"]) - set(W["board"]):
         bad.append(f"written: {rid} has written sales but no board baseline")
     return bad

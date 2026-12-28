@@ -57,10 +57,9 @@ def jeff_week(ws):
         if name == "TOTALS":
             totals = week
             break
-        if re.fullmatch(r"W\d{3}", rid_of(row[2])):
-            reps[rid_of(row[2])] = week
-        elif name.startswith("MISC"):
-            reps["MISC"] = week
+        rid = "W968" if name.startswith("MISC") else rid_of(row[2])  # Jeff's MISC row is Michael Gerald
+        if re.fullmatch(r"W\d{3}", rid):
+            reps[rid] = [round(a + b, 2) for a, b in zip(week, reps.get(rid, [0] * 5))]
     need(totals is not None, "Jeff's sheet has no TOTALS row")
     need(all(abs(sum(r[i] for r in reps.values()) - totals[i]) < 0.03 for i in range(5)), "Jeff's reps do not add up to the daily totals")
     return reps, totals
@@ -111,21 +110,18 @@ def load_page(text, anchor, day, reps, selling_day):
 def roll_week(block, start, last_week):
     """Moves a block on to the next week: last week's full written goes into mtd_prev and the days start at zero."""
     def rep(m):
-        rid = m[1] or "MISC"
-        row = re.sub(r"(mtd_prev:)\s*(-?\d+)", lambda x: x[1] + str(int(x[2]) + whole(sum(last_week.get(rid, [])))), m[0], count=1)
+        row = re.sub(r"(mtd_prev:)\s*(-?\d+)", lambda x: x[1] + str(int(x[2]) + whole(sum(last_week.get(m[1], [])))), m[0], count=1)
         return re.sub(r"week:\{[^}]*\}", "week:{mon:0,tue:0,wed:0,thu:0,fri:0}", row)
-    block = re.sub(r"(?:\b(W\d{3})|\brep):\{name:[^\n]*", rep, block)
+    block = re.sub(r"\b(W\d{3}):\{name:[^\n]*", rep, block)
     return re.sub(r'week_start:"[^"]*"', 'week_start:"%s"' % start, block, count=1)
 
 
 def load_board(html, data, day, weeks):
     start, written, totals, _ = weeks[-1]
-    for name, stop in (("var SEED=", "__DBW_SEED_END__"), ("var MISC_SEED=", "}}};")):
-        a = html.index(name)
-        b = html.index(stop, a)
-        on = date.fromisoformat(re.search(r'week_start:"([^"]*)"', html[a:b])[1])
-        if on == start:
-            continue
+    a = html.index("var SEED=")
+    b = html.index("__DBW_SEED_END__", a)
+    on = date.fromisoformat(re.search(r'week_start:"([^"]*)"', html[a:b])[1])
+    if on != start:
         old = [w for w in weeks if w[0] == on]
         need((start - on).days == 7 and old, "the board is on the week of %s and Jeff's sheet on %s. That has to be fixed by hand" % (on, start))
         html = html[:a] + roll_week(html[a:b], start, old[0][1]) + html[b:]
@@ -146,7 +142,7 @@ def load_board(html, data, day, weeks):
             row = re.sub(r"week:\{[^}]*\}", "week:{" + ",".join("%s:%d" % (d, whole(v)) for d, v in zip(DAYS, written[rid])) + "}", row)
         return row
     seed = re.sub(r"\b(W\d{3}):\{name:[^\n]*", rep, seed)
-    missing = [r for r in written if any(written[r]) and r != "MISC" and not re.search(r"\b%s:\{name:" % r, seed)]
+    missing = [r for r in written if any(written[r]) and not re.search(r"\b%s:\{name:" % r, seed)]
     need(not missing, "written sales for a rep who is not on the board: " + ", ".join(missing))
     last = max([i for i, v in enumerate(totals) if v], default=-1)
     seed = re.sub(r"reported_days:\[[^\]]*\]", "reported_days:" + json.dumps(DAYS[:last + 1], separators=(",", ":")), seed)
@@ -154,14 +150,6 @@ def load_board(html, data, day, weeks):
     # The office markups count every rep on the pages, the same as the original sheets.
     seed = re.sub(r"mtd_mu:[\d.]+,ytd_mu:[\d.]+\}", "mtd_mu:%s,ytd_mu:%s}" % (markup(None, now), markup(None, every)), seed, count=1)
     html = html[:a] + seed + html[b:]
-    if "MISC" in written:
-        at = html.index("var MISC_SEED=")
-        end = html.index("}}};", at) + 4
-        block = html[at:end]
-        new = re.sub(r"week:\{[^}]*\}", "week:{" + ",".join("%s:%d" % (d, whole(v)) for d, v in zip(DAYS, written["MISC"])) + "}", block)
-        if new != block:
-            new = re.sub(r'ver:"[^"]*"', 'ver:"%s_misc"' % day, new, count=1)
-            html = html[:at] + new + html[end:]
     return html
 
 

@@ -9087,7 +9087,7 @@ function renderWritten(){
   const o=wiNumbers(D,null);document.querySelector('a[href="#go-written"]').hidden=!o;document.getElementById('wi-wrap').hidden=!o;if(!o)return;
   const m=WI_WRITTEN.month,ids=[...new Set([...Object.keys(WI_WRITTEN.reps),...Object.keys(wiLive.add),...D.monthly.filter(r=>r.month===m).map(r=>r.rep_id)])];
   const rows=ids.map(id=>({id,...wiNumbers(D,id)})).filter(r=>r.written||r.shipped).sort((a,b)=>b.written-a.written);
-  const name=id=>id==='MISC'?'No rep assigned (MISC)':((D.roster[id]||{}).name||'Former reps'),col=v=>v<0?'#e05555':'#4a9eff';
+  const name=id=>(D.roster[id]||{}).name||'Former reps',col=v=>v<0?'#e05555':'#4a9eff';
   const tr=(l,r,b)=>`<tr${b?' style="font-weight:900"':''}><td style="text-align:left">${l}</td><td style="color:#f5a623">${wiMoney(r.written)}</td><td style="color:#4caf7d">${wiMoney(r.shipped)}</td><td style="color:${col(r.float)}">${wiMoney(r.float)}</td><td>${wiMoney(r.pace)}</td></tr>`;
   document.getElementById('wi-office').innerHTML=wiCards(o);
   document.getElementById('wi-body').innerHTML=rows.map(r=>tr(name(r.id),r)).join('')+tr('WISCONSIN',o,1);

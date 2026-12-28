@@ -203,27 +203,21 @@ var SEED={week_start:"2026-12-28",month:"2026-12",quarter:"2026-Q4",fiscal_month
     W762:{name:"KERRY SMITH   ", ytd:114244 , goal:40000  , shipped:2069  , mu:1.8085, mtd_mu:1.8978, mtd_prev:2068   , week:{mon:0     ,tue:0     ,wed:0     ,thu:0     ,fri:0}},
     W934:{name:"LESLIE KUBENY ", ytd:46211  , goal:15000  , shipped:1578  , mu:1.6107, mtd_mu:1.6896, mtd_prev:0      , week:{mon:0     ,tue:0     ,wed:0     ,thu:0     ,fri:0}},
     W938:{name:"GEOFF NURSE   ", ytd:24168  , goal:15000  , shipped:2632  , mu:1.7857, mtd_mu:1.8257, mtd_prev:4940   , week:{mon:0     ,tue:0     ,wed:0     ,thu:0     ,fri:0}},
-    W968:{name:"MICHAEL       ", ytd:574    , goal:20000  , shipped:6202  , mu:1.9285, mtd_mu:1.9448, mtd_prev:0      , week:{mon:0     ,tue:0     ,wed:0     ,thu:0     ,fri:0}},
+    W968:{name:"MICHAEL GERALD", ytd:574    , goal:20000  , shipped:6202  , mu:1.9285, mtd_mu:1.9448, mtd_prev:11411      , week:{mon:0     ,tue:0     ,wed:0     ,thu:0     ,fri:0}},
     W969:{name:"JAYCE         ", ytd:0      , goal:20000  , shipped:220   , mu:1.7188, mtd_mu:1.7188, mtd_prev:0      , week:{mon:0     ,tue:0     ,wed:0     ,thu:0     ,fri:0}}
   }
 } // __DBW_SEED_END__;
 var HIDDEN_REPS={W963:true,W953:true}; // terminated 2026-06-01 — excluded from display & totals
-/* MISC - WI (JJ's unassigned written) lives here, OUTSIDE the SEED block: the desktop
-   SEED push rewrites that block and doesn't carry MISC yet. ensureMisc() puts it back in the
-   store whenever it goes missing. Once the desktop SEED sends reps.MISC, that copy wins. */
-/* 12/22: JJ's sheets through 12/21. November 6,068 + December weeks 1-2 2,512 = 8,580, plus Monday. */
-var MISC_SEED={ver:"2026-12-22_misc",week_start:"2026-12-21",fiscal_month:"2026-11",
-  rep:{name:"MISC - WI     ",misc:true,ytd:0,goal:0,shipped:0,mu:0,mtd_mu:0,mtd_prev:8580,week:{mon:2303,tue:159,wed:369,thu:0,fri:0}}};
-function ensureMisc(d){try{
-if(!d||!d.reps||SEED.reps.MISC)return false;
-var m=d.reps.MISC;
-if(m&&m.misc&&d.misc_ver===MISC_SEED.ver)return false;
-m=JSON.parse(JSON.stringify(MISC_SEED.rep));
-if(d.fiscal_month&&d.fiscal_month!==MISC_SEED.fiscal_month){m.mtd_prev=0;DAYS.forEach(function(k){m.week[k]=0;});}
-else if(d.week_start&&d.week_start!==MISC_SEED.week_start){m.mtd_prev+=DAYS.reduce(function(s,k){return s+(m.week[k]||0);},0);DAYS.forEach(function(k){m.week[k]=0;});}
-d.reps.MISC=m;d.misc_ver=MISC_SEED.ver;return true;
+/* JJ's "MISC - WI" row is Michael Gerald, W968 (Froggy, Dec 28 2026). His written comes in the SEED like every rep's.
+   An old copy of this page can still put the separate MISC line back: take it out. Only a sale typed on it today is
+   not in his numbers yet, so that moves to him. */
+function dropMisc(d){try{
+var m=d&&d.reps&&d.reps.MISC,r=m&&d.reps.W968;if(!r)return false;
+var k=tKey(),v=k&&m.week?(m.week[k]||0):0;
+if(v&&d.week_start===getMon(new Date()))r.week[k]=(r.week[k]||0)+v;
+delete d.reps.MISC;delete d.misc_ver;return true;
 }catch(e){return false;}}
-var BOARD_VER="2026-12-28_103447"; /* bump on every board.html push -- TV auto-reloads when changed */
+var BOARD_VER="2026-12-28_105739"; /* bump on every board.html push -- TV auto-reloads when changed */
 var BD=null,EC=null;
 function fBig(n){return n>=1000000?"$"+(n/1000000).toFixed(2)+"M":fK(n);}
 function fK(n){if(n>=100000)return"$"+Math.round(n/1000)+"k";if(n>=10000)return"$"+(n/1000).toFixed(1)+"k";return"$"+n.toLocaleString();}
@@ -418,7 +412,7 @@ var hcols=["<th class='hY'>YTD</th>","<th class='hMU'>YTD M/U</th>","<th class='
 DAYS.forEach(function(d,i){hcols.push("<th class='hD"+(tk===d?" tc":"")+"'>"+DL[i]+(tk===d?" &#9670;":"")+"</th>");});
 hcols.push("<th class='hW'>THIS WEEK</th><th class='hM'>MTD WRITTEN</th><th class='hS'>MTD SHIPPED</th><th class='hMTDMU'>MTD M/U</th><th class='hG'>GOAL</th><th class='hP'>% GOAL (SHIPPED)</th>");
 gel("thr").innerHTML=hcols.join("");
-var ids=Object.keys(data.reps).filter(function(id){return !HIDDEN_REPS[id]&&!data.reps[id].misc;}).sort(function(a,b){return (data.reps[b].ytd+(data.reps[b].shipped||0))-(data.reps[a].ytd+(data.reps[a].shipped||0));});
+var ids=Object.keys(data.reps).filter(function(id){return !HIDDEN_REPS[id]&&id!=="MISC";}).sort(function(a,b){return (data.reps[b].ytd+(data.reps[b].shipped||0))-(data.reps[a].ytd+(data.reps[a].shipped||0));});
 var oW=0,oM=0,oS=0,oG=0,oY=0,dt=DAYS.map(function(){return 0;}),rows=[];
 var yf=yearFraction(); /* fraction of full year elapsed — used for YTD pace coloring */
 ids.forEach(function(id,rank){
@@ -458,21 +452,6 @@ rows.push("<tr class='"+rk+"'><td class='cY"+(ytdCls?" "+ytdCls:"")+"'>"+fK(ytdT
 "<td class='cS"+(hit?" gh":"")+"' onclick='openS(\""+id+"\")'>"+(shipped>0?"$"+shipped.toLocaleString():"&mdash;")+"</td>"+
 "<td class='cMTDMU'>"+mmuH+"</td>"+
 "<td class='cG'>"+fK(goal)+"</td>"+pc+"</tr>");
-});
-/* MISC - WI: JJ's unassigned written dollars. No rank, goal or shipped; it counts in
-   the written totals so OFFICE TOTAL matches JJ's WI TOTALS row to the dollar. */
-Object.keys(data.reps).filter(function(id){return !HIDDEN_REPS[id]&&data.reps[id].misc;}).forEach(function(id){
-var rep=data.reps[id];
-var wk=DAYS.reduce(function(s,k){return s+(rep.week[k]||0);},0),mtd=(rep.mtd_prev||0)+wk;
-DAYS.forEach(function(k,i){dt[i]+=(rep.week[k]||0);});
-oW+=wk;oM+=mtd;
-var dc=DAYS.map(function(k){
-var v=rep.week[k]||0;
-return"<td class='cD"+(tk===k?" tc":"")+"' onclick='openD(\""+id+"\",\""+k+"\")'>"+(v>0?"<span class='dg' style='color:#aaa;'>$"+v.toLocaleString()+"</span>":"<span class='de'>&mdash;</span>")+"</td>";
-}).join("");
-rows.push("<tr style='color:#aaa;'><td class='cY'><span class='de'>&mdash;</span></td><td class='cMU'><span class='de'>&mdash;</span></td><td class='cN'>"+rep.name+"</td>"+dc+
-"<td class='cW'>"+(wk>0?"$"+wk.toLocaleString():"&mdash;")+"</td><td class='cM'>"+(mtd>0?"$"+mtd.toLocaleString():"&mdash;")+"</td>"+
-"<td class='cS'><span class='de'>&mdash;</span></td><td class='cMTDMU'><span class='de'>&mdash;</span></td><td class='cG'><span class='de'>&mdash;</span></td><td class='cP'></td></tr>");
 });
 var totD=DAYS.map(function(k,i){var v=dt[i];return"<td class='cD"+(tk===k?" tc":"")+"'>"+(v>0?"$"+v.toLocaleString():rpt.has(k)?"$0":"&mdash;")+"</td>";}).join("");
 var omg=data.mgr&&data.mgr.ytd_mu>0?data.mgr.ytd_mu.toFixed(2)+"x":"&mdash;";
@@ -527,7 +506,7 @@ gel("modal").addEventListener("click",function(e){if(e.target===gel("modal"))clo
 var rt;
 function startR(){
 clearInterval(rt);
-rt=setInterval(async function(){var f=await sbGet();if(f){BD=f;var mc=ensureMisc(BD);if(rollover(BD)||mc)await sbSet(BD);render(BD);}hdr("hU",SB_READ_OK?fSync():"⚠ OFFLINE — showing last numbers, retrying");},30000);
+rt=setInterval(async function(){var f=await sbGet();if(f){BD=f;var mc=dropMisc(BD);if(rollover(BD)||mc)await sbSet(BD);render(BD);}hdr("hU",SB_READ_OK?fSync():"⚠ OFFLINE — showing last numbers, retrying");},30000);
 }
 /* A pushed SEED (Colin's shipped/M-U, JJ's written numbers) is applied to the live
    store ONCE per SEED. Before this, a new SEED only mattered while the store was
@@ -595,7 +574,7 @@ localStorage.removeItem("dbw_b");
 try{data=await sbGet();}catch(e){}
 if(!data){data=JSON.parse(JSON.stringify(SEED));data.seed_ver=BOARD_VER;data.seed_hash=seedHash();}
 else if(applySeed(data)){try{await sbSet(data);}catch(e){}}
-if(ensureMisc(data)){try{await sbSet(data);}catch(e){}}
+if(dropMisc(data)){try{await sbSet(data);}catch(e){}}
 /* Non-destructive rollover on load */
 if(rollover(data))await sbSet(data);
 /* ensure mu field exists on all reps */
